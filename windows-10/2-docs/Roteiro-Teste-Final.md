@@ -1,23 +1,31 @@
 # Roteiro de teste em VM: Windows 10 Pro 22H2
 
-Testa o `1-pendrive\autounattend-oficial.xml` numa VM Hyper-V antes de formatar o PC de verdade. Foi este roteiro que aprovou a revisão 1 em 10/12/2026.
+Testa o XML em uma máquina virtual do Hyper-V antes de formatar o PC de verdade.
+
+[← Página do Windows 10](../README.md) · [Guia de formatação](Guia-Formatacao.md) · [Especificação](Especificacao-Funcional.md)
 
 ## Preparação (uma vez)
 
 - Hyper-V ligado no PC (PowerShell como Administrador: `Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -All` e reiniciar).
-- ISO do Windows 10 em inglês (en-US), pela Media Creation Tool ou pela página "Download Windows 10" da Microsoft. Em 10/12/2026 foi usada `Downloads\Windows.iso`.
-- Bancada `bancada\windows-10` (na raiz do windows-clean, fora do GitHub) com:
-  - `autounattend.xml` = cópia do `1-pendrive\autounattend-oficial.xml`;
-  - `CriarVM-Teste.ps1` e `Verificar.ps1` (de `5-testes`);
-  - `verificar10-r6.iso`: ISO com rótulo **VERIFICAR** contendo o `Verificar.ps1` (88 verificações) e o `VerificarEdge.ps1` do Windows 11.
+- [ISO do Windows 10](https://www.microsoft.com/software-download/windows10) em inglês (Estados Unidos), pela Media Creation Tool.
+- 8 GB de RAM livres e uns 40 GB de disco.
+- ISO do verificador, com o `Verificar.ps1` (88 verificações) e o `VerificarEdge.ps1`. Para criar, rode na pasta do repositório:
 
-Depois de mudar o XML ou o verificador, copie de novo para a bancada e refaça a ISO do verificador (com nome novo se a antiga estiver presa numa VM).
+  ```powershell
+  Set-ExecutionPolicy -Scope Process Bypass -Force
+  $tmp = New-Item -ItemType Directory "$env:TEMP\verificar-w10"
+  Copy-Item .\windows-10\5-testes\Verificar.ps1, .\windows-11\5-testes\VerificarEdge.ps1 $tmp
+  New-Item -ItemType Directory .\bancada\windows-10 -Force | Out-Null
+  Import-Module .\windows-11\6-montador\MontadorIso.psm1
+  New-IsoWindows -Origem $tmp.FullName -Destino "$PWD\bancada\windows-10\verificar.iso" -Rotulo VERIFICAR
+  Remove-Item $tmp -Recurse
+  ```
 
 ## Fase 0: criar a VM
 
-Todos os comandos no **seu PC**, PowerShell **como Administrador**.
+Todos os comandos no **seu PC**, no PowerShell **como Administrador** e na pasta do repositório.
 
-Apague uma VM de teste anterior (apaga de vez):
+Se já existir uma VM de teste, apague. **Isso é definitivo:**
 
 ```powershell
 Stop-VM -Name Teste-W10 -TurnOff -Force -ErrorAction SilentlyContinue; Remove-VM -Name Teste-W10 -Force -ErrorAction SilentlyContinue; Remove-Item 'C:\Users\Public\Documents\Hyper-V\Teste-W10' -Recurse -Force -ErrorAction SilentlyContinue
@@ -26,10 +34,10 @@ Stop-VM -Name Teste-W10 -TurnOff -Force -ErrorAction SilentlyContinue; Remove-VM
 Crie a VM:
 
 ```powershell
-cd "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-10"; .\CriarVM-Teste.ps1 -IsoWindows "$env:USERPROFILE\Downloads\Windows.iso" -Nome Teste-W10
+powershell.exe -ExecutionPolicy Bypass -File .\windows-10\5-testes\CriarVM-Teste.ps1 -IsoWindows "$env:USERPROFILE\Downloads\Windows10.iso" -Nome Teste-W10
 ```
 
-O nome `Teste-W10` evita conflito com a VM do Windows 11 (`Teste-XML`). Se o Hyper-V der "object was not found" ou "The file exists", sobrou registro ou disco de uma VM apagada: reinicie o PC e apague a pasta dela em `C:\Users\Public\Documents\Hyper-V`.
+Troque o caminho pelo da sua ISO. O nome `Teste-W10` evita conflito com a VM do Windows 11 (`Teste-XML`). Se o Hyper-V der "object was not found" ou "The file exists", sobrou registro ou disco de uma VM apagada: reinicie o PC e apague a pasta dela em `C:\Users\Public\Documents\Hyper-V`.
 
 ## Fase 1: instalação (sem internet)
 
@@ -42,13 +50,13 @@ O nome `Teste-W10` evita conflito com a VM do Windows 11 (`Teste-XML`). Se o Hyp
 No seu PC, troque o DVD do XML pela ISO do verificador:
 
 ```powershell
-Get-VMDvdDrive -VMName Teste-W10 | Where-Object { $_.Path -like '*autounattend.iso' } | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-10\verificar10-r6.iso"
+Get-VMDvdDrive -VMName Teste-W10 | Where-Object { $_.Path -like '*autounattend.iso' } | Set-VMDvdDrive -Path (Resolve-Path .\bancada\windows-10\verificar.iso).Path
 ```
 
-Dentro da VM, PowerShell **como Administrador** (a letra pode ser D: ou E:):
+Dentro da VM, no PowerShell **como Administrador**:
 
 ```powershell
-powershell -ep bypass -f E:\Verificar.ps1
+powershell.exe -ExecutionPolicy Bypass -File "$((Get-Volume -FileSystemLabel VERIFICAR).DriveLetter):\Verificar.ps1"
 ```
 
 **Esperado:** 87 de 88 OK; só falha "DNS do Google IPv4 + IPv6" (só é configurado depois da internet).
@@ -63,13 +71,15 @@ No seu PC:
 Connect-VMNetworkAdapter -VMName Teste-W10 -SwitchName 'Default Switch'
 ```
 
-O painel instala Visual C++, DirectX e Office. Quando terminar, aperte **[R]** para reiniciar. Não clique no atalho "Ativar".
+O painel instala Visual C++, DirectX e Office. Em paralelo, o Edge é atualizado; o andamento fica em `C:\ProgramData\AtualizarEdge\AtualizarEdge.log`. Quando terminar, aperte **[R]** para reiniciar. Não clique no atalho "Ativar".
 
 ## Fase 4: verificador final
 
 Rode o verificador de novo, como na fase 2.
 
 **Esperado:** 87 de 88 OK; só falha "Tarefa PosFormatacao registrada". Isso é bom: a rotina terminou e apagou a própria tarefa.
+
+**Edge:** abra o Edge uma vez, espere um minuto e rode o `VerificarEdge.ps1` do mesmo disco. **Esperado:** 90 de 90 OK, com o uBlock Origin Lite ligado em `edge://extensions`.
 
 Extras (opcionais):
 - Atalho "Instalar Português (Brasil)": deve instalar o pacote sem trocar o idioma.

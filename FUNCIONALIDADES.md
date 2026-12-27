@@ -1,6 +1,8 @@
-# ✨ Todas as funcionalidades do Windows Clean
+# ✨ Todas as funcionalidades do Sharp Window
 
-Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem um código (**F-xxx**) que é o mesmo da especificação técnica de cada versão.
+Lista completa do que o `autounattend.xml` faz no Windows 11 Pro e no Windows 10 Pro 22H2. O código de cada item (**F-xxx**) é o mesmo da especificação técnica.
+
+[← Página inicial](README.md) · [Como usar](README.md#como-usar) · [Avisos importantes](README.md#avisos-importantes) · [Novidades](CHANGELOG.md)
 
 **Legenda:** ✅ incluído · 🔁 incluído com adaptação · ➖ não se aplica a esta versão
 
@@ -120,7 +122,7 @@ Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem
 | F-072 | Jogos em janela otimizados | Modelo de apresentação moderno no DirectX 10/11. No 10 o ajuste é gravado, mas o recurso só existe no Windows 11 e não tem efeito. | ✅ | 🔁 |
 | F-073 | VRR em janela | Taxa variável também em janela. | ✅ | ✅ |
 | F-074 | Sem gravação de jogos | Game DVR desligado. | ✅ | ✅ |
-| F-075 | Botão Xbox não abre a Game Bar | — | ✅ | ✅ |
+| F-075 | Botão Xbox não abre a Game Bar | Apertar o botão do controle não abre nada por cima do jogo. | ✅ | ✅ |
 | F-076 | Controle sem overlay | View + Menu não abrem nada. | ✅ | ✅ |
 | F-077 | Sem Integridade da Memória | VBS/HVCI e Credential Guard desligados (mais FPS). | ✅ | ✅ |
 | F-078 | Mouse 1:1 | Sem "precisão do ponteiro" (aceleração). | ✅ | ✅ |
@@ -142,7 +144,7 @@ Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem
 | F-093 | Botões de energia | Ligar desliga; Suspender não faz nada. | ✅ | ✅ |
 | F-094 | Menu de energia enxuto | Sem "Suspender" e "Bloquear". | ✅ | ✅ |
 | F-095 | USB sem suspensão seletiva | Mouse e teclado sempre prontos. | ✅ | ✅ |
-| F-096 | USB 3 sem economia de link | — | ✅ | ✅ |
+| F-096 | USB 3 sem economia de link | A conexão não entra em modo de baixo consumo. | ✅ | ✅ |
 | F-097 | PCIe sem economia de link | Placa de vídeo, SSD e rede sem "acordar". | ✅ | ✅ |
 | F-098 | USB/HID sempre ligados | Windows não desliga dispositivos para economizar. | ✅ | ✅ |
 
@@ -154,7 +156,7 @@ Lista completa do que o `autounattend.xml` faz, nas duas versões. Cada item tem
 | F-101 | DNS criptografado (DoH) | DNS over HTTPS obrigatório (o 10 usa DNS comum, W10-F07). | ✅ | ➖ |
 | F-102 | Placa de rede sem economia | EEE, Green Ethernet e afins desligados. | ✅ | ✅ |
 | F-103 | Sem moderação de interrupção | Menos latência por pacote. | ✅ | ✅ |
-| F-104 | Sem Flow Control | — | ✅ | ✅ |
+| F-104 | Sem Flow Control | A placa não pausa o envio quando o roteador pede. | ✅ | ✅ |
 | F-105 | Windows Update sem P2P | Não usa sua internet para atualizar outros PCs. | ✅ | ✅ |
 
 ## 9. 🔒 Privacidade
@@ -266,8 +268,8 @@ O objetivo é que ninguém precise instalar outro navegador.
 | ID | Funcionalidade | O que faz |
 |---|---|---|
 | W10-F02 | Iniciar sem blocos | Menu Iniciar sem os blocos dinâmicos de fábrica. |
-| W10-F04 | Barra sem "Notícias e interesses" e "Reunir agora" | — |
-| W10-F05 | Barra sem Cortana e Pessoas | — |
+| W10-F04 | Barra sem "Notícias e interesses" e "Reunir agora" | Remove o clima, as notícias e o botão de reunião. |
+| W10-F05 | Barra sem Cortana e Pessoas | Remove os dois botões. |
 | W10-F06 | Update preso no 22H2 | O Windows Update não tenta "atualizar" para o Windows 11. |
 | W10-F09 | Apps do 10 removidos | Também tira Paint 3D, Visualizador 3D, Skype, Portal de Realidade Mista e OneNote. |
 | W10-F16 | Edge atualizado sozinho | A ISO traz um Edge de 2021. Assim que há internet, ele é atualizado pelo atualizador oficial da Microsoft, para o uBlock Origin Lite poder instalar. |

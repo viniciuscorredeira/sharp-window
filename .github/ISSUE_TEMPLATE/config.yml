@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Falha de segurança
+    url: https://github.com/viniciuscorredeira/sharp-window/security/advisories/new
+    about: Relate em particular. Não abra uma issue pública.
+  - name: Guia de formatação do Windows 11
+    url: https://github.com/viniciuscorredeira/sharp-window/blob/main/windows-11/2-docs/Guia-Formatacao.md
+    about: Passo a passo, ajustes manuais e o que fazer se algo der errado.
+  - name: Guia de formatação do Windows 10
+    url: https://github.com/viniciuscorredeira/sharp-window/blob/main/windows-10/2-docs/Guia-Formatacao.md
+    about: Passo a passo e diferenças em relação ao Windows 11.

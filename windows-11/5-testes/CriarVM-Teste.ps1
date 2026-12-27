@@ -19,7 +19,7 @@
 #   .\CriarVM-Teste.ps1 -IsoWindows '...iso' -Xml '...\autounattend-sem-requisitos.xml' -SemRequisitos
 
 # Com -IsoPronta a ISO ja e a do montador (6-montador), com o XML dentro: a VM fica so com um DVD:
-#   .\CriarVM-Teste.ps1 -IsoWindows 'C:\...\Windows-Clean-26H2.iso' -IsoPronta -Nome 'Teste-ISO'
+#   .\CriarVM-Teste.ps1 -IsoWindows 'C:\...\Sharp-Window-26H2.iso' -IsoPronta -Nome 'Teste-ISO'
 
 param(
     [Parameter(Mandatory)][string]$IsoWindows,

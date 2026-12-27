@@ -1,4 +1,6 @@
-# Especificação Funcional e Relatório de Validação
+# Especificação funcional e relatório de validação: Windows 11 Pro
+
+[← Página do Windows 11](../README.md) · [Guia de formatação](Guia-Formatacao.md) · [Funcionalidades](../../FUNCIONALIDADES.md)
 
 **Arquivo de resposta de instalação automática do Windows 11 Pro: perfil Desenvolvimento + Jogos**
 
@@ -10,8 +12,7 @@
 | SHA-256 | `A278F27359C71EC34CD118D7D87A3D512838DBD636EF4CE47F97EB6330B989F5` |
 | Plataforma | Windows 11 Pro, x64, UEFI com TPM 2.0 e Secure Boot |
 | Mídia validada | ISO oficial em inglês (EUA), build 26300 |
-| Data | 10/12/2026 |
-| Elaborado por | Equipe de Qualidade |
+| Última atualização | 27/12/2026 (revisão 11) |
 | Situação | **Aprovado para uso** (revisão 9 aprovada em VM em 10/12/2026; revisões 10 e 11, uBlock Origin Lite e Fluent New Tab por atalho, aprovadas em VM em 27/12/2026 pela ISO do montador) |
 
 ---
@@ -390,6 +391,18 @@ Ficaram de fora: 3 políticas que não existem (`CommercialCopilotContextMenuEna
 | Rotina pós-internet | Tudo certo; Visual C++ falhando; assinatura falsa; Office falhando ou travado; barra de tarefas travada; placa de rede já ajustada; sem acesso ao hardware; erro de DNS; segundo logon com os atalhos opcionais apagados | Todos aprovados |
 | Instalador do idioma | Sucesso; falha sem internet | Aprovados |
 | Instalador do WSL | Recursos desligados; GitHub com 403; tudo falhando; Ubuntu já instalado | Aprovados |
+
+**Problemas encontrados e corrigidos antes da primeira versão pública:**
+
+| Problema | Correção |
+|---|---|
+| Um Visual C++ que falhava era marcado como instalado | A falha é detectada, e a etapa tenta de novo no próximo logon |
+| A rotina esperava a janela final do Office ser fechada | Espera só o instalador, com limite de tempo |
+| A tarefa agendada tinha limite de 6 horas e prioridade baixa | Sem limite de tempo e com prioridade normal |
+| A janela do PowerShell podia ficar visível e ser fechada sem querer | Roda escondida; o andamento aparece em um painel separado, que só lê o estado |
+| O instalador do WSL falhava se o Ubuntu já existisse | Reconhece a instalação existente |
+| O pacote de idioma podia trocar a ordem dos teclados | A lista original é restaurada |
+| O layout da barra de tarefas podia ficar travado | A rotina pós-internet também o destrava |
 
 ### 8.3 Instalação completa em máquina virtual (07/12/2026)
 

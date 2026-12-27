@@ -1,6 +1,9 @@
 # 🔬 Pesquisa de melhorias: Windows 11 (dezembro de 2026)
 
-Resultado de 5 agentes de pesquisa em paralelo, consolidado em 10/12/2026: desempenho e jogos, privacidade e serviços, interface e IA, rede e manutenção, e opções do gerador. **Nada foi implementado ainda.** Este documento é o cardápio para decidir o que entra no XML principal (`autounattend-oficial.xml`, antigo com-atalho).
+> [!NOTE]
+> **Documento histórico, de 10/12/2026.** O pacote A entrou na revisão 5, e as escolhas do pacote B, na revisão 6. O que vale hoje está na [especificação](Especificacao-Funcional.md) e em [FUNCIONALIDADES.md](../../FUNCIONALIDADES.md).
+
+Resultado de 5 agentes de pesquisa em paralelo, consolidado em 10/12/2026: desempenho e jogos, privacidade e serviços, interface e IA, rede e manutenção, e opções do gerador. Serviu de base para decidir o que entraria no `autounattend-oficial.xml`.
 
 **Conclusão geral:** o projeto já cobre quase tudo o que tem efeito comprovado em **latência e jogos**. O espaço que sobra está em **privacidade e telemetria**, **serviços e tarefas em segundo plano**, **segurança sem custo de desempenho** e **limpeza da interface**. Vários "tweaks" populares foram confirmados como **placebo** e ficam de fora.
 
@@ -100,7 +103,7 @@ Fases: **S** = specialize como SYSTEM · **DU** = usuário padrão · **UO** = p
 
 ---
 
-## 🅱️ Pacote B: opcionais (decisão sua)
+## 🅱️ Pacote B: opcionais (decisão do projeto)
 
 | Item | Para quê | Por que é opcional |
 |---|---|---|
@@ -142,7 +145,7 @@ Fases: **S** = specialize como SYSTEM · **DU** = usuário padrão · **UO** = p
 | Proteção de rede do Defender | Privacidade: Talvez · Rede: ganho pequeno | ❌ Não |
 | Teredo off | Rede: Talvez · Privacidade: quebra Xbox | ❌ Não |
 | NVMe APST | Desempenho: já está 0 · Rede: 200/2000 ms | 🤔 Conferir na VM antes |
-| Restauração do Sistema | Rede: religar | 🤔 Pacote B (decisão sua) |
+| Restauração do Sistema | Rede: religar | 🤔 Pacote B (decisão do projeto) |
 
 ---
 

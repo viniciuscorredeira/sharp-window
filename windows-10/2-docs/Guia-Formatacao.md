@@ -1,98 +1,131 @@
-# Guia de formatação: Windows 10 Pro 22H2 (autounattend-oficial.xml)
+# Guia de formatação: Windows 10 Pro 22H2
 
-Windows 10 Pro 22H2, focado em programação e jogos. Revisão 3, aprovada em VM em 10/12/2026.
+Do pendrive ao PC pronto para uso, com o `autounattend.xml` do Sharp Window. Vale para a revisão 6 dos ajustes.
 
-É a versão para Windows 10 da pasta `windows-11` (Windows Clean). As configurações são as mesmas do XML do Windows 11 (revisão 7); este guia explica **o que muda** e o passo a passo. Para o detalhe de cada otimização (latência, debloat, políticas), o guia do Windows 11 continua valendo, com as exceções da seção 2.
+[← Página do Windows 10](../README.md) · [Funcionalidades](../../FUNCIONALIDADES.md) · [Avisos importantes](../../README.md#avisos-importantes)
+
+> [!WARNING]
+> **O Windows 10 não recebe mais correções de segurança.** O suporte normal acabou em 14/10/2025, e a extensão para uso doméstico (ESU), em 13/10/2026. O antivírus ainda recebe definições, mas falhas do sistema não são mais corrigidas. Prefira o [Windows 11](../../windows-11/README.md) sempre que o PC permitir.
+
+## Sumário
+
+1. [Antes de começar](#1-antes-de-começar)
+2. [Durante a instalação](#2-durante-a-instalação)
+3. [Depois da instalação](#3-depois-da-instalação)
+4. [Ajustes manuais de latência](#4-ajustes-manuais-de-latência)
+5. [Se algo der errado](#5-se-algo-der-errado)
+6. [O que muda em relação ao Windows 11](#6-o-que-muda-em-relação-ao-windows-11)
+7. [Microsoft Edge](#7-microsoft-edge)
+8. [O que esperar no dia a dia](#8-o-que-esperar-no-dia-a-dia)
+9. [Testar antes em máquina virtual](#9-testar-antes-em-máquina-virtual)
 
 ---
 
-## 1. Antes de tudo: suporte
+## 1. Antes de começar
 
-**O Windows 10 não recebe mais atualizações de segurança.** O suporte normal acabou em 14/10/2025, e a extensão paga para uso doméstico (ESU) acabou em 13/10/2026. O Windows Update ainda entrega definições do antivírus (Defender), mas não corrige mais falhas do sistema.
+1. **Faça backup** de tudo o que importa no disco do Windows. Exporte os favoritos do navegador: no Edge, **Ctrl+Shift+O** → **...** → **Exportar favoritos**.
+2. **Crie o pendrive** com a [Media Creation Tool do Windows 10](https://www.microsoft.com/software-download/windows10) ou com o Rufus.
+   - Escolha **English (United States)**, Windows 10, 64 bits.
+   - No Rufus, **desmarque todas as personalizações do Windows**. Elas criam outro arquivo de resposta, que conflita com este.
+3. **Copie o `autounattend.xml` para a raiz do pendrive**, junto das pastas `boot`, `efi` e `sources`.
+   - No [pacote da versão](https://github.com/viniciuscorredeira/sharp-window/releases/latest), o arquivo já vem com o nome certo.
+   - Se pegar o `autounattend-oficial.xml` direto do repositório, renomeie para `autounattend.xml`.
+   - Deixe **só um** XML na raiz.
+4. **Na BIOS, ligue a virtualização da CPU** (SVM na AMD, VT-x na Intel). TPM e Secure Boot não são exigidos, mas deixe ligados se existirem, porque alguns anti-cheats pedem.
+5. **Desconecte o cabo de rede.**
 
-Na prática:
-- Prefira o **Windows 11** sempre que o PC aceitar.
-- Use o Windows 10 em PC que não roda o 11 ou quando algum programa ou jogo exigir o 10.
-- Mantenha navegador, jogos e programas atualizados: eles continuam recebendo correções mesmo no Windows 10.
+## 2. Durante a instalação
 
-## 2. O que muda em relação ao Windows 11
+1. **Dê boot pelo pendrive.**
+2. **Escolha o disco.** Selecione **somente o disco do Windows**, apague as partições **dele** e clique em **Next**. Não mexa nos outros discos.
+3. **Digite o nome do computador:** até 15 caracteres, com letras, números e hífen. Use um nome diferente do da sua conta.
+4. Se aparecer a tela de rede, clique em **I don't have internet** e depois em **Continue with limited setup**.
+5. **Crie a sua conta.** Ela já nasce como administradora. A senha é opcional: em branco, a conta fica sem senha.
+6. O Windows entra sozinho. Espere um ou dois minutos até a área de trabalho estabilizar.
 
-**Saiu (só existe no Windows 11):**
-- barra de tarefas à esquerda e "Finalizar tarefa" no clique direito da barra;
-- menu de contexto clássico (no Windows 10 ele já é o clássico);
-- Widgets, Recall, IA do Paint e do Bloco de Notas, seção "Recomendado" do Iniciar e Galeria do Explorador;
-- `sudo` do Windows;
-- botões Explorador e Configurações ao lado do Ligar no Iniciar;
-- **DNS criptografado (DoH):** o Windows 10 não tem esse recurso no sistema. Fica o DNS comum do Google. Se quiser criptografia, ligue no navegador (Edge: Configurações → Privacidade → "Usar DNS seguro").
-- **Proteção do LSA:** a forma usada no 11 não existe no 10; a do 10 grava uma trava no firmware difícil de desfazer, então ficou de fora.
+## 3. Depois da instalação
 
-**Entrou (só no Windows 10):**
-- Menu Iniciar **sem blocos** (tiles) e sem a lista "Mais usados";
-- barra sem "Notícias e interesses" (o clima), sem "Reunir agora", sem o botão da Cortana e sem o de Pessoas;
-- **Windows Update preso no Windows 10 22H2:** ele não oferece a troca para o Windows 11 sozinho;
-- o atalho **"Ativar o Windows + Office"** já vem do gerador (no 11 ele foi colado à mão no XML), e as mensagens dele ficaram sem acentos para não aparecerem com letras trocadas.
+1. **Conecte a internet.** O painel **"Configurando seu PC"** instala o Visual C++, o DirectX e o Office básico, em 15 a 40 minutos. Fechar o painel não interrompe nada; o atalho **Progresso da instalação** o reabre.
+2. **Quando terminar, aperte R** para reiniciar.
+3. **Abra o Edge de novo.** Ele é atualizado sozinho em segundo plano ([por quê](#7-microsoft-edge)). Se não reiniciou, feche todas as janelas dele e abra outra vez.
+4. **Entre no Office** com a conta que tem a sua licença.
+5. **Use os atalhos opcionais, se quiser:**
+   - **Instalar Português (Brasil):** instala o idioma sem trocar o do Windows.
+   - **Instalar WSL + Ubuntu:** clique, reinicie e clique de novo.
+   - **Instalar Fluent New Tab:** veja [como ligar a extensão](#7-microsoft-edge).
+   - **Ativar o Windows + Office:** roda um script de terceiros. Leia os [avisos](../../README.md#avisos-importantes) antes.
 
-**Igual ao Windows 11:** tema escuro, Desempenho Máximo, USB/PCIe/placa de rede sem economia de energia, HAGS, Modo de Jogo, jogos em janela otimizados, Integridade da Memória desligada, políticas de privacidade, apps removidos (Loja, Xbox, OneDrive, Teams...), ssh-agent automático, limpeza diária de temporários às 14:00, painel de progresso, Visual C++/DirectX/Office automáticos, atalhos opcionais de Português (Brasil) e WSL + Ubuntu, papel de parede.
+### Confira o resultado
 
-**Edge otimizado (revisões 3 a 6):** o Edge já vem pronto para ser o navegador do dia a dia, sem precisar instalar outro:
-- sem Copilot, barra lateral e IA; sem compras, jogos, propagandas e notícias na nova guia;
-- **Google** como buscador da barra de endereço, com sugestões enquanto você digita;
-- leve: não fica aberto escondido, não abre com o Windows, abas paradas há 5 minutos dormem;
-- privacidade: diagnóstico desligado, "Não rastrear" e prevenção de rastreamento Equilibrada;
-- extensão **uBlock Origin Lite** (bloqueia anúncios e rastreadores) instalada sozinha. Dá para desligar, não desinstalar. O Windows 10 vem com um Edge antigo, que não aceita essa extensão, então **o Edge é atualizado sozinho** assim que a internet é conectada. Uma janela antiga do Edge pode já estar aberta: alguns minutos depois de conectar a internet, feche **todas** as janelas dele e abra de novo. Se a extensão não aparecer, abra `edge://settings/help`, aguarde a atualização e clique em **Reiniciar**;
-- **Fluent New Tab** (nova guia personalizável) é opcional: abra o atalho **Instalar Fluent New Tab** da área de trabalho, clique em **Obter** e em **Adicionar extensão**. O Edge desliga a extensão logo em seguida e mostra um aviso: clique em **Ativar** nesse aviso e ligue o interruptor dela na página que abre (o "Ativar" da página da loja não basta). Na primeira nova guia, escolha **Manter alterações**. Depois pode apagar o atalho;
-- **login de conta bloqueado:** não dá para entrar com conta Microsoft no Edge, então não há sincronização. Antes de formatar, exporte os favoritos (Ctrl+Shift+O → "..." → Exportar favoritos) e depois importe.
+Baixe o [Verificar.ps1](../5-testes/Verificar.ps1), abra o PowerShell como administrador na pasta dele e rode:
 
-O Edge mostra "Seu navegador é gerenciado pela sua organização": é normal, é como o Windows indica as políticas. As opções travadas aparecem em cinza nas configurações; a lista completa está em `edge://policy`.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Verificar.ps1
+```
 
-**Por que o uBlock Origin Lite:** o uBlock Origin clássico usa um formato antigo de extensão (Manifest V2) que o Edge doméstico deixou de instalar em novembro de 2026. O Lite é do mesmo autor, no formato novo, e bloqueia anúncios e rastreadores do mesmo jeito para o uso comum.
-## 3. Riscos que sobram
+São 88 verificações. Só **"Tarefa PosFormatacao registrada"** deve falhar: a rotina terminou e apagou a própria tarefa. Se você já instalou o WSL, "Recursos do WSL desligados" também falha, e é normal.
 
-Os mesmos do Windows 11 (Integridade da Memória desligada, Xbox removido, economia de energia desligada), mais:
-- **Sem correções de segurança** (seção 1).
-- **Windows Update preso no 22H2:** se um dia você quiser o Windows 11 por atualização, apague as três chaves em `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` (`TargetReleaseVersion`, `ProductVersion`, `TargetReleaseVersionInfo`). O melhor, porém, é formatar com o XML do Windows 11.
-- **Anti-cheat e jogos novos:** alguns jogos recentes deixaram de suportar o Windows 10.
-- **WSL2:** funciona no Windows 10 22H2, mas recursos mais novos do WSL podem chegar só no 11.
+## 4. Ajustes manuais de latência
 
-## 4. Passo a passo da formatação real
+São os mesmos do Windows 11: driver de vídeo completo, taxa de atualização máxima do monitor, taxa variável, modo de baixa latência, limite de FPS e sobreposições. Siga a [lista do guia do Windows 11](../../windows-11/2-docs/Guia-Formatacao.md#4-ajustes-manuais-de-latência).
 
-**Antes de começar**
+## 5. Se algo der errado
 
-1. **Faça backup** de tudo que importa no disco do Windows (C:).
-2. **Crie o pendrive** com a **Media Creation Tool do Windows 10** (página "Download Windows 10" da Microsoft):
-   - Idioma: **English (United States)**; edição: Windows 10; arquitetura: 64 bits.
-   - **Não use as opções de personalização do Rufus**: elas injetam outro arquivo de respostas.
-3. **Copie o XML para a raiz do pendrive:** copie `1-pendrive\autounattend-oficial.xml` e **renomeie para `autounattend.xml`**. Deve haver só um XML na raiz.
-4. **Na BIOS:** virtualização da CPU ligada (SVM na AMD, VT-x na Intel). TPM e Secure Boot não são exigidos pelo Windows 10, mas deixe ligados se existirem (alguns anti-cheats pedem).
-5. **Tire o cabo de rede.**
+**A instalação travou.** Aperte **Shift+F10** para abrir o Prompt de Comando, renomeie o XML no pendrive e reinicie. A instalação volta a ser a manual. Exemplo, se o pendrive for `D:`:
 
-**Durante a instalação**
+```bat
+ren D:\autounattend.xml desligado.xml
+```
 
-6. Dê boot pelo pendrive.
-7. **Tela de discos:** selecione **somente o disco do Windows**, apague as partições **dele** e clique em Next. Não mexa nos outros discos.
-8. **Nome do computador:** até 15 caracteres (letras, números e hífen), diferente do nome da sua conta.
-9. Se aparecer a tela de rede, clique em **"I don't have internet"** e depois em **"Continue with limited setup"**.
-10. **Nome da conta:** digite o nome que quiser (já é administradora). Na senha, **deixe em branco e clique em Next**.
-11. O Windows entra sozinho. Espere a área de trabalho estabilizar (1–2 min).
+**Alguma instalação falhou.** Cada etapa tenta até 3 vezes, nos logons seguintes. Os registros ficam em:
 
-**Depois da instalação**
+| Arquivo | O que registra |
+|---|---|
+| `C:\ProgramData\PosFormatacao\PosInternet.log` | Visual C++, DirectX, Office, DNS e placa de rede |
+| `C:\ProgramData\AtualizarEdge\AtualizarEdge.log` | Atualização do Edge |
+| `C:\ProgramData\LimpezaTemp\Limpeza.log` | Limpeza diária |
+| `C:\Windows\Setup\Scripts\*.log` | Etapas da instalação |
 
-12. **Ligue o cabo de rede.** O painel "Configurando seu PC" abre sozinho e mostra o progresso do Visual C++, DirectX e Office (15 a 40 min). Fechar o painel não interrompe nada; o atalho "Progresso da instalação" reabre. No fim, ele oferece **[R] Reiniciar agora**.
-13. **Atalhos opcionais na área de trabalho:**
-    - **"Instalar Português (Brasil)":** instala o pacote de idioma sem trocar o idioma do Windows (testado no Windows 10).
-    - **"Instalar WSL + Ubuntu":** clique, reinicie, clique de novo.
-    - **"Ativar o Windows + Office":** pede confirmação (S/N) antes de baixar qualquer coisa.
-14. Entre com a sua conta no Office.
-15. **Ajustes manuais de latência** (iguais ao Windows 11): driver de vídeo completo do site do fabricante (instalação personalizada), cada monitor na taxa máxima, FreeSync/G-SYNC, modo de baixa latência no driver, limite de FPS uns 3 abaixo do Hz e overlays desligados.
+**Continua sem funcionar.** [Abra uma issue](https://github.com/viniciuscorredeira/sharp-window/issues/new/choose). Antes de colar um log, apague o nome do computador e o da conta.
 
-**Logs, se algo der errado**
+## 6. O que muda em relação ao Windows 11
 
-- `C:\ProgramData\PosFormatacao\PosInternet.log`: Office, VC++, DNS e placa de rede.
-- `C:\ProgramData\LimpezaTemp\Limpeza.log`: limpeza diária.
-- `C:\Windows\Setup\Scripts\*.log`: etapas da instalação.
+| Só no Windows 11 | Só no Windows 10 |
+|---|---|
+| Barra de tarefas à esquerda e "Finalizar tarefa" | Menu Iniciar sem blocos |
+| Menu de contexto clássico (o 10 já é assim) | Barra sem "Notícias e interesses", "Reunir agora", Cortana e Pessoas |
+| `sudo` e bloqueio do Recall e da IA do Paint e do Bloco de Notas | Windows Update preso no 22H2, sem oferta do Windows 11 |
+| DNS criptografado no sistema | Edge antigo da ISO atualizado sozinho |
+| Proteção do LSA | |
 
-**Plano de resgate:** se a instalação travar, aperte **Shift+F10**, renomeie o XML do pendrive (ex.: `ren D:\autounattend.xml desligado.xml`) e reinicie; a instalação volta a ser manual.
+- **DNS:** o Windows 10 não tem DNS criptografado no sistema, então fica o DNS comum do Google. Para criptografar, use a opção de DNS seguro do navegador.
+- **Proteção do LSA:** no Windows 10, ela grava uma trava no firmware difícil de desfazer, e por isso ficou de fora.
 
-## 5. Teste em máquina virtual
+O restante é igual. A lista completa, com uma coluna para cada Windows, está em [FUNCIONALIDADES.md](../../FUNCIONALIDADES.md).
 
-Veja o [Roteiro-Teste-Final.md](Roteiro-Teste-Final.md).
+## 7. Microsoft Edge
+
+O Edge vem pronto para o dia a dia: sem IA, sem propaganda, com o Google como buscador e sem ficar aberto em segundo plano.
+
+- **Atualização automática:** a ISO traz um Edge de 2021. Quando a internet é conectada, uma tarefa chama o atualizador oficial da Microsoft e se apaga ao terminar. Uma janela antiga já vem aberta no primeiro logon: feche **todas** alguns minutos depois e abra de novo.
+- **uBlock Origin Lite** se instala sozinho depois dessa atualização e bloqueia anúncios e rastreadores. Dá para desligar, mas não desinstalar. Se não aparecer, abra `edge://settings/help` e clique em **Reiniciar** no fim da atualização.
+- **Login bloqueado:** não dá para entrar com conta Microsoft no Edge, porque isso faria o navegador ignorar boa parte das políticas. Leve os favoritos por exportar e importar.
+- **"Gerenciado pela sua organização"** é como o Edge indica que há políticas. A lista está em `edge://policy`.
+
+**Para ligar o Fluent New Tab**, a nova guia personalizável:
+
+1. Abra o atalho **Instalar Fluent New Tab**, clique em **Obter** e em **Adicionar extensão**.
+2. O Edge desliga a extensão em seguida e mostra um aviso. Clique em **Ativar** **nesse aviso** e ligue o interruptor na página que abre. O "Ativar" da página da loja não basta.
+3. Abra uma nova guia e escolha **Manter alterações**.
+
+## 8. O que esperar no dia a dia
+
+- **Sem Microsoft Store e sem Xbox.** Jogos que exigem conta Xbox não entram, nem pela Steam.
+- **Sem notificações** na tela e sem o ditado por voz (Win+H).
+- **Alguns jogos e anti-cheats recentes** não suportam mais o Windows 10.
+- **Recursos novos do WSL** podem chegar só no Windows 11.
+- **Para liberar a troca para o Windows 11** pelo Windows Update, apague os valores `TargetReleaseVersion`, `ProductVersion` e `TargetReleaseVersionInfo` em `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate`. O recomendado, porém, é formatar com a versão do Windows 11.
+
+## 9. Testar antes em máquina virtual
+
+Dá para ver tudo funcionando no Hyper-V antes de formatar o PC. Siga o [roteiro de teste](Roteiro-Teste-Final.md).

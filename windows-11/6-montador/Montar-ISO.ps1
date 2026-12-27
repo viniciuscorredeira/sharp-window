@@ -1,5 +1,5 @@
 # Montar-ISO.ps1
-# Gera a ISO do Windows Clean a partir da ISO oficial do Windows 11 26H2, no seu proprio PC.
+# Gera a ISO do Sharp Window a partir da ISO oficial do Windows 11 26H2, no seu proprio PC.
 # A imagem do Windows (install.wim) nao e alterada: a ISO nova e a oficial + o autounattend.xml na raiz.
 # Nao precisa de administrador e nao muda nada no Windows deste PC.
 #
@@ -7,7 +7,7 @@
 #   .\Montar-ISO.ps1 -IsoOriginal C:\ISOs\Win11_26H2_English_x64.iso -Sha256 <codigo da pagina da Microsoft>
 param(
   [string]$IsoOriginal,
-  [string]$Saida,                 # padrao: Windows-Clean-26H2.iso, na pasta da ISO oficial
+  [string]$Saida,                 # padrao: Sharp-Window-26H2.iso, na pasta da ISO oficial
   [string]$Sha256,                # codigo publicado na pagina de download da Microsoft
   [string]$Xml,                   # padrao: autounattend-montador.xml
   [switch]$AceitarOutraVersao     # permite ISO que nao se identifica como 26H2 (build 26300)
@@ -29,7 +29,7 @@ if (-not $IsoOriginal) {
 }
 $IsoOriginal = & $completo $IsoOriginal
 if (-not (Test-Path -LiteralPath $IsoOriginal -PathType Leaf)) { throw "ISO nao encontrada: $IsoOriginal" }
-if (-not $Saida) { $Saida = Join-Path (Split-Path -Parent $IsoOriginal) 'Windows-Clean-26H2.iso' }
+if (-not $Saida) { $Saida = Join-Path (Split-Path -Parent $IsoOriginal) 'Sharp-Window-26H2.iso' }
 $Saida = & $completo $Saida
 if ($Saida -notlike '*.iso') { throw 'O arquivo de saida precisa terminar em .iso' }
 if (-not (Test-Path -LiteralPath (Split-Path -Parent $Saida))) { throw "A pasta de saida nao existe: $(Split-Path -Parent $Saida)" }
@@ -90,10 +90,10 @@ try {
   $wim = 'install.wim', 'install.esd' | ForEach-Object { Join-Path $r "sources\$_" } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
   if (-not $wim) { throw 'A ISO nao tem sources\install.wim nem sources\install.esd.' }
   $pro = Get-InfoWim $wim | Where-Object { $_.Edicao -eq 'Professional' } | Select-Object -First 1
-  if (-not $pro) { throw 'A ISO nao tem a edicao Pro, usada pelo Windows Clean.' }
+  if (-not $pro) { throw 'A ISO nao tem a edicao Pro, usada pelo Sharp Window.' }
   Write-Host ('{0}, build {1}.{2}, idioma {3}' -f $pro.Nome, $pro.Build, $pro.Revisao, $pro.Idioma)
   if ($pro.Arquitetura -ne '9') { throw 'A ISO precisa ser de 64 bits (x64).' }
-  if ($pro.Idioma -ne 'en-US') { throw "A ISO esta em $($pro.Idioma). O Windows Clean usa a versao English (United States); o formato e o teclado brasileiros ja vem configurados." }
+  if ($pro.Idioma -ne 'en-US') { throw "A ISO esta em $($pro.Idioma). O Sharp Window usa a versao English (United States); o formato e o teclado brasileiros ja vem configurados." }
   if ($pro.Build -ne $BUILD) {
     if (-not $AceitarOutraVersao) { throw "Esta ISO se identifica como build $($pro.Build), e a 26H2 e a $BUILD. Para usar mesmo assim, por sua conta: -AceitarOutraVersao" }
     Write-Host "ATENCAO: build $($pro.Build) em vez de $BUILD. Combinacao nao testada." -ForegroundColor Yellow
@@ -124,7 +124,7 @@ try {
 Move-Item -LiteralPath $parcial -Destination $Saida
 $hashNova = (Get-FileHash -LiteralPath $Saida).Hash
 [IO.File]::WriteAllLines($relatorio, [string[]]@(
-  'Windows Clean: relatorio da montagem'
+  'Sharp Window: relatorio da montagem'
   "Data:             $(Get-Date -Format 'dd/MM/yyyy HH:mm')"
   "ISO oficial:      $(Split-Path -Leaf $IsoOriginal)"
   "  SHA-256:        $hashOriginal"

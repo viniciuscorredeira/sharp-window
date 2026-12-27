@@ -1,4 +1,6 @@
-# Especificação funcional: autounattend-oficial.xml (Windows 10 Pro 22H2)
+# Especificação funcional: Windows 10 Pro 22H2
+
+[← Página do Windows 10](../README.md) · [Guia de formatação](Guia-Formatacao.md) · [Funcionalidades](../../FUNCIONALIDADES.md)
 
 ## 1. Identificação
 
@@ -57,7 +59,6 @@ Diferença de processo: aqui o XML gerado pelo build **já é o oficial**. O ata
 | W10-F11 | Atalho "Ativar" avisa se faltar o Office | Igual à F-192 do Windows 11, no `PrimeiroLogon-Extra.ps1` item 5 | VM-A (revisão 2) |
 | W10-F12 | Edge com sugestões de pesquisa | Igual à F-193 do Windows 11: política recomendada `SearchSuggestEnabled=1` | VM-A (revisão 2) |
 | W10-F13 | Painel de progresso não congela com clique | O `Progresso.ps1` desliga a "Edição Rápida" do console do Windows 10 (conhost) só na janela do painel. Com ela ligada, um clique na janela entra em modo de seleção e congela a tela (a instalação continuava; só o painel parava, como visto pelo usuário). No Windows 11 o painel abre no Terminal, que não tem esse problema | VM-A (revisão 2) |
-
 | W10-F14 | Edge otimizado | Igual às F-200 a F-205 do Windows 11 (revisão 9): 76 políticas travadas (sem IA, desempenho, sem recursos desnecessários, login bloqueado, privacidade com diagnóstico 0), Google por `ManagedSearchEngines`, sugestões recomendadas, uBlock Origin Lite (desde a revisão 4; antes, o uBlock Origin clássico, que deixou de instalar por ser Manifest V2) automático. Mesmo bloco no `Sistema-Extra.cmd`. A Fluent New Tab saiu daqui na revisão 5 (W10-F15) | VM-A (revisão 3) |
 | W10-F15 | Atalho "Instalar Fluent New Tab" | Igual à F-206 do Windows 11: atalho opcional na área de trabalho que abre a extensão na loja do Edge, porque o Edge recusa por política extensão que troca a nova guia em PC doméstico. A pessoa ainda precisa ligá-la em `edge://extensions`, pelo aviso do Edge. `PrimeiroLogon-Extra.ps1` item 6 | VM-A (revisão 5) |
 | W10-F16 | Edge atualizado sozinho | A ISO traz o Edge 92 (2021) e o uBlock Origin Lite exige o 128. A tarefa agendada `AtualizarEdge` (SYSTEM) começa no primeiro logon, espera a internet, chama o atualizador oficial que já vem com o Edge (`MicrosoftEdgeUpdate.exe`, modo silencioso) e se apaga quando a versão chega a 128 ou mais. Se não conseguir, tenta de novo quando o PC ligar, até 5 vezes. Não fecha o Edge: se estiver aberto, a versão nova vale ao reabrir. A pasta do script só aceita escrita de SYSTEM e Administradores. Fonte `3-fontes\AtualizarEdge.ps1` (base64, marcador `ATUALIZAR_EDGE_BASE64`), registrada no `PrimeiroLogon-Extra.ps1` item 7. Log: `C:\ProgramData\AtualizarEdge\AtualizarEdge.log` | VM-A (revisão 6) |

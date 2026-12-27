@@ -1,6 +1,8 @@
-# Montador da ISO Windows Clean (Windows 11 26H2)
+# Montador da ISO Sharp Window (Windows 11 26H2)
 
-Gera, no seu próprio PC, uma ISO do Windows 11 que já instala com os ajustes do Windows Clean. Você não precisa mais copiar o XML para o pendrive.
+Gera, no seu próprio PC, uma ISO do Windows 11 que já instala com os ajustes do Sharp Window, sem precisar copiar o XML para o pendrive.
+
+[← Página do Windows 11](../README.md) · [Guia de formatação](../2-docs/Guia-Formatacao.md) · [Avisos importantes](../../README.md#avisos-importantes)
 
 > **Situação: aprovado em máquina virtual em 27/12/2026** (Hyper-V, UEFI, Secure Boot e TPM ligados). A ISO instalou sozinha, 87 dos 88 itens do verificador passaram e o Windows Update levou o sistema da 26300.10251 para a 26300.10253. O item restante é esperado: a tarefa pós-internet se apaga ao concluir.
 >
@@ -11,9 +13,10 @@ Gera, no seu próprio PC, uma ISO do Windows 11 que já instala com os ajustes d
 ## Como usar
 
 1. Baixe o Windows 11 26H2 no [site da Microsoft](https://www.microsoft.com/software-download/windows11), em **English (United States)**, 64 bits. Serve a ISO direta ou a da Media Creation Tool.
-2. Dê dois cliques em **`Montar-ISO.cmd`** e escolha essa ISO.
-3. Se a página da Microsoft mostrar um código SHA-256 para a ISO, cole quando for pedido. A Media Creation Tool não tem esse código: só aperte Enter.
-4. Espere alguns minutos. A `Windows-Clean-26H2.iso` aparece na mesma pasta, com um relatório ao lado.
+2. [Baixe este repositório](https://github.com/viniciuscorredeira/sharp-window/archive/refs/heads/main.zip), extraia o `.zip` inteiro e abra a pasta `windows-11\6-montador`.
+3. Dê dois cliques em **`Montar-ISO.cmd`** e escolha a ISO.
+4. Se a página da Microsoft mostrar um código SHA-256 para a ISO, cole quando for pedido. A Media Creation Tool não tem esse código: só aperte Enter.
+5. Espere alguns minutos. A `Sharp-Window-26H2.iso` aparece na mesma pasta, com um relatório ao lado.
 
 Não precisa de administrador nem de instalar nada. São necessários uns 9 GB livres.
 
@@ -50,7 +53,7 @@ A imagem do Windows (`install.wim` ou `install.esd`) não é alterada. Os ajuste
 **Testar na VM** (Hyper-V, como administrador):
 
 ```powershell
-..\5-testes\CriarVM-Teste.ps1 -IsoWindows 'C:\caminho\Windows-Clean-26H2.iso' -IsoPronta -Nome 'Teste-ISO'
+..\5-testes\CriarVM-Teste.ps1 -IsoWindows 'C:\caminho\Sharp-Window-26H2.iso' -IsoPronta -Nome 'Teste-ISO'
 ```
 
 Para conferir os 88 itens dentro da VM, gere a ISO do verificador com `..\5-testes\CriarIsoVerificador.ps1`, coloque-a no DVD da VM e dê dois cliques em `Verificar.cmd`. O `VerificarEdge.cmd`, no mesmo disco, confere só o Edge em detalhes.

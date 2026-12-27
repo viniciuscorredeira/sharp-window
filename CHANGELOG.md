@@ -1,0 +1,64 @@
+# Histórico de mudanças
+
+O que mudou em cada versão publicada do Sharp Window. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+Cada Windows tem a sua própria **revisão** dos ajustes, com o histórico técnico na especificação do [Windows 11](windows-11/2-docs/Especificacao-Funcional.md#10-histórico-de-revisões) e do [Windows 10](windows-10/2-docs/Especificacao-Funcional.md#7-histórico).
+
+| Versão | Data | Windows 11 | Windows 10 |
+|---|---|---|---|
+| [1.3.0](#130---2026-12-27) | 27/12/2026 | Revisão 11 | Revisão 6 |
+| [1.2.0](#120---2026-12-27) | 27/12/2026 | Revisão 11 | Revisão 5 |
+| [1.1.0](#110---2026-12-14) | 14/12/2026 | Revisão 10 | Revisão 4 |
+| [1.0.0](#100---2026-12-11) | 11/12/2026 | Revisão 9 | Revisão 3 |
+
+## [Não publicado]
+
+### Alterado
+
+- **Novo nome: Sharp Window.** Até a 1.3.0, o projeto se chamava Windows Clean. Os pacotes já publicados mantêm o nome antigo no arquivo.
+- O montador agora salva a ISO como `Sharp-Window-26H2.iso`.
+- README, guias e páginas de cada versão reescritos para quem chega ao projeto pela primeira vez.
+
+### Adicionado
+
+- Logo do projeto.
+- Este histórico, o [guia de contribuição](CONTRIBUTING.md), a [política de segurança](SECURITY.md) e os modelos de issue e de pull request.
+
+## [1.3.0] - 2026-12-27
+
+### Adicionado
+
+- **Windows 10:** o Edge antigo da ISO é atualizado sozinho quando a internet é conectada, pelo atualizador oficial da Microsoft (W10-F16).
+
+### Corrigido
+
+- **Windows 10:** o uBlock Origin Lite não se instalava enquanto o Edge não fosse atualizado, porque a extensão exige uma versão mais nova que a da ISO.
+
+## [1.2.0] - 2026-12-27
+
+### Adicionado
+
+- [Montador da ISO](windows-11/6-montador/README.md) do Windows 11 26H2, que gera no próprio PC uma ISO já com os ajustes.
+- `VerificarEdge.ps1`, que confere as políticas e as extensões do Edge item por item.
+
+### Alterado
+
+- O Fluent New Tab virou um atalho opcional nas duas versões, porque o Edge recusa a instalação automática de extensões que trocam a nova guia (F-206 e W10-F15).
+
+## [1.1.0] - 2026-12-14
+
+### Alterado
+
+- O uBlock Origin Lite entrou no lugar do uBlock Origin, que usa um formato antigo de extensão (Manifest V2) e deixou de ser instalado pelo Edge.
+
+## [1.0.0] - 2026-12-11
+
+### Adicionado
+
+- Primeira versão pública, com pacotes para o Windows 11 Pro e o Windows 10 Pro 22H2.
+
+[Não publicado]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.3.0...main
+[1.3.0]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/viniciuscorredeira/sharp-window/releases/tag/v1.0.0

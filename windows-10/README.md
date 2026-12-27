@@ -1,22 +1,45 @@
-# Windows 10 Pro 22H2 sem intervenção (programação + jogos)
+# Sharp Window para Windows 10 Pro 22H2
 
-Versão para Windows 10 da pasta `windows-11` (Windows Clean). Mesmas configurações, adaptadas ao Windows 10.
+Os mesmos ajustes da [versão para Windows 11](../windows-11/README.md), adaptados ao Windows 10.
 
-- 📀 **XML para o pendrive:** `1-pendrive\autounattend-oficial.xml` (copie para a raiz do pendrive como `autounattend.xml`).
-- ⚠️ **Atenção:** o Windows 10 não recebe mais atualizações de segurança da Microsoft. Use sabendo disso.
-- ✅ **Situação:** projeto **finalizado** em 10/12/2026 (revisão 3 aprovada em VM). ✅ Revisão 4 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin, que deixou de instalar. ✅ Revisão 5 (27/12/2026): Fluent New Tab por atalho opcional, porque o Edge não deixa instalá-la sozinha. ✅ Revisão 6 (27/12/2026): o Edge antigo da ISO se atualiza sozinho, para o uBlock Origin Lite instalar. As três aprovadas em VM em 27/12/2026. Histórico: revisão 1 aprovada em VM em 10/12/2026 (81 de 82 verificações OK; só a esperada "Tarefa PosFormatacao registrada" falhou). O atalho "Instalar Português (Brasil)" também funcionou. ✅ Revisão 2 (janela do nome do PC em português, aviso do Office no atalho Ativar, sugestões do Edge, painel que não congela) aprovada em VM no mesmo dia. ✅ Revisão 3 (Edge otimizado: sem IA, Google, leve, sem login de conta, uBlock Origin e Fluent New Tab) aprovada em VM no mesmo dia.
+[← Página inicial](../README.md) · [Guia de formatação](2-docs/Guia-Formatacao.md) · [Funcionalidades](../FUNCIONALIDADES.md) · [Novidades](../CHANGELOG.md)
+
+> [!WARNING]
+> **O Windows 10 não recebe mais correções de segurança da Microsoft.** Use o Windows 11 sempre que o PC permitir.
+
+## Como usar
+
+1. [Baixe o pacote para o pendrive](https://github.com/viniciuscorredeira/sharp-window/releases/latest/download/Windows-Clean-Windows-10-Pro-22H2-pendrive.zip).
+2. Siga o [guia de formatação](2-docs/Guia-Formatacao.md).
+3. Leia os [avisos importantes](../README.md#avisos-importantes) antes de instalar.
+
+## Situação
+
+| Item | Estado |
+|---|---|
+| Revisão dos ajustes | 6, de 27/12/2026 |
+| Teste em máquina virtual | ✅ 87 de 88 verificações, e 90 de 90 no Edge. A falha é esperada: a tarefa pós-internet se apaga ao terminar |
+| Como foi testada | Com o mesmo XML do pacote e a ISO oficial em inglês |
+| Ainda não testado | Revisão 6 em um PC real e o atalho de ativação |
+
+O histórico completo está na [especificação](2-docs/Especificacao-Funcional.md#7-histórico).
 
 ## O que muda em relação ao Windows 11
 
-- Sem as opções que só existem no 11 (barra à esquerda, Widgets, menu de contexto clássico, Sudo, Recall/IA).
-- Menu Iniciar sem blocos, sem "Mais usados"; barra sem "Notícias e interesses", Cortana, Pessoas e "Reunir agora".
-- O Windows Update fica preso no Windows 10 22H2 (não oferece o Windows 11).
-- DNS do Google sem criptografia no sistema (o Windows 10 não tem esse recurso; o navegador pode ter).
+- **Sai o que só existe no 11:** barra à esquerda, widgets, `sudo`, Recall e IA do Paint e do Bloco de Notas.
+- **Entra o que só o 10 precisa:** Iniciar sem blocos e barra sem "Notícias e interesses", Cortana, Pessoas e "Reunir agora".
+- **O Windows Update fica no 22H2** e não oferece o Windows 11.
+- **O DNS do Google não é criptografado**, porque o Windows 10 não tem esse recurso no sistema.
+- **O Edge antigo da ISO se atualiza sozinho**, para o uBlock Origin Lite poder se instalar.
 
-## 📌 Pendências
+## Pastas
 
-- ✅ Verificador (`5-testes\Verificar.ps1`) adaptado para o Windows 10: 88 verificações.
-- ✅ Testado numa VM com a ISO oficial do Windows 10 em inglês (bancada em `bancada\windows-10`).
-- ✅ Atalho "Instalar Português (Brasil)" testado no Windows 10.
-- ✅ Documentação em `2-docs\`: [guia de formatação](2-docs/Guia-Formatacao.md), [roteiro de teste](2-docs/Roteiro-Teste-Final.md) e [especificação](2-docs/Especificacao-Funcional.md).
-- 💤 Proteção do LSA fora até você decidir (no Windows 10 ela grava uma trava no firmware, difícil de desfazer).
+| Pasta | Conteúdo |
+|---|---|
+| [1-pendrive](1-pendrive) | O XML oficial, pronto para copiar. Não edite à mão |
+| [2-docs](2-docs) | [Guia](2-docs/Guia-Formatacao.md), [especificação](2-docs/Especificacao-Funcional.md) e [roteiro de teste](2-docs/Roteiro-Teste-Final.md) |
+| [3-fontes](3-fontes) | Scripts que vão dentro do XML |
+| [4-gerador](4-gerador) | `build.ps1`, que monta o XML, e o papel de parede |
+| [5-testes](5-testes) | Verificador, criação de VM e testes simulados |
+
+Para mudar alguma coisa, comece pelo [guia de contribuição](../CONTRIBUTING.md) e pelo [CLAUDE.md](CLAUDE.md), que descreve o fluxo técnico.

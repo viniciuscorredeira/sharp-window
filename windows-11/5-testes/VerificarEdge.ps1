@@ -1,5 +1,5 @@
 # VerificarEdge.ps1
-# Confere, item por item, o Microsoft Edge configurado pelo Windows Clean (F-085, F-126, F-193 e F-200 a F-205).
+# Confere, item por item, o Microsoft Edge configurado pelo Sharp Window (F-085, F-126, F-193 e F-200 a F-205).
 # So le: nao muda nada no PC. Nao precisa de administrador; rode na conta que usa o Edge.
 # Antes, abra o Edge uma vez com internet e espere 1 minuto: e quando ele baixa o uBlock Origin Lite.
 #   powershell.exe -ExecutionPolicy Bypass -File .\VerificarEdge.ps1
@@ -184,7 +184,7 @@ else {
 
 $chave = Get-Item -LiteralPath $ChavePoliticas -ErrorAction SilentlyContinue
 $outras = @(if ($chave) { $chave.GetValueNames() | Where-Object { $_ -and $_ -notin $conhecidas } })
-if ($outras) { ''; "Politicas que nao sao do Windows Clean (so informacao): $($outras -join ', ')" }
+if ($outras) { ''; "Politicas que nao sao do Sharp Window (so informacao): $($outras -join ', ')" }
 ''
 "RESULTADO: $($script:total - $script:falhas.Count) de $($script:total) OK"
 if ($script:falhas.Count) { 'Falharam:'; $script:falhas | ForEach-Object { "  - $_" } }

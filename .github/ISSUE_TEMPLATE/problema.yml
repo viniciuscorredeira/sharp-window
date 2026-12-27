@@ -1,0 +1,67 @@
+name: Relatar um problema
+description: Algo falhou na instalação ou não funcionou depois dela.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Falha de segurança? Use o [relato privado](https://github.com/viniciuscorredeira/sharp-window/security/advisories/new), não esta página.
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11 Pro
+        - Windows 10 Pro 22H2
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Sharp Window
+      description: Está no título da página onde você baixou.
+      placeholder: "1.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: forma
+    attributes:
+      label: Como você instalou
+      options:
+        - Pacote para o pendrive
+        - ISO gerada pelo montador
+        - Máquina virtual
+        - Outra forma
+    validations:
+      required: true
+  - type: dropdown
+    id: etapa
+    attributes:
+      label: Quando aconteceu
+      options:
+        - Ao gravar o pendrive ou gerar a ISO
+        - Durante a instalação
+        - No primeiro logon, ainda sem internet
+        - Depois de conectar a internet
+        - Usando o PC, depois de tudo pronto
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu
+      description: Conte o que você esperava e o que apareceu. Prints ajudam.
+    validations:
+      required: true
+  - type: input
+    id: iso
+    attributes:
+      label: ISO usada
+      description: Idioma, versão e de onde baixou.
+      placeholder: Inglês (Estados Unidos), 26H2, Media Creation Tool
+  - type: textarea
+    id: logs
+    attributes:
+      label: Resultado do verificador ou logs
+      description: "Apague antes o nome do computador e o da conta. Onde ficam os logs: veja o CONTRIBUTING.md."
+      render: text

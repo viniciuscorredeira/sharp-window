@@ -1,0 +1,33 @@
+name: Sugerir uma melhoria
+description: Um ajuste novo, uma mudança ou uma correção na documentação.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Vale para
+      options:
+        - Windows 11 e Windows 10
+        - Só Windows 11
+        - Só Windows 10
+        - Documentação
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que você propõe
+      description: Se for um ajuste do Windows, informe a chave, a política ou o comando.
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte ou teste
+      description: Documentação da Microsoft, medição ou teste que mostre o efeito.

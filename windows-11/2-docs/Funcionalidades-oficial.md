@@ -1,4 +1,6 @@
-# 🪟 Funcionalidades: `autounattend-oficial.xml`
+# 🪟 Funcionalidades e validação: Windows 11 Pro
+
+[← Página do Windows 11](../README.md) · [Lista das duas versões](../../FUNCIONALIDADES.md)
 
 Windows 11 Pro instalado e configurado sem intervenção, para um PC de **programação + jogos**: baixa latência ⚡, pouco rodando em segundo plano 🧹 e privacidade 🔒.
 
@@ -67,7 +69,7 @@ Windows 11 Pro instalado e configurado sem intervenção, para um PC de **progra
 | 🔇 | F-041 | Sem sons do sistema | Esquema "Sem sons". | 📄 |
 | 🧹 | F-042 | Sem ícone do Edge | Remove o atalho do Edge da área de trabalho. | 🧪 |
 | ⏻ | F-043 | Atalhos no Iniciar | Botões Explorador e Configurações ao lado do botão Ligar. | 🧪 |
-| 🏝️ | F-044 | Papel de parede Kame House | Imagem embutida no XML, aplicada a cada conta no primeiro logon. Não precisa de internet. || 🧪 |
+| 🏝️ | F-044 | Papel de parede Kame House | Imagem embutida no XML, aplicada a cada conta no primeiro logon. Não precisa de internet. | 🧪 |
 
 ## 👨‍💻 Produtividade e desenvolvimento
 
@@ -207,24 +209,24 @@ Windows 11 Pro instalado e configurado sem intervenção, para um PC de **progra
 
 | | ID | Funcionalidade | Descrição | Validação |
 |---|---|---|---|---|
-| 📉 | F-170 | Menos telemetria | Sem CEIP, sem pedidos de feedback, sem nome do PC nos dados, logs de diagnóstico limitados, .NET e PowerShell sem telemetria. || 🧪 |
-| ⌨️ | F-171 | Sem coleta de escrita e voz | Não envia o que você digita ou escreve; apps não ativam por voz. ⚠️ O ditado (Win+H) para de funcionar. || 🧪 |
-| 🤖 | F-172 | IA travada | Recall e Click to Do bloqueados; Paint e Bloco de Notas sem botões de IA. || 🧪 |
-| 🌐 | F-173 | Edge e Office mais limpos | Edge sem barra lateral, Compras, Rewards, anúncios e segundo plano; Office sem telemetria opcional; sem a tela "Vamos terminar de configurar seu PC". || 🧪 |
-| ⚙️ | F-174 | Menos coisa escondida | 4 serviços e ~9 tarefas agendadas de telemetria desligados; OneNote e OneSync removidos. || 🧪 |
-| 🧹 | F-175 | Interface mais limpa | Iniciar sem "Recomendado", Explorador sem "Galeria" e sem anúncios, submenus 4× mais rápidos. || 🧪 |
-| 🛡️ | F-176 | Segurança sem perder desempenho | Defender em prioridade baixa + bloqueio de apps indesejados, 2 regras contra drivers maliciosos, LSA protegido, sem Assistência Remota e sem LLMNR. ⚠️ Programa antigo de RGB/ventoinha pode ser bloqueado. || 🧪 |
-| 🔄 | F-177 | Atualizações e diagnóstico | Windows Update também atualiza .NET e Visual C++; tela azul mostra o código do erro e salva minidump. || 🧪 |
+| 📉 | F-170 | Menos telemetria | Sem CEIP, sem pedidos de feedback, sem nome do PC nos dados, logs de diagnóstico limitados, .NET e PowerShell sem telemetria. | 🧪 |
+| ⌨️ | F-171 | Sem coleta de escrita e voz | Não envia o que você digita ou escreve; apps não ativam por voz. ⚠️ O ditado (Win+H) para de funcionar. | 🧪 |
+| 🤖 | F-172 | IA travada | Recall e Click to Do bloqueados; Paint e Bloco de Notas sem botões de IA. | 🧪 |
+| 🌐 | F-173 | Edge e Office mais limpos | Edge sem barra lateral, Compras, Rewards, anúncios e segundo plano; Office sem telemetria opcional; sem a tela "Vamos terminar de configurar seu PC". | 🧪 |
+| ⚙️ | F-174 | Menos coisa escondida | 4 serviços e ~9 tarefas agendadas de telemetria desligados; OneNote e OneSync removidos. | 🧪 |
+| 🧹 | F-175 | Interface mais limpa | Iniciar sem "Recomendado", Explorador sem "Galeria" e sem anúncios, submenus 4× mais rápidos. | 🧪 |
+| 🛡️ | F-176 | Segurança sem perder desempenho | Defender em prioridade baixa + bloqueio de apps indesejados, 2 regras contra drivers maliciosos, LSA protegido, sem Assistência Remota e sem LLMNR. ⚠️ Programa antigo de RGB/ventoinha pode ser bloqueado. | 🧪 |
+| 🔄 | F-177 | Atualizações e diagnóstico | Windows Update também atualiza .NET e Visual C++; tela azul mostra o código do erro e salva minidump. | 🧪 |
 
 ## 🅱️ Revisão 6: escolhas do pacote B (10/12/2026)
 
 | | ID | Funcionalidade | Descrição | Validação |
 |---|---|---|---|---|
-| 📁 | F-180 | Sem nomes curtos 8.3 | Criar milhares de arquivos (npm, builds) fica mais rápido. || 🧪 |
-| 📂 | F-181 | Explorador mais rápido | Não adivinha o tipo de pasta; pastas grandes abrem mais rápido. Música e fotos perdem colunas especiais. || 🧪 |
-| 🔑 | F-182 | ssh-agent automático | Git com chave SSH: `ssh-add` uma vez e não pede mais a senha. || 🧪 |
-| 🪟 | F-183 | Iniciar sem listas | Sem "Mais usados" e "Adicionados recentemente". || 🧪 |
-| 🧹 | F-184 | Limpeza | Tiradas 2 políticas que não funcionavam no Windows Pro. || 🧪 |
+| 📁 | F-180 | Sem nomes curtos 8.3 | Criar milhares de arquivos (npm, builds) fica mais rápido. | 🧪 |
+| 📂 | F-181 | Explorador mais rápido | Não adivinha o tipo de pasta; pastas grandes abrem mais rápido. Música e fotos perdem colunas especiais. | 🧪 |
+| 🔑 | F-182 | ssh-agent automático | Git com chave SSH: `ssh-add` uma vez e não pede mais a senha. | 🧪 |
+| 🪟 | F-183 | Iniciar sem listas | Sem "Mais usados" e "Adicionados recentemente". | 🧪 |
+| 🧹 | F-184 | Limpeza | Tiradas 2 políticas que não funcionavam no Windows Pro. | 🧪 |
 
 ## 🧹 Revisão 7: limpeza automática (10/12/2026)
 
@@ -249,5 +251,5 @@ Windows 11 Pro instalado e configurado sem intervenção, para um PC de **progra
 | ⚡ | F-202 | Edge leve e limpo | Não fica aberto escondido, abas paradas dormem, sem compras, jogos, propagandas e notícias. | 🧪 |
 | 🔒 | F-203 | Sem login de conta | Ninguém conecta conta Microsoft no Edge; favoritos vão por exportar/importar. | 🧪 |
 | 🛡️ | F-204 | Privacidade no Edge | Diagnóstico desligado, "Não rastrear" e prevenção de rastreamento Equilibrada. | 🧪 |
-| 🧩 | F-205 | Extensões automáticas | uBlock Origin Lite já vem instalado (desde a revisão 10, porque o uBlock Origin clássico deixou de instalar). | 📄 |
-| 🧩 | F-206 | Atalho "Instalar Fluent New Tab" | Abre a extensão na loja do Edge; você clica em Obter e depois liga a extensão no aviso do Edge (ele não deixa instalar esta sozinha). | 📄 |
+| 🧩 | F-205 | Extensões automáticas | uBlock Origin Lite já vem instalado (desde a revisão 10, porque o uBlock Origin clássico deixou de instalar). | 🧪 |
+| 🧩 | F-206 | Atalho "Instalar Fluent New Tab" | Abre a extensão na loja do Edge; você clica em Obter e depois liga a extensão no aviso do Edge (ele não deixa instalar esta sozinha). | 🧪 |

@@ -1,28 +1,40 @@
-# Roteiro de Teste Final
+# Roteiro de teste em VM: Windows 11 Pro
+
+Testa o XML em uma máquina virtual do Hyper-V antes de formatar o PC de verdade.
+
+[← Página do Windows 11](../README.md) · [Guia de formatação](Guia-Formatacao.md) · [Especificação](Especificacao-Funcional.md)
 
 | Campo | Valor |
 |---|---|
-| Documento | QA-AUTOUNATTEND-002 |
 | Artefato testado | `autounattend-oficial.xml` (o SHA-256 deve ser igual ao da `Especificacao-Funcional.md`). **Na VM, não clique** no atalho "Ativar o Windows + Office". |
 | Ambiente | Hyper-V, VM "Teste-XML" recriada do zero |
-| Ferramentas | `bancada\windows-11\autounattend.xml` (cópia idêntica do artefato) e `bancada\windows-11\verificar10.iso` (88 verificações) |
+| Ferramentas | `CriarVM-Teste.ps1` e `CriarIsoVerificador.ps1`, em `windows-11\5-testes` (88 verificações) |
+| O PC precisa de | 8 GB de RAM livres, uns 40 GB de disco e Windows Pro, com virtualização ligada na BIOS |
 | Referência | Os IDs (F-xxx) são os da `Especificacao-Funcional.md` |
 
 **Como usar:** siga as fases em ordem e marque cada item. Se algo sair diferente do esperado, pare e anote a fase, o ID, o que apareceu e, se possível, tire um print.
 
-Rode os comandos marcados **[Host]** no PowerShell do seu PC e os marcados **[VM]** dentro da máquina virtual, sempre **como Administrador**.
+Rode os comandos marcados **[Host]** no PowerShell do seu PC, **na pasta do repositório**, e os marcados **[VM]** dentro da máquina virtual, sempre **como Administrador**.
+
+**Só na primeira vez,** ative o Hyper-V e reinicie o PC:
+
+```powershell
+Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -All
+```
+
+Baixe também a [ISO oficial do Windows 11](https://www.microsoft.com/software-download/windows11) em **English (United States)**, 64 bits.
 
 ---
 
-## Fase 0: Recriar a VM
+## Fase 0: Criar a VM
 
-**[Host]** Confira que o XML de teste é o artefato documentado. A resposta deve ser `True`:
+**[Host]** Confira que o XML é o documentado. O código deve ser igual ao SHA-256 da [especificação](Especificacao-Funcional.md):
 
 ```powershell
-(Get-FileHash "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\autounattend.xml").Hash -eq (Get-FileHash "$env:USERPROFILE\Documents\Projetos\windows-clean\windows-11\1-pendrive\autounattend-oficial.xml").Hash
+Get-FileHash .\windows-11\1-pendrive\autounattend-oficial.xml
 ```
 
-**[Host]** Apague a VM anterior (feche antes a janela de conexão dela):
+**[Host]** Se já existir uma VM de teste, feche a janela dela e apague. **Isso é definitivo:**
 
 ```powershell
 Stop-VM -Name Teste-XML -TurnOff -Force -ErrorAction SilentlyContinue
@@ -39,8 +51,10 @@ Remove-Item "$env:PUBLIC\Documents\Hyper-V\Teste-XML" -Recurse -Force
 **[Host]** Crie a VM nova:
 
 ```powershell
-powershell.exe -ExecutionPolicy Bypass -File "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\CriarVM-Teste.ps1" -IsoWindows "$env:USERPROFILE\Downloads\Windows11_Client_x64_en-us_26300_9457.iso"
+powershell.exe -ExecutionPolicy Bypass -File .\windows-11\5-testes\CriarVM-Teste.ps1 -IsoWindows "$env:USERPROFILE\Downloads\Windows11.iso"
 ```
+
+Troque o caminho pelo da sua ISO. A VM usa TPM e Secure Boot e começa com a rede **desconectada**.
 
 - [ ] O script terminou com "VM 'Teste-XML' criada", sem erro.
 
@@ -82,10 +96,16 @@ Inicie a VM e aperte uma tecla em "Press any key to boot from CD or DVD".
 | [ ] | F-092 | Configurações → Sistema → Energia | Tela desliga em 10 min; suspensão "Nunca" |
 | [ ] | F-079 | Apertar Shift 5 vezes | Nada acontece |
 
-**[Host]** Coloque o ISO do verificador no DVD da VM:
+**[Host]** Crie a ISO do verificador:
 
 ```powershell
-Get-VMDvdDrive -VMName Teste-XML | Where-Object { $_.Path -like '*autounattend.iso' -or $_.Path -like '*verificar*.iso' } | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-11\verificar10.iso"
+powershell.exe -ExecutionPolicy Bypass -File .\windows-11\5-testes\CriarIsoVerificador.ps1 -Destino .\bancada\windows-11\verificar.iso
+```
+
+**[Host]** Coloque essa ISO no DVD da VM:
+
+```powershell
+Get-VMDvdDrive -VMName Teste-XML | Where-Object { $_.Path -like '*autounattend.iso' -or $_.Path -like '*verificar*.iso' } | Set-VMDvdDrive -Path (Resolve-Path .\bancada\windows-11\verificar.iso).Path
 ```
 
 **[VM]** Rode o verificador:
@@ -153,11 +173,11 @@ Clear-DnsClientCache; Resolve-DnsName microsoft.com -DnsOnly | Out-Null; Get-Net
 
 | Fase | Resultado (Aprovado / Reprovado) | Observações |
 |---|---|---|
-| 0. Recriar a VM | | |
+| 0. Criar a VM | | |
 | 1. Instalação | | |
 | 2. Primeiro logon | | |
 | 3. Pós-internet | | |
 | 4. Verificação final | | |
 | 5. Opcionais | | |
 
-**Critério de aprovação:** fases 0 a 4 aprovadas. Com isso, os itens da especificação marcados "XML" e o F-043 passam a ter validação em VM.
+**Critério de aprovação:** fases 0 a 4 aprovadas.
