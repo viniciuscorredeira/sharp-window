@@ -73,6 +73,8 @@ Legenda: **VM-A** = aprovado no teste em VM da seção 5; **XML** = conferido no
 - "Iniciar sem Mais usados/Recentes" passou a olhar `Start_TrackProgs`;
 - a lista de apps removidos ganhou os do Windows 10.
 
+Para a ISO do aplicativo: `-Montador` deixa de fora o que só existe no XML do pendrive, e `-Manteve` recebe os itens que a pessoa desligou (`Store`, `Xbox`, `Paint3D`, `WordPad`, `IniciarVazio`, `SemWidgets` e `TemaEscuro`) e confere que eles ficaram como a Microsoft entrega. Sem esses parâmetros, continuam as 88.
+
 O `TesteDns.ps1` do Windows 11 não foi trazido: ele testa DoH.
 
 ## 5. Teste em máquina virtual (10/12/2026)
@@ -92,6 +94,22 @@ Não exercitados: o atalho "Ativar o Windows + Office" (de propósito), o atalho
 ### 5.1 Teste da revisão 2 (10/12/2026)
 
 Artefato: revisão 2 (SHA-256 `F8EB4DA2...ADB200C8`), em VM nova `Teste-W10`, com a `verificar10-r2.iso` (84 verificações). Resultado relatado pelo usuário: tudo funcionando. Conferidos: janela do nome do computador em português (inclusive a mensagem de nome inválido), aviso do Office no atalho Ativar antes de o Office existir (respondido N), painel de progresso continuando a atualizar depois de clicar dentro dele, sugestões de pesquisa no Edge e o verificador nas duas fases.
+
+### 5.2 Teste da ISO do aplicativo (27/12/2026)
+
+ISO montada pelo aplicativo a partir da ISO oficial do Windows 10 22H2, no modo Personalizar, com 7 itens desligados (Microsoft Store, Xbox, Paint 3D, WordPad, Tema escuro, Sem Notícias e interesses e Iniciar sem blocos). VM nova `Teste-App10`, geração 2, com TPM e Secure Boot ligados.
+
+| Fase | Resultado |
+|---|---|
+| Instalação | Aprovado: só disco, nome do PC e conta foram respondidos |
+| Sem internet | `Verificar.ps1 -Montador -Manteve ...`: 92 de 93; só "DNS do Google" (esperado) |
+| Com internet, no fim | 92 de 93; só "Tarefa PosFormatacao registrada" (esperado) |
+| Edge | Foi do 92 para o 159 sozinho, e o uBlock Origin Lite apareceu ligado ao abrir o Edge novo. `VerificarEdge.ps1`: só "WebView2 instalado" falhou. É o Office quem o instala, em segundo plano, e ele não tinha chegado cerca de 6 minutos depois do Office, nem ao reiniciar e abrir o Word. No teste da revisão 6 ele chegou (W10-10). Reconferir na próxima VM |
+| Itens mantidos | Tema claro, botão de Notícias e blocos do Iniciar no lugar; Store, Paint 3D e WordPad abrem |
+
+O que a pessoa encontra ao manter a Store e o Xbox, por causa da idade da ISO: a Store pede uma atualização na primeira vez e depois funciona; o Xbox da ISO (2019) fecha ao abrir até ser atualizado pela Store, e o atualizado avisa que foi aposentado e manda baixar o aplicativo novo.
+
+Não conferido: o painel da Game Bar (o processo inicia, mas nada apareceu na VM, que não tem placa de vídeo).
 
 ## 6. Pendências
 
@@ -123,3 +141,4 @@ Artefato: revisão 2 (SHA-256 `F8EB4DA2...ADB200C8`), em VM nova `Teste-W10`, co
 | 27/12/2026 | Revisão 5 aprovada em VM; W10-08 e W10-09 resolvidas. Guia com o passo de atualizar o Edge. |
 | 27/12/2026 | Revisão 6: o Edge antigo da ISO se atualiza sozinho (W10-F16). Verificador com 88 verificações. Revisão 5 guardada em `9-legado\revisao-5`. |
 | 27/12/2026 | Revisão 6 aprovada em VM; W10-10 resolvida. |
+| 27/12/2026 | O aplicativo do montador passa a aceitar o Windows 10, com lista própria de itens (`6-montador\ajustes.json`). XML do pendrive sem mudança. ISO do aplicativo aprovada em VM (seção 5.2). |

@@ -1,14 +1,15 @@
 # Gerar-XML.ps1
 # Gera o autounattend-montador.xml (o XML que vai dentro da ISO) a partir de 4-gerador\base\base-gerada.xml.
-# A base ja nao tem o atalho de ativacao; aqui sai tambem o papel de parede (arte de terceiros).
+# Sai o papel de parede (arte de terceiros) e, no Windows 10, o atalho de ativacao (a base do 11 ja nao o tem).
 # Nunca editar o autounattend-montador.xml a mao: mude a base (4-gerador\build.ps1) e rode este script.
 #   .\Gerar-XML.ps1                    -> 6-montador\autounattend-montador.xml
+#   .\Gerar-XML.ps1 -Windows 10        -> windows-10\6-montador\autounattend-montador.xml
 #   .\Gerar-XML.ps1 -Out C:\temp\x.xml -> gera em outro lugar, para comparar antes de substituir
-param([string]$Base, [string]$Out)
+param([ValidateSet('11', '10')][string]$Windows = '11', [string]$Base, [string]$Out)
 $ErrorActionPreference = 'Stop'
 $S = Split-Path -Parent $MyInvocation.MyCommand.Path
-if (-not $Base) { $Base = Join-Path $S '..\4-gerador\base\base-gerada.xml' }
-if (-not $Out) { $Out = Join-Path $S 'autounattend-montador.xml' }
+if (-not $Base) { $Base = Join-Path $S "..\..\windows-$Windows\4-gerador\base\base-gerada.xml" }
+if (-not $Out) { $Out = Join-Path $S "..\..\windows-$Windows\6-montador\autounattend-montador.xml" }
 $Base = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Base)
 $Out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Out)
 
@@ -24,6 +25,7 @@ $cortes = [ordered]@{
   'aplicacao no logon'       = @('\t\{\r?\n\t\t&amp; ''C:\\Windows\\Setup\\Scripts\\SetWallpaper\.ps1'';\r?\n\t\};\r?\n', '')
   'opcao no comentario'      = @('WallpaperMode=Script&WallpaperScript=[^&]+', 'WallpaperMode=Default')
 }
+if ($Windows -eq '10') { $cortes['atalho de ativacao'] = @('(?s)# 5\) Atalho "Ativar o Windows \+ Office".*?(?=# 6\) Atalho opcional)', '') }
 foreach ($nome in $cortes.Keys) {
   $re = [regex]$cortes[$nome][0]
   $n = $re.Matches($x).Count

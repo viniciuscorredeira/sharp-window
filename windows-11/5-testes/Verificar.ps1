@@ -1,5 +1,7 @@
 # -Montador: para o Windows instalado pela ISO do 6-montador, que sai sem o atalho de ativacao e sem o papel de parede.
-param([switch]$Montador)
+# -Manteve: itens que a pessoa deixou de fora no aplicativo, e que por isso precisam continuar no Windows (Store, Xbox).
+param([switch]$Montador, [string[]]$Manteve = @())
+$Manteve = @($Manteve -split ',' | Where-Object { $_ })
 function Show-Check($nome, $ok) { '{0,-44} {1}' -f $nome, $(if ($ok) { 'OK' } else { '<<< FALHOU' }) }
 function Get-Reg($p, $n) { (Get-ItemProperty -Path $p -Name $n -ErrorAction SilentlyContinue).$n }
 $adv = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
@@ -141,6 +143,13 @@ Show-Check 'Teclados US + ABNT2' ($tips -match '0409:00000409' -and $tips -match
 Show-Check 'Instalador opcional do idioma pt-BR pronto' (Test-Path 'C:\ProgramData\PosFormatacao\InstalarPortugues.ps1')
 Show-Check 'Instalador opcional do WSL + Ubuntu pronto' (Test-Path 'C:\ProgramData\PosFormatacao\InstalarWSL.ps1')
 $sobras = Get-AppxPackage | Where-Object { $_.Name -match '^(Microsoft\.(WindowsStore|XboxApp|GamingApp|Xbox\.TCUI|XboxIdentityProvider|XboxGamingOverlay|XboxSpeechToTextOverlay|Copilot|OutlookForWindows|BingNews|BingWeather|BingSearch|Todos|ZuneVideo|YourPhone|GetHelp|Getstarted|MicrosoftSolitaireCollection|Windows\.DevHome|PowerAutomateDesktop|WindowsFeedbackHub|WindowsMaps|People|MicrosoftOfficeHub|549981C3F5F10)|MSTeams|Clipchamp\.Clipchamp|MicrosoftCorporationII\.MicrosoftFamily)$' } | ForEach-Object Name
+$mantidos = @{ Store = 'Microsoft.WindowsStore', 'Microsoft.StorePurchaseApp'; Xbox = 'Microsoft.GamingApp', 'Microsoft.XboxIdentityProvider', 'Microsoft.Xbox.TCUI', 'Microsoft.XboxGamingOverlay', 'Microsoft.XboxSpeechToTextOverlay' }
+foreach ($m in $Manteve) {
+    $faltam = @($mantidos[$m] | Where-Object { -not (Get-AppxPackage -Name $_ | Where-Object Status -eq 'Ok') })
+    Show-Check "Mantido por escolha: $m" ($mantidos[$m] -and -not $faltam)
+    if ($faltam) { '   faltam: ' + ($faltam -join ', ') }
+    $sobras = @($sobras | Where-Object { $_ -notin $mantidos[$m] })
+}
 Show-Check 'Apps removidos (Loja, Xbox, Copilot...)' (-not $sobras)
 if ($sobras) { '   sobraram: ' + ($sobras -join ', ') }
 Show-Check 'OneDrive removido' (-not (Test-Path "$env:LOCALAPPDATA\Microsoft\OneDrive\OneDrive.exe"))

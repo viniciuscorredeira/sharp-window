@@ -1,6 +1,9 @@
-# Montador da ISO Sharp Window (Windows 11 26H2)
+# Scripts do montador da ISO
 
-Gera, no seu próprio PC, uma ISO do Windows 11 que já instala com os ajustes do Sharp Window, sem precisar copiar o XML para o pendrive.
+Os scripts que o [aplicativo Sharp Window](../../montador/README.md) usa para montar a ISO. Também funcionam sozinhos, pela linha de comando.
+
+> [!TIP]
+> **Só quer montar a sua ISO?** [Baixe o aplicativo](https://github.com/viniciuscorredeira/sharp-window/releases/latest/download/SharpWindow.exe): ele faz tudo isto com telas e deixa você escolher os itens.
 
 [← Página do Windows 11](../README.md) · [Guia de formatação](../2-docs/Guia-Formatacao.md) · [Avisos importantes](../../README.md#avisos-importantes)
 
@@ -10,7 +13,9 @@ Gera, no seu próprio PC, uma ISO do Windows 11 que já instala com os ajustes d
 >
 > **Ainda não testado:** pendrive em um PC real, boot BIOS antigo e atualização para a próxima versão anual do Windows.
 
-## Como usar
+## Como usar sem o aplicativo
+
+Monta sempre a Limpeza total. Para o Windows 10 22H2, use o `Montar-ISO.cmd` da pasta `windows-10\6-montador`.
 
 1. Baixe o Windows 11 26H2 no [site da Microsoft](https://www.microsoft.com/software-download/windows11), em **English (United States)**, 64 bits. Serve a ISO direta ou a da Media Creation Tool.
 2. [Baixe este repositório](https://github.com/viniciuscorredeira/sharp-window/archive/refs/heads/main.zip), extraia o `.zip` inteiro e abra a pasta `windows-11\6-montador`.
@@ -44,10 +49,12 @@ A imagem do Windows (`install.wim` ou `install.esd`) não é alterada. Os ajuste
 
 | Arquivo | Função |
 |---|---|
-| `Montar-ISO.ps1` | O montador. Opções: `-IsoOriginal`, `-Saida`, `-Sha256`, `-Xml`, `-AceitarOutraVersao` |
+| `Montar-ISO.ps1` | O montador. Opções: `-IsoOriginal`, `-Saida`, `-Sha256`, `-Xml`, `-AceitarOutraVersao`. Com `-Windows 10`, usa a ISO e o XML do Windows 10 22H2. As opções `-SoConferir`, `-Progresso`, `-Cancelar` e `-Resumo` são usadas pelo [aplicativo](../../montador/README.md) |
+| `Aplicar-Ajustes.ps1` | Gera um XML personalizado, sem os itens desligados |
+| `ajustes.json` | A lista de itens e o que cada um controla no XML |
 | `MontadorIso.psm1` | Funções de leitura, gravação e conferência da ISO (IMAPI2, que já vem no Windows) |
 | `autounattend-montador.xml` | O XML da ISO: igual ao oficial, sem o atalho de ativação e sem o papel de parede. **Não editar à mão** |
-| `Gerar-XML.ps1` | Gera esse XML a partir de `4-gerador\base\base-gerada.xml` |
+| `Gerar-XML.ps1` | Gera esse XML a partir de `4-gerador\base\base-gerada.xml`. Com `-Windows 10`, gera o do Windows 10 |
 | [`TesteMontador.ps1`](../5-testes/TesteMontador.ps1) | Testa o montador com ISOs de mentira |
 
 **Testar na VM** (Hyper-V, como administrador):

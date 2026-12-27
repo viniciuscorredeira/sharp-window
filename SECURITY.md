@@ -33,8 +33,11 @@ Falhas do próprio Windows, do Edge ou do Office devem ser relatadas à [Microso
 
 ## Conferir se o arquivo é o original
 
-Cada versão publica o SHA-256 do `autounattend.xml`. Compare com o do seu arquivo:
+Cada versão publica o SHA-256 do `SharpWindow.exe` e do `autounattend.xml`. Compare com o do seu arquivo:
 
 ```powershell
+Get-FileHash .\SharpWindow.exe
 Get-FileHash E:\autounattend.xml
 ```
+
+O aplicativo ainda não tem assinatura digital. Se preferir, [compile você mesmo](montador/README.md#compilar-e-testar): o compilador já vem no Windows.

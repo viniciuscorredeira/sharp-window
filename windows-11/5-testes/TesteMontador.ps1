@@ -14,8 +14,8 @@ $T = Join-Path ([IO.Path]::GetTempPath()) "teste montador [$PID]"
 $script:falhas = 0
 function Show-Check($nome, $ok, $detalhe) { '{0,-58} {1}' -f $nome, $(if ($ok) { 'OK' } else { $script:falhas++; "<<< FALHOU $detalhe" }) }
 
-function New-WimFalso($caminho, $build, $idioma, $edicao, [long]$enchimento) {
-  $xml = [Text.Encoding]::Unicode.GetBytes([char]0xFEFF + "<WIM><IMAGE INDEX=`"1`"><NAME>Windows 11 Teste</NAME><WINDOWS><ARCH>9</ARCH><EDITIONID>$edicao</EDITIONID><LANGUAGES><DEFAULT>$idioma</DEFAULT></LANGUAGES><VERSION><BUILD>$build</BUILD><SPBUILD>1</SPBUILD></VERSION></WINDOWS></IMAGE></WIM>")
+function New-WimFalso($caminho, $build, $idioma, $edicao, [long]$enchimento, $revisao = 1) {
+  $xml = [Text.Encoding]::Unicode.GetBytes([char]0xFEFF + "<WIM><IMAGE INDEX=`"1`"><NAME>Windows 11 Teste</NAME><WINDOWS><ARCH>9</ARCH><EDITIONID>$edicao</EDITIONID><LANGUAGES><DEFAULT>$idioma</DEFAULT></LANGUAGES><VERSION><BUILD>$build</BUILD><SPBUILD>$revisao</SPBUILD></VERSION></WINDOWS></IMAGE></WIM>")
   $h = New-Object byte[] 208
   [Text.Encoding]::ASCII.GetBytes('MSWIM').CopyTo($h, 0)
   [BitConverter]::GetBytes([long]$xml.Length).CopyTo($h, 72); $h[79] = 2
@@ -28,7 +28,7 @@ function New-WimFalso($caminho, $build, $idioma, $edicao, [long]$enchimento) {
     $fs.Write($xml, 0, $xml.Length)
   } finally { $fs.Dispose() }
 }
-function New-IsoFalsa($nome, $build = 26300, $idioma = 'en-US', $edicao = 'Professional', [long]$enchimento = 3MB, [switch]$ComXml, [switch]$SemAssinatura) {
+function New-IsoFalsa($nome, $build = 26300, $idioma = 'en-US', $edicao = 'Professional', [long]$enchimento = 3MB, $revisao = 1, [switch]$ComXml, [switch]$SemAssinatura) {
   $p = Join-Path $T $nome
   foreach ($d in 'boot', 'efi\boot', 'efi\microsoft\boot', 'sources') { [void][IO.Directory]::CreateDirectory("$p\$d") }
   [IO.File]::Copy("$env:SystemRoot\Boot\DVD\PCAT\etfsboot.com", "$p\boot\etfsboot.com")
@@ -38,7 +38,7 @@ function New-IsoFalsa($nome, $build = 26300, $idioma = 'en-US', $edicao = 'Profe
   foreach ($f in 'setup.exe', 'efi\boot\bootx64.efi') { [IO.File]::Copy("$env:SystemRoot\Boot\EFI\bootmgfw.efi", "$p\$f") }
   if ($SemAssinatura) { [IO.File]::WriteAllText("$p\setup.exe", 'falso') }
   if ($ComXml) { [IO.File]::WriteAllText("$p\autounattend.xml", '<x/>') }
-  New-WimFalso "$p\sources\install.wim" $build $idioma $edicao $enchimento
+  New-WimFalso "$p\sources\install.wim" $build $idioma $edicao $enchimento $revisao
   New-IsoWindows -Origem $p -Destino "$p.iso" -BootBios "$p\boot\etfsboot.com" -BootUefi "$p\efi\microsoft\boot\efisys.bin" -Rotulo 'FALSA'
   Remove-Item -LiteralPath $p -Recurse -Force
   "$p.iso"
@@ -52,6 +52,13 @@ function Test-Recusa($nome, [hashtable]$a, $esperado) {
 }
 
 try {
+  # Arquivo acima de 256 MB: o progresso avisa no meio do arquivo (ja deu recursao infinita aqui)
+  foreach ($d in 'a', 'b') { [void][IO.Directory]::CreateDirectory("$T\prog\$d"); $f = [IO.File]::Create("$T\prog\$d\grande.bin"); $f.SetLength(600MB); $f.Dispose() }
+  $script:avisos = @(); $dif = @(); $erro = ''
+  try { $dif = @(Compare-Arvore "$T\prog\a" "$T\prog\b" { param($p) $script:avisos += $p }) } catch { $erro = $_.Exception.Message }
+  Show-Check 'Progresso em arquivo grande, sempre crescente ate 100' (-not $erro -and $dif.Count -eq 0 -and $script:avisos.Count -ge 4 -and (($script:avisos | Sort-Object) -join ',') -eq ($script:avisos -join ',') -and $script:avisos[-1] -le 100) "[$erro $($script:avisos -join ',')]"
+  Remove-Item -LiteralPath "$T\prog" -Recurse -Force
+
   $boa = New-IsoFalsa 'oficial'
   $hash = (Get-FileHash -LiteralPath $boa).Hash
   $saida = Join-Path $T 'nova.iso'
@@ -73,6 +80,25 @@ try {
   Test-Recusa 'Recusa ISO sem a edicao Pro' @{ IsoOriginal = (New-IsoFalsa 'home' 26300 'en-US' 'Core') } 'edicao Pro'
   Test-Recusa 'Recusa ISO ja modificada' @{ IsoOriginal = (New-IsoFalsa 'mexida' -ComXml) } 'ja foi modificada'
   Test-Recusa 'Recusa instalador sem assinatura da Microsoft' @{ IsoOriginal = (New-IsoFalsa 'falsificada' -SemAssinatura) } 'assinatura valida'
+  # Windows 10: a 22H2 se identifica como 19041 com revisao 2006 ou maior
+  $w10 = New-IsoFalsa 'w10' 19041 -revisao 3803; $saida10 = Join-Path $T 'nova10.iso'; $m = Invoke-Montador @{ IsoOriginal = $w10; Saida = $saida10; Windows = '10' }
+  Show-Check 'Windows 10: monta a ISO' ($m -eq '' -and (Test-Path -LiteralPath $saida10)) "[$m]"
+  $v = Mount-IsoMontador $saida10
+  try { Show-Check 'Windows 10: XML e nome do disco certos' ($v.Rotulo -eq 'SHARP_WINDOW_W10_22H2' -and (Get-FileHash -LiteralPath (Join-Path $v.Raiz 'autounattend.xml')).Hash -eq (Get-FileHash -LiteralPath (Join-Path $S '..\..\windows-10\6-montador\autounattend-montador.xml')).Hash) $v.Rotulo }
+  finally { [void](Dismount-DiskImage -ImagePath $saida10) }
+  Test-Recusa 'Windows 10: recusa versao anterior a 22H2' @{ IsoOriginal = (New-IsoFalsa 'w10antigo' 19041 -revisao 1288); Windows = '10' } 'build 19041.1288'
+  Test-Recusa 'Windows 10: recusa ISO do Windows 11' @{ IsoOriginal = $boa; Windows = '10' } 'build 26300'
+  Test-Recusa 'Windows 11: recusa ISO do Windows 10' @{ IsoOriginal = $w10 } 'build 19041'
+  # O aplicativo roda o Motor.ps1 numa pasta temporaria, sem o resto do projeto em volta
+  foreach ($par in @('11', $boa), @('10', $w10)) {
+    $d = Join-Path $T "motor$($par[0])"; [void][IO.Directory]::CreateDirectory($d); $w = Join-Path $S "..\..\windows-$($par[0])\6-montador"
+    foreach ($f in (Join-Path $S '..\..\montador\Motor.ps1'), "$montador", (Join-Path $S '..\6-montador\Aplicar-Ajustes.ps1'), (Join-Path $S '..\6-montador\MontadorIso.psm1'), "$w\ajustes.json", "$w\autounattend-montador.xml") { Copy-Item -LiteralPath $f -Destination $d }
+    $sai = Join-Path $T "motor$($par[0]).iso"
+    foreach ($pedido in @{ acao = 'conferir'; windows = $par[0]; iso = $par[1] }, @{ acao = 'montar'; windows = $par[0]; iso = $par[1]; saida = $sai; sha256 = ''; dono = $PID; resumo = 'teste'; desligar = @('Store') }) {
+      [IO.File]::WriteAllText("$d\pedido.json", ($pedido | ConvertTo-Json)); $r = @(powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$d\Motor.ps1")
+      Show-Check "Motor do aplicativo, Windows $($par[0]): $($pedido.acao)" ($r[-1] -eq '#OK' -and ($pedido.acao -eq 'conferir' -or (Test-Path -LiteralPath $sai))) "[$($r[-1])]"
+    }
+  }
   $perigoso = Join-Path $T 'perigoso.xml'
   [IO.File]::WriteAllText($perigoso, '<unattend xmlns="urn:schemas-microsoft-com:unattend"><DiskConfiguration/></unattend>')
   Test-Recusa 'Recusa XML que apaga disco sozinho' @{ IsoOriginal = $boa; Xml = $perigoso } 'mexe em discos'

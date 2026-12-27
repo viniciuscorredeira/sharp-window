@@ -34,6 +34,22 @@ public sealed class CopiadorIso : IDisposable {
 '@
 }
 
+# SHA-256 em pedacos, avisando a porcentagem a cada 256 MB (o Get-FileHash fica mudo por minutos).
+function Get-Sha256 {
+  param([Parameter(Mandatory)][string]$Path, [scriptblock]$Avanco)
+  $sha = [Security.Cryptography.SHA256]::Create()
+  $fs = New-Object IO.FileStream($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite, 4096, [IO.FileOptions]::SequentialScan)
+  try {
+    $b = New-Object byte[] 4MB; $lido = [long]0; $aviso = [long]256MB
+    while (($n = $fs.Read($b, 0, $b.Length)) -gt 0) {
+      [void]$sha.TransformBlock($b, 0, $n, $b, 0); $lido += $n
+      if ($Avanco -and $lido -ge $aviso) { & $Avanco ([int](100 * $lido / $fs.Length)); $aviso = $lido + 256MB }
+    }
+    [void]$sha.TransformFinalBlock($b, 0, 0)
+    [BitConverter]::ToString($sha.Hash).Replace('-', '')
+  } finally { $fs.Dispose(); $sha.Dispose() }
+}
+
 # Le os metadados de um install.wim/install.esd direto do cabecalho (o DISM exigiria administrador).
 function Get-InfoWim {
   param([Parameter(Mandatory)][string]$Path)
@@ -90,7 +106,7 @@ function New-IsoWindows {
   param(
     [Parameter(Mandatory)][string]$Origem, [Parameter(Mandatory)][string]$Destino,
     [string]$BootBios, [string]$BootUefi,   # vazios = ISO so de dados
-    [Parameter(Mandatory)][string]$Rotulo, [hashtable]$Extras = @{}
+    [Parameter(Mandatory)][string]$Rotulo, [hashtable]$Extras = @{}, [scriptblock]$Avanco
   )
   # O IMAPI2 segura os arquivos de origem ate os objetos COM sumirem: a limpeza so pega tudo
   # depois que a funcao interna termina e as variaveis dela deixam de existir.
@@ -102,7 +118,7 @@ function Write-IsoWindows {
   param(
     [Parameter(Mandatory)][string]$Origem, [Parameter(Mandatory)][string]$Destino,
     [string]$BootBios, [string]$BootUefi,   # vazios = ISO so de dados
-    [Parameter(Mandatory)][string]$Rotulo, [hashtable]$Extras = @{}
+    [Parameter(Mandatory)][string]$Rotulo, [hashtable]$Extras = @{}, [scriptblock]$Avanco
   )
   $com = New-Object Collections.ArrayList
   $copiador = $null
@@ -136,6 +152,7 @@ function Write-IsoWindows {
     $fluxo = $img.ImageStream; [void]$com.Add($fluxo)
     $copiador = New-Object CopiadorIso($fluxo, $Destino, $total)
     while ($copiador.Copiar(64MB)) {
+      if ($Avanco) { & $Avanco ([int](100 * $copiador.Gravado / $total)) }
       Write-Progress -Activity 'Gravando a ISO' -Status ('{0:N1} de {1:N1} GB' -f ($copiador.Gravado / 1GB), ($total / 1GB)) -PercentComplete (100 * $copiador.Gravado / $total)
     }
     Write-Progress -Activity 'Gravando a ISO' -Completed
@@ -176,7 +193,7 @@ function Test-ImagemBoot {
 
 # Compara todos os arquivos de duas pastas por SHA-256. Devolve as diferencas (vazio = identicas).
 function Compare-Arvore {
-  param([string]$Origem, [string]$Destino)
+  param([string]$Origem, [string]$Destino, [scriptblock]$Avanco)
   $listar = { param($r) $h = @{}; Get-ChildItem -LiteralPath $r -Recurse -File -Force | ForEach-Object { $h[$_.FullName.Substring($r.Length).TrimStart('\')] = $_ }; $h }
   $a = & $listar $Origem; $b = & $listar $Destino
   $total = [Math]::Max([double]1, ($a.Values | Measure-Object Length -Sum).Sum); $feito = 0
@@ -184,11 +201,16 @@ function Compare-Arvore {
     if (-not $b.ContainsKey($n)) { "falta: $n"; continue }
     if ($a[$n].Length -ne $b[$n].Length) { "tamanho diferente: $n"; continue }
     Write-Progress -Activity 'Conferindo a ISO nova' -Status $n -PercentComplete (100 * $feito / $total)
-    if ((Get-FileHash -LiteralPath $a[$n].FullName).Hash -ne (Get-FileHash -LiteralPath $b[$n].FullName).Hash) { "conteudo diferente: $n" }
+    # Avisa tambem no meio dos arquivos grandes (o install.wim e quase a ISO inteira)
+    # (nomes proprios: dentro do Get-Sha256, $Avanco e $n sao outros)
+    $avisoFora = $Avanco; $tamArq = $a[$n].Length
+    $av = { param($p) if ($avisoFora) { & $avisoFora ([int](100 * ($feito + $tamArq * $p / 200) / $total)) } }
+    $av2 = { param($p) if ($avisoFora) { & $avisoFora ([int](100 * ($feito + $tamArq * (100 + $p) / 200) / $total)) } }
+    if ((Get-Sha256 $a[$n].FullName $av) -ne (Get-Sha256 $b[$n].FullName $av2)) { "conteudo diferente: $n" }
     $feito += $a[$n].Length
   }
   foreach ($n in $b.Keys) { if (-not $a.ContainsKey($n)) { "a mais: $n" } }
   Write-Progress -Activity 'Conferindo a ISO nova' -Completed
 }
 
-Export-ModuleMember -Function Get-InfoWim, Mount-IsoMontador, New-IsoWindows, Get-BootIso, Test-ImagemBoot, Compare-Arvore
+Export-ModuleMember -Function Get-InfoWim, Mount-IsoMontador, New-IsoWindows, Get-BootIso, Test-ImagemBoot, Compare-Arvore, Get-Sha256

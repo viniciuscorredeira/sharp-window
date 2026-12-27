@@ -1,6 +1,6 @@
 # Guia de formatação: Windows 11 Pro
 
-Do pendrive ao PC pronto para uso, com o `autounattend.xml` do Sharp Window. Vale para a revisão 11 dos ajustes.
+Do pendrive ao PC pronto para uso, com a ISO montada pelo Sharp Window ou com o `autounattend.xml` avulso. Vale para a revisão 11 dos ajustes.
 
 [← Página do Windows 11](../README.md) · [Funcionalidades](../../FUNCIONALIDADES.md) · [Avisos importantes](../../README.md#avisos-importantes)
 
@@ -20,6 +20,9 @@ Do pendrive ao PC pronto para uso, com o `autounattend.xml` do Sharp Window. Val
 
 ## 1. Antes de começar
 
+> [!TIP]
+> **Montou a ISO com o [aplicativo Sharp Window](../../README.md#como-usar)?** No item 2, grave a `Sharp-Window-26H2.iso` com o Rufus, e pule o item 3: o XML já está dentro dela. O resto do guia é igual. A ISO vem sem o atalho de ativação e sem o papel de parede e, se você desligou itens em Personalizar, eles ficam como vêm de fábrica.
+
 1. **Faça backup** de tudo o que importa no disco do Windows. Exporte os favoritos do navegador: no Edge, **Ctrl+Shift+O** → **...** → **Exportar favoritos**.
 2. **Crie o pendrive** com a [Media Creation Tool](https://www.microsoft.com/software-download/windows11) da Microsoft ou com o Rufus.
    - O idioma precisa ser **English (United States)**. Com "English International" ou português, a instalação pode dar erro.
@@ -33,9 +36,6 @@ Do pendrive ao PC pronto para uso, com o `autounattend.xml` do Sharp Window. Val
    - TPM ligado (fTPM na AMD, PTT na Intel);
    - Secure Boot ligado.
 5. **Desconecte o cabo de rede.**
-
-> [!TIP]
-> Com a ISO do [montador](../6-montador/README.md), pule o item 3: o XML já está dentro dela.
 
 ## 2. Durante a instalação
 

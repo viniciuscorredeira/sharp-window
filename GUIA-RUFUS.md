@@ -21,7 +21,7 @@ Todas as configurações, tela por tela, para o Windows 11 e o Windows 10. Vale 
 ## Antes de abrir o Rufus
 
 - **Pendrive de 16 GB ou mais.** Tudo o que estiver nele será apagado.
-- **ISO oficial em English (United States), 64 bits:** [Windows 11](https://www.microsoft.com/software-download/windows11) ou [Windows 10](https://www.microsoft.com/software-download/windows10).
+- **A ISO que o [aplicativo Sharp Window](README.md#como-usar) montou.** Vai usar [só o XML](README.md#baixar)? Então é a ISO oficial em English (United States), 64 bits: [Windows 11](https://www.microsoft.com/software-download/windows11) ou [Windows 10](https://www.microsoft.com/software-download/windows10).
 - **Rufus:** baixe só do [site oficial](https://rufus.ie/pt_BR/) ou do [GitHub do autor](https://github.com/pbatard/rufus/releases/latest). A versão portátil não precisa instalar.
 - **Desconecte outros pendrives e HDs externos**, para não escolher o errado.
 
@@ -78,7 +78,7 @@ Com a ISO do Windows 10, o Rufus pode mostrar este aviso logo depois do **INICIA
 
 ![Aviso do Rufus sobre carregador de inicialização UEFI revogado](assets/rufus/3-aviso-secure-boot.png)
 
-A ISO traz um arquivo de inicialização antigo, que PCs atualizados podem recusar. Se você baixou a ISO **do site da Microsoft**, clique em **OK** e continue. Se ela veio de outro lugar, cancele e baixe a oficial.
+A ISO traz um arquivo de inicialização antigo, que PCs atualizados podem recusar. Se a ISO veio **do site da Microsoft** ou foi montada pelo Sharp Window a partir dela, clique em **OK** e continue. Se ela veio de outro lugar, cancele e baixe a oficial.
 
 Se o PC mostrar **"Security Violation"** ao dar boot, desligue o **Secure Boot** na BIOS, instale o Windows e ligue de novo.
 
@@ -120,7 +120,9 @@ A gravação leva alguns minutos, conforme a velocidade do pendrive. Quando a ba
 
 ![Barra verde do Rufus com a palavra PRONTO](assets/rufus/5-pronto.png)
 
-## Passo 5: copie o `autounattend.xml`
+## Passo 5: copie o `autounattend.xml` (só para quem usa o pacote XML)
+
+**Montou a ISO com o aplicativo? Pule este passo:** o arquivo já está dentro dela.
 
 Abra o pendrive no Explorador de Arquivos e copie o `autounattend.xml` do [pacote](README.md#baixar) para a **raiz**, fora de qualquer pasta. Deve ficar assim, talvez com alguns arquivos a mais:
 
@@ -136,8 +138,6 @@ Pendrive
 ├── bootmgr.efi
 └── setup.exe
 ```
-
-Usou a ISO do [montador](windows-11/6-montador/README.md)? Pule este passo: o arquivo já está dentro dela.
 
 **Pronto.** Desconecte o cabo de rede e siga o guia do [Windows 11](windows-11/2-docs/Guia-Formatacao.md#2-durante-a-instalação) ou do [Windows 10](windows-10/2-docs/Guia-Formatacao.md#2-durante-a-instalação).
 

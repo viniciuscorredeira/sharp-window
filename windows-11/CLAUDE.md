@@ -24,7 +24,9 @@ Arquivo de resposta `autounattend.xml` que instala e configura o **Windows 11 Pr
               TesteDns.ps1, mocktest3.ps1 (roda o PosInternet com ações externas simuladas)
 6-montador/   Montar-ISO.ps1/.cmd (ISO oficial 26H2 + XML na raiz, install.wim intacto; MontadorIso.psm1 usa IMAPI2),
               Gerar-XML.ps1 -> autounattend-montador.xml (base SEM atalho e SEM papel de parede; nunca editar à mão).
-              Rodar de novo o Gerar-XML.ps1 sempre que a base mudar. Teste: 5-testes\TesteMontador.ps1 (-Grande = arquivo > 4 GB).
+              Aplicar-Ajustes.ps1 + ajustes.json: XML personalizado (itens desligados) para o aplicativo de ..\montador. Teste: 5-testes\TesteAjustes.ps1.
+              Gerar-XML, Montar-ISO, TesteAjustes e CriarIsoVerificador servem também ao Windows 10, com -Windows 10.
+              Rodar de novo o Gerar-XML.ps1 (e o TesteAjustes.ps1) sempre que a base mudar. Teste: 5-testes\TesteMontador.ps1 (-Grande = arquivo > 4 GB).
               Decisão do usuário (27/12/2026): publicar só o montador, nunca a ISO; Microsoft Store continua removida
 9-legado/     versões antigas; não usar nem atualizar (xmls-fora-de-uso/ tem a variante sem requisitos)
 ```
@@ -81,5 +83,6 @@ As configurações do gerador são idênticas na base e no oficial; a lista comp
 Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). Revisão 10 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin. A versão para Windows 10 Pro 22H2 é o projeto irmão `..\windows-10` (com o próprio CLAUDE.md).
 
 - Montador (`6-montador`), fase 1 aprovada em VM em 27/12/2026: 87 de 88 OK depois da internet (só "Tarefa PosFormatacao registrada", esperado, F-158) e Windows Update de 26300.10251 para 26300.10253. Falta: pendrive em PC real, boot BIOS e troca de versão anual.
+- ISO personalizada pelo aplicativo (Store e Xbox mantidos), aprovada em VM em 27/12/2026: geral 89 de 90 depois da internet (só "Tarefa PosFormatacao registrada", esperado), Edge 89/89, Store e Xbox abrindo. Outros itens desligados só têm teste do XML. Para conferir uma ISO assim: `CriarIsoVerificador.ps1 -Manteve 'Store,Xbox'`.
 - Revisão 11 (27/12/2026): Fluent New Tab virou atalho opcional (F-206), porque o Edge recusa por política extensão que troca a nova guia em PC doméstico. Aprovada em VM em 27/12/2026 (Edge 90/90, geral 87/88; L-12 e L-13 resolvidas). O Edge desliga a extensão ao instalar: a pessoa liga em `edge://extensions`. O Windows 10 recebeu a mesma mudança na revisão 5.
 - L-05: variante sem requisitos fora de uso (teste em VM suspenso).

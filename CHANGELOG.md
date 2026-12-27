@@ -6,21 +6,28 @@ Cada Windows tem a sua própria **revisão** dos ajustes, com o histórico técn
 
 | Versão | Data | Windows 11 | Windows 10 |
 |---|---|---|---|
+| [2.0.0](#200---2026-12-27) | 27/12/2026 | Revisão 11 | Revisão 6 |
 | [1.3.0](#130---2026-12-27) | 27/12/2026 | Revisão 11 | Revisão 6 |
 | [1.2.0](#120---2026-12-27) | 27/12/2026 | Revisão 11 | Revisão 5 |
 | [1.1.0](#110---2026-12-14) | 14/12/2026 | Revisão 10 | Revisão 4 |
 | [1.0.0](#100---2026-12-11) | 11/12/2026 | Revisão 9 | Revisão 3 |
 
-## [Não publicado]
+## [2.0.0] - 2026-12-27
+
+O Sharp Window virou um aplicativo. Os XMLs são os mesmos da 1.3.0.
 
 ### Alterado
 
+- **O aplicativo passa a ser a forma principal de usar o projeto.** O XML avulso continua disponível, como opção avançada.
 - **Novo nome: Sharp Window.** Até a 1.3.0, o projeto se chamava Windows Clean. Os pacotes já publicados mantêm o nome antigo no arquivo.
-- O montador agora salva a ISO como `Sharp-Window-26H2.iso`.
+- O montador agora salva a ISO como `Sharp-Window-26H2.iso`, com o rótulo `SHARP_WINDOW_26H2`.
 - README, guias e páginas de cada versão reescritos para quem chega ao projeto pela primeira vez.
 
 ### Adicionado
 
+- **Aplicativo Sharp Window** ([`montador/`](montador/README.md)): monta a ISO do Windows 11 26H2 ou do Windows 10 22H2 com a Limpeza total ou com grupos e itens escolhidos pela pessoa.
+- O montador também aceita a ISO do Windows 10 22H2 (`-Windows 10` ou `windows-10\6-montador\Montar-ISO.cmd`).
+- O montador para se o aplicativo for fechado, testa se pode gravar na pasta antes de começar e, se for cancelado no fim, não deixa a ISO no disco.
 - Logo do projeto.
 - [Guia do Rufus](GUIA-RUFUS.md), com foto de cada tela e todas as configurações para o Windows 11 e o Windows 10.
 - Este histórico, o [guia de contribuição](CONTRIBUTING.md), a [política de segurança](SECURITY.md) e os modelos de issue e de pull request.
@@ -58,7 +65,7 @@ Cada Windows tem a sua própria **revisão** dos ajustes, com o histórico técn
 
 - Primeira versão pública, com pacotes para o Windows 11 Pro e o Windows 10 Pro 22H2.
 
-[Não publicado]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.3.0...main
+[2.0.0]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/viniciuscorredeira/sharp-window/compare/v1.0.0...v1.1.0

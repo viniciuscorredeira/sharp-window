@@ -1,6 +1,6 @@
 # Guia de formatação: Windows 10 Pro 22H2
 
-Do pendrive ao PC pronto para uso, com o `autounattend.xml` do Sharp Window. Vale para a revisão 6 dos ajustes.
+Do pendrive ao PC pronto para uso, com a ISO montada pelo Sharp Window ou com o `autounattend.xml` avulso. Vale para a revisão 6 dos ajustes.
 
 [← Página do Windows 10](../README.md) · [Funcionalidades](../../FUNCIONALIDADES.md) · [Avisos importantes](../../README.md#avisos-importantes)
 
@@ -22,6 +22,9 @@ Do pendrive ao PC pronto para uso, com o `autounattend.xml` do Sharp Window. Val
 ---
 
 ## 1. Antes de começar
+
+> [!TIP]
+> **Montou a ISO com o [aplicativo Sharp Window](../../README.md#como-usar)?** No item 2, grave a `Sharp-Window-W10-22H2.iso` com o Rufus, e pule o item 3: o XML já está dentro dela. O resto do guia é igual. A ISO vem sem o atalho de ativação e sem o papel de parede e, se você desligou itens em Personalizar, eles ficam como vêm de fábrica.
 
 1. **Faça backup** de tudo o que importa no disco do Windows. Exporte os favoritos do navegador: no Edge, **Ctrl+Shift+O** → **...** → **Exportar favoritos**.
 2. **Crie o pendrive** com a [Media Creation Tool do Windows 10](https://www.microsoft.com/software-download/windows10) ou com o Rufus.

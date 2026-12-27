@@ -13,7 +13,9 @@ Repositório **Sharp Window** (até a 1.3.0, "Windows Clean"; público: https://
 | Scripts embutidos no XML | `windows-1x/3-fontes/` |
 | Montar o XML de novo | `windows-1x/4-gerador/build.ps1` |
 | Verificador e criação de VM | `windows-1x/5-testes/` |
-| Montador da ISO 26H2 (só Windows 11) | `windows-11/6-montador/` |
+| Montador da ISO (scripts dos dois sistemas) | `windows-11/6-montador/`; XML e lista do Windows 10 em `windows-10/6-montador/` |
+| Aplicativo do montador (WPF, `Compilar.ps1`, `TesteApp.ps1`, `TesteTelas.ps1`; `Fotos.ps1` refaz as fotos do README em `assets/app`) | `montador/` (leia o `README.md`) |
+| Lista de itens ligáveis do aplicativo e regras | `windows-1x/6-montador/ajustes.json` |
 | Vitrine do GitHub | `README.md`, `FUNCIONALIDADES.md` e `CHANGELOG.md` (raiz) |
 | Regras para colaboradores | `CONTRIBUTING.md`, `SECURITY.md` e `.github/` (modelos de issue e de pull request) |
 | Guia do Rufus com fotos (`assets/rufus/`) | `GUIA-RUFUS.md` |
@@ -25,6 +27,6 @@ Repositório **Sharp Window** (até a 1.3.0, "Windows Clean"; público: https://
 
 - Não registrar dados do PC do usuário (modelo de CPU, GPU, placas, nome da conta ou do computador) em arquivos, commits ou memória.
 - `.gitattributes` desliga a conversão de quebras de linha: os tamanhos e SHA-256 dos XMLs estão documentados e precisam bater.
-- Ao incluir, mudar ou remover uma funcionalidade F-xxx: atualizar a especificação da versão, a `FUNCIONALIDADES.md` e o `CHANGELOG.md` da raiz.
+- Ao incluir, mudar ou remover uma funcionalidade F-xxx: atualizar a especificação da versão, a `FUNCIONALIDADES.md`, o `CHANGELOG.md` da raiz e o `ajustes.json` do aplicativo.
 - Commit e push só quando o usuário pedir. Os pacotes da Release (`Windows-Clean-Windows-1x-...-pendrive.zip`, com `autounattend.xml` + `LEIA-ME.txt`) só mudam quando um XML muda.
 - Nunca rodar no PC do usuário scripts que mudam o sistema sem pedir; testes reais são em VM Hyper-V.

@@ -6,13 +6,14 @@ Instalação automática do **Windows 11 Pro** para um PC de programação e jog
 
 ## Duas formas de usar
 
-| | Pacote para o pendrive | ISO gerada pelo montador |
+| | Aplicativo Sharp Window | Só o XML |
 |---|---|---|
-| **Como funciona** | Você grava a ISO oficial e copia o `autounattend.xml` | O montador junta a ISO oficial e o XML em uma ISO só |
-| **Versão do Windows** | A da ISO oficial que você baixar | 26H2 |
-| **Atalho "Ativar o Windows + Office"** | Sim | Não |
-| **Papel de parede do projeto** | Sim | Não |
-| **Começar** | [Baixar o pacote](https://github.com/viniciuscorredeira/sharp-window/releases/latest/download/Windows-Clean-Windows-11-Pro-pendrive.zip) e seguir o [guia](2-docs/Guia-Formatacao.md) | [Abrir o montador](6-montador/README.md) |
+| **Como funciona** | Monta uma ISO nova a partir da oficial | Você grava a ISO oficial e copia o `autounattend.xml` |
+| **Escolher itens** | Sim | Não, sempre a Limpeza total |
+| **Versão do Windows** | 26H2 | A da ISO oficial que você baixar |
+| **Atalho "Ativar o Windows + Office"** | Não | Sim |
+| **Papel de parede do projeto** | Não | Sim |
+| **Começar** | **[Baixar o aplicativo](https://github.com/viniciuscorredeira/sharp-window/releases/latest/download/SharpWindow.exe)** e seguir o [passo a passo](../README.md#como-usar) | [Baixar o pacote](https://github.com/viniciuscorredeira/sharp-window/releases/latest/download/Windows-Clean-Windows-11-Pro-pendrive.zip) e seguir o [guia](2-docs/Guia-Formatacao.md) |
 
 Todos os outros ajustes são iguais. Leia os [avisos importantes](../README.md#avisos-importantes) antes de instalar.
 
@@ -22,7 +23,7 @@ Todos os outros ajustes são iguais. Leia os [avisos importantes](../README.md#a
 |---|---|
 | Revisão dos ajustes | 11, de 27/12/2026 |
 | Teste em máquina virtual | ✅ 87 de 88 verificações, e 90 de 90 no Edge. A falha é esperada: a tarefa pós-internet se apaga ao terminar |
-| Como foi testada | Pela ISO do montador. O XML do pendrive tem os mesmos ajustes, mais o atalho de ativação e o papel de parede |
+| Como foi testada | Pela ISO do montador, com a Limpeza total e com uma ISO personalizada que mantém a Store e o Xbox. O XML do pendrive tem os mesmos ajustes, mais o atalho de ativação e o papel de parede |
 | Ainda não testado | Revisão 11 em um PC real e o atalho de ativação |
 
 O histórico completo está na [especificação](2-docs/Especificacao-Funcional.md#10-histórico-de-revisões).
@@ -36,7 +37,7 @@ O histórico completo está na [especificação](2-docs/Especificacao-Funcional.
 | [3-fontes](3-fontes) | Scripts que vão dentro do XML |
 | [4-gerador](4-gerador) | `build.ps1`, que monta o XML, e o papel de parede |
 | [5-testes](5-testes) | Verificadores, criação de VM e testes simulados |
-| [6-montador](6-montador) | Gera a ISO do Windows 11 26H2 já com os ajustes |
+| [6-montador](6-montador) | Scripts que montam a ISO e a lista de itens do aplicativo |
 
 ## Documentos
 

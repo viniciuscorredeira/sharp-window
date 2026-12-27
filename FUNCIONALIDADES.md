@@ -1,6 +1,6 @@
 # ✨ Todas as funcionalidades do Sharp Window
 
-Lista completa do que o `autounattend.xml` faz no Windows 11 Pro e no Windows 10 Pro 22H2. O código de cada item (**F-xxx**) é o mesmo da especificação técnica.
+Lista completa do que a **Limpeza total** faz no Windows 11 Pro e no Windows 10 Pro 22H2. No [aplicativo](README.md#como-usar), o modo **Personalizar** deixa você desligar quase tudo, item por item. O código de cada item (**F-xxx**) é o mesmo da especificação técnica.
 
 [← Página inicial](README.md) · [Como usar](README.md#como-usar) · [Avisos importantes](README.md#avisos-importantes) · [Novidades](CHANGELOG.md)
 

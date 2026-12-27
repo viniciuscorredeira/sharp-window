@@ -18,6 +18,10 @@ Arquivo de resposta `autounattend.xml` que instala e configura o **Windows 10 Pr
 4-gerador/    build.ps1, assets/PapelDeParede.jpg, base/base-gerada.xml, q3.txt (gerado)
 5-testes/     Verificar.ps1 (88 verificações, rodar como administrador; adaptado ao Windows 10; as próprias do 10 começam com "Win10:"),
               CriarVM-Teste.ps1, mocktest3.ps1, TesteAtualizarEdge.ps1 (simulação do AtualizarEdge.ps1) (o TesteDns.ps1 do 11 saiu: testava DoH, que o Windows 10 não tem)
+6-montador/   autounattend-montador.xml (base sem o atalho de ativação e sem o papel de parede; gerado por
+              ..\windows-11\6-montador\Gerar-XML.ps1 -Windows 10, nunca editar à mão), ajustes.json (itens do aplicativo) e Montar-ISO.cmd.
+              Os scripts ficam só em ..\windows-11\6-montador e recebem -Windows 10. Rodar o Gerar-XML e o TesteAjustes sempre que a base mudar.
+              A ISO 22H2 se identifica no install.esd como build 19041, revisão 2006 ou maior (instalada, vira 19045).
 9-legado/     versões antigas
 ```
 

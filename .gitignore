@@ -11,3 +11,6 @@ desktop.ini
 
 # Bancadas de teste em VM (copias do XML, verificador e ISOs)
 bancada/
+
+# Programa compilado pelo montador/Compilar.ps1 (vai na Release, nao no Git)
+montador/saida/

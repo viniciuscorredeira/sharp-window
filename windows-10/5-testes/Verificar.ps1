@@ -1,13 +1,23 @@
+# -Montador: para o Windows instalado pela ISO do aplicativo, que sai sem o atalho de ativacao e sem o papel de parede.
+# -Manteve: itens que a pessoa desligou no aplicativo, e que por isso precisam continuar como de fabrica.
+param([switch]$Montador, [string[]]$Manteve = @())
+$Manteve = @($Manteve -split ',' | Where-Object { $_ })
 function Show-Check($nome, $ok) { '{0,-44} {1}' -f $nome, $(if ($ok) { 'OK' } else { '<<< FALHOU' }) }
 function Get-Reg($p, $n) { (Get-ItemProperty -Path $p -Name $n -ErrorAction SilentlyContinue).$n }
+# Verificacao ligada a um item do aplicativo: se a pessoa o desligou, o ajuste NAO pode estar aplicado
+$conferidos = 'Store', 'Xbox', 'Paint3D', 'WordPad', 'IniciarVazio', 'SemWidgets', 'TemaEscuro'
+function Show-Item($id, $nome, $ok) { if ($id -in $Manteve) { Show-Check "Mantido por escolha: $id" (-not $ok) } else { Show-Check $nome $ok } }
+foreach ($m in $Manteve) { if ($m -notin $conferidos) { throw "O verificador ainda nao sabe conferir -Manteve $m" } }
 $adv = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
 $tema = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
 $menu = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FlyoutMenuSettings'
 "Computador: $env:COMPUTERNAME   Usuario: $env:USERNAME"
 try { $ehAdmin = [bool](Get-LocalGroupMember -SID 'S-1-5-32-544' -ErrorAction Stop | Where-Object { $_.Name -eq "$env:COMPUTERNAME\$env:USERNAME" }) } catch { $ehAdmin = $false }
 Show-Check 'Sua conta e administradora' $ehAdmin
-Show-Check 'Tema escuro (apps e sistema)' ((Get-Reg $tema AppsUseLightTheme) -eq 0 -and (Get-Reg $tema SystemUsesLightTheme) -eq 0)
-Show-Check 'Win10: sem Noticias e interesses/Reunir' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds' EnableFeeds) -eq 0 -and (Get-Reg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' HideSCAMeetNow) -eq 1)
+$escuro = @((Get-Reg $tema AppsUseLightTheme), (Get-Reg $tema SystemUsesLightTheme)) -eq 0
+if ('TemaEscuro' -in $Manteve) { Show-Check 'Mantido por escolha: TemaEscuro' ($escuro.Count -eq 0) } else { Show-Check 'Tema escuro (apps e sistema)' ($escuro.Count -eq 2) }
+$semNoticias = (Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds' EnableFeeds) -eq 0; $semReunir = (Get-Reg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' HideSCAMeetNow) -eq 1
+if ('SemWidgets' -in $Manteve) { Show-Check 'Mantido por escolha: SemWidgets' (-not $semNoticias); Show-Check 'Win10: sem Reunir agora' $semReunir } else { Show-Check 'Win10: sem Noticias e interesses/Reunir' ($semNoticias -and $semReunir) }
 Show-Check 'Pesquisa oculta na barra' ((Get-Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' SearchboxTaskbarMode) -eq 0)
 Show-Check 'Extensoes de arquivo visiveis' ((Get-Reg $adv HideFileExt) -eq 0)
 Show-Check 'Win10: barra sem Cortana e Pessoas' ((Get-Reg $adv ShowCortanaButton) -eq 0 -and (Get-Reg "$adv\People" PeopleBand) -eq 0)
@@ -58,11 +68,12 @@ Show-Check 'Som nao abaixa em chamadas' ((Get-Reg 'HKCU:\Software\Microsoft\Mult
 Show-Check 'Explorador/Iniciar sem recentes' ((Get-Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer' ShowRecent) -eq 0 -and (Get-Reg 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer' ShowFrequent) -eq 0 -and (Get-Reg $adv Start_TrackDocs) -eq 0)
 Show-Check 'Iniciar sem dicas e avisos da conta' ((Get-Reg $adv Start_IrisRecommendations) -eq 0 -and (Get-Reg $adv Start_AccountNotifications) -eq 0)
 $layout = 'C:\Users\Default\AppData\Local\Microsoft\Windows\Shell\LayoutModification.xml'
-Show-Check 'Win10: Iniciar sem blocos (modelo vazio)' ((Test-Path $layout) -and -not (Select-String -Path $layout -Pattern '<start:Tile' -Quiet))
+Show-Item IniciarVazio 'Win10: Iniciar sem blocos (modelo vazio)' ((Test-Path $layout) -and -not (Select-String -Path $layout -Pattern '<start:Tile' -Quiet))
 # Componentes antigos (precisa de Administrador). O pacote pt-BR pode reinstalar a escrita a mao em portugues; isso e esperado.
 try {
     $velhos = @(Get-WindowsCapability -Online -ErrorAction Stop | Where-Object { $_.State -eq 'Installed' -and ($_.Name -split '~')[0] -in 'App.Support.QuickAssist', 'App.StepsRecorder', 'Microsoft.Windows.WordPad', 'MathRecognizer', 'Microsoft.Windows.PowerShell.ISE', 'Media.WindowsMediaPlayer', 'Language.Handwriting' -and $_.Name -notmatch 'pt-BR' })
     $velhos += @(Get-AppxPackage -Name MicrosoftCorporationII.QuickAssist)
+    if ('WordPad' -in $Manteve) { Show-Check 'Mantido por escolha: WordPad' (@($velhos | Where-Object { $_.Name -match 'WordPad' }).Count -gt 0); $velhos = @($velhos | Where-Object { $_.Name -notmatch 'WordPad' }) }
     Show-Check 'Componentes antigos removidos' ($velhos.Count -eq 0)
     if ($velhos) { '   sobraram: ' + (($velhos | ForEach-Object { if ($_.Name) { $_.Name } }) -join ', ') }
 } catch { '{0,-44} {1}' -f 'Componentes antigos removidos', '(rode como Administrador)' }
@@ -133,10 +144,18 @@ Show-Check 'Teclados US + ABNT2' ($tips -match '0409:00000409' -and $tips -match
 Show-Check 'Instalador opcional do idioma pt-BR pronto' (Test-Path 'C:\ProgramData\PosFormatacao\InstalarPortugues.ps1')
 Show-Check 'Instalador opcional do WSL + Ubuntu pronto' (Test-Path 'C:\ProgramData\PosFormatacao\InstalarWSL.ps1')
 $sobras = Get-AppxPackage | Where-Object { $_.Name -match '^(Microsoft\.(WindowsStore|XboxApp|GamingApp|Xbox\.TCUI|XboxIdentityProvider|XboxGamingOverlay|XboxSpeechToTextOverlay|Copilot|OutlookForWindows|BingNews|BingWeather|BingSearch|Todos|ZuneVideo|YourPhone|GetHelp|Getstarted|MicrosoftSolitaireCollection|Microsoft3DViewer|MixedReality\.Portal|SkypeApp|MSPaint|Office\.OneNote|Windows\.DevHome|PowerAutomateDesktop|WindowsFeedbackHub|WindowsMaps|People|MicrosoftOfficeHub|549981C3F5F10)|MSTeams|Clipchamp\.Clipchamp|MicrosoftCorporationII\.MicrosoftFamily)$' } | ForEach-Object Name
+$mantidos = @{ Store = 'Microsoft.WindowsStore', 'Microsoft.StorePurchaseApp'; Paint3D = @('Microsoft.MSPaint'); Xbox = 'Microsoft.XboxApp', 'Microsoft.Xbox.TCUI', 'Microsoft.XboxGameOverlay', 'Microsoft.XboxGamingOverlay', 'Microsoft.XboxIdentityProvider', 'Microsoft.XboxSpeechToTextOverlay' }
+foreach ($m in @($Manteve | Where-Object { $mantidos[$_] })) {
+    $faltam = @($mantidos[$m] | Where-Object { -not (Get-AppxPackage -Name $_ | Where-Object Status -eq 'Ok') })
+    Show-Check "Mantido por escolha: $m" (-not $faltam)
+    if ($faltam) { '   faltam: ' + ($faltam -join ', ') }
+    $sobras = @($sobras | Where-Object { $_ -notin $mantidos[$m] })
+}
 Show-Check 'Apps removidos (Loja, Xbox, Copilot...)' (-not $sobras)
 if ($sobras) { '   sobraram: ' + ($sobras -join ', ') }
 Show-Check 'OneDrive removido' (-not (Test-Path "$env:LOCALAPPDATA\Microsoft\OneDrive\OneDrive.exe"))
-Show-Check 'Win10: atalho Ativar o Windows + Office' ((Test-Path 'C:\Users\Public\Desktop\Ativar o Windows + Office.lnk') -and (Test-Path 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1'))
+if ($Montador) { Show-Check 'Sem atalho de ativacao' (-not (Test-Path 'C:\Users\Public\Desktop\Ativar*.lnk') -and -not (Test-Path 'C:\ProgramData\PosFormatacao\Ativar*')) }
+else { Show-Check 'Win10: atalho Ativar o Windows + Office' ((Test-Path 'C:\Users\Public\Desktop\Ativar o Windows + Office.lnk') -and (Test-Path 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1')) }
 Show-Check 'Tarefa PosFormatacao registrada' ([bool](Get-ScheduledTask -TaskName PosFormatacao -ErrorAction SilentlyContinue))
 Show-Check 'Script pos-internet aguardando rede' ((Get-Content C:\ProgramData\PosFormatacao\PosInternet.log -ErrorAction SilentlyContinue) -match 'Aguardando internet')
 '--- itens extras (opcoes do gerador):'
@@ -163,7 +182,7 @@ Show-Check 'Edge: uBlock Origin Lite automatico' ($fl -contains 'cimighlppcgcoap
 $edgeV = "$(Get-Reg 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}' pv)"
 Show-Check 'Win10: Edge atualizado ou na fila' (($edgeV -match '^(\d+)\.' -and [int]$Matches[1] -ge 128) -or (Get-ScheduledTask -TaskName AtualizarEdge -ErrorAction SilentlyContinue))
 Show-Check 'Edge com sugestoes de pesquisa (recomendado)' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended' SearchSuggestEnabled) -eq 1)
-Show-Check 'Atalho Ativar avisa se faltar o Office' ((Get-Content 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1' -Raw -ErrorAction SilentlyContinue) -match 'Office ainda nao esta instalado')
+if (-not $Montador) { Show-Check 'Atalho Ativar avisa se faltar o Office' ((Get-Content 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1' -Raw -ErrorAction SilentlyContinue) -match 'Office ainda nao esta instalado') }
 Show-Check 'Edge sem boas-vindas e sem pre-carga' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' HideFirstRunExperience) -eq 1 -and (Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended' StartupBoostEnabled) -eq 0)
 Show-Check 'WU automatico sem reinicio c/ usuario' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' AUOptions) -eq 4 -and (Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' NoAutoRebootWithLoggedOnUsers) -eq 1)
 Show-Check 'Mouse sem aceleracao' ("$(Get-Reg 'HKCU:\Control Panel\Mouse' MouseSpeed)" -eq '0')
@@ -173,6 +192,7 @@ Show-Check 'Sem botao Visao de Tarefas' ((Get-Reg $adv ShowTaskViewButton) -eq 0
 Show-Check 'Pesquisa sem sugestoes da web' ((Get-Reg 'HKCU:\Software\Policies\Microsoft\Windows\Explorer' DisableSearchBoxSuggestions) -eq 1)
 $papel = 'C:\Windows\Setup\Scripts\Wallpaper'
 $papelJpg = (Test-Path $papel) -and ((Get-Item $papel).Length -eq 265407)
-Show-Check 'Papel de parede padrao (Kame House)' ($papelJpg -and (Get-Reg 'HKCU:\Control Panel\Desktop' WallPaper) -eq $papel)
+if ($Montador) { Show-Check 'Papel de parede do proprio Windows' (-not (Test-Path $papel)) }
+else { Show-Check 'Papel de parede padrao (Kame House)' ($papelJpg -and (Get-Reg 'HKCU:\Control Panel\Desktop' WallPaper) -eq $papel) }
 '--- logs da instalacao:'
 Get-ChildItem C:\Windows\Setup\Scripts\*.log -ErrorAction SilentlyContinue | ForEach-Object { '   {0} ({1} bytes)' -f $_.Name, $_.Length }

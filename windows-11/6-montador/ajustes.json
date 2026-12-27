@@ -1,0 +1,1387 @@
+{
+ "versao": 1,
+ "windows": "11",
+ "xml": "autounattend-montador.xml",
+ "grupos": [
+  {
+   "id": "loja",
+   "nome": "Microsoft Store",
+   "texto": "A loja de aplicativos do Windows",
+   "icone": "E719",
+   "tipo": "remover",
+   "itens": [
+    {
+     "id": "Store",
+     "nome": "Microsoft Store",
+     "texto": "Remove a loja. Aplicativos passam a vir dos sites oficiais.",
+     "f": "F-143",
+     "aviso": "Sem ela, jogos do Xbox e aplicativos da loja não instalam.",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.WindowsStore'" },
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.StorePurchaseApp'" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xbox",
+   "nome": "Xbox",
+   "texto": "Aplicativos e serviços do Xbox",
+   "icone": "E7FC",
+   "tipo": "remover",
+   "itens": [
+    {
+     "id": "Xbox",
+     "nome": "Aplicativos do Xbox",
+     "texto": "Remove o Xbox, a Game Bar e o login do Xbox.",
+     "f": "F-142",
+     "aviso": "Jogos que exigem conta Xbox não entram, nem pela Steam.",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.Xbox.TCUI'" },
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.XboxApp'" },
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.XboxGameOverlay'" },
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.XboxGamingOverlay'" },
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.XboxIdentityProvider'" },
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.XboxSpeechToTextOverlay'" },
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.GamingApp'" }
+     ]
+    },
+    {
+     "id": "GameAssist",
+     "nome": "Game Assist",
+     "texto": "Remove o navegador que abre por cima do jogo.",
+     "f": "F-142",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.Edge.GameAssist'" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ia",
+   "nome": "Inteligência artificial",
+   "texto": "Copilot, Recall e IA nos aplicativos",
+   "icone": "E99A",
+   "tipo": "remover",
+   "itens": [
+    {
+     "id": "Copilot",
+     "nome": "Copilot",
+     "texto": "Remove o assistente de IA do Windows.",
+     "f": "F-140",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.Copilot'" },
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "TurnOffWindowsCopilot" },
+      { "op": "bloco", "arquivo": "UserOnce.ps1", "texto": "Ai.Copilot.Provider" }
+     ]
+    },
+    {
+     "id": "Recall",
+     "nome": "Recall",
+     "texto": "Remove o recurso que registra imagens da sua tela.",
+     "f": "F-140",
+     "regras": [
+      { "op": "linha", "arquivo": "RemoveFeature.ps1", "texto": "'Recall'" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "AllowRecallEnablement" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DisableAIDataAnalysis" }
+     ]
+    },
+    {
+     "id": "ClickToDo",
+     "nome": "Click to Do",
+     "texto": "Desliga as ações de IA sobre o que está na tela.",
+     "f": "F-172",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DisableClickToDo" }
+     ]
+    },
+    {
+     "id": "IAApps",
+     "nome": "IA do Paint e do Bloco de Notas",
+     "texto": "Bloqueia a geração de imagens e de texto.",
+     "f": "F-172",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DisableCocreator" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DisableGenerativeFill" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DisableImageCreator" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DisableAIFeatures" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trabalho",
+   "nome": "E-mail, conversa e Office",
+   "texto": "Aplicativos de trabalho que já vêm instalados",
+   "icone": "E715",
+   "tipo": "remover",
+   "itens": [
+    {
+     "id": "Outlook",
+     "nome": "Outlook novo",
+     "texto": "Remove o aplicativo de e-mail gratuito.",
+     "f": "F-140",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.OutlookForWindows'" },
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "OutlookUpdate" }
+     ]
+    },
+    {
+     "id": "Teams",
+     "nome": "Teams",
+     "texto": "Remove a versão pessoal.",
+     "f": "F-140",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'MicrosoftTeams'" },
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'MSTeams'" },
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "ConfigureChatAutoInstall" }
+     ]
+    },
+    {
+     "id": "OfficeHub",
+     "nome": "Microsoft 365 (Office Hub)",
+     "texto": "Remove o aplicativo que divulga o Office. O Word e o Excel são outra coisa.",
+     "f": "F-140",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.MicrosoftOfficeHub'" }
+     ]
+    },
+    {
+     "id": "ToDo",
+     "nome": "To Do",
+     "texto": "Remove a lista de tarefas.",
+     "f": "F-140",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.Todos'" }
+     ]
+    },
+    {
+     "id": "PowerAutomate",
+     "nome": "Power Automate",
+     "texto": "Remove a ferramenta de automação.",
+     "f": "F-140",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.PowerAutomateDesktop'" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "onedrive",
+   "nome": "OneDrive",
+   "texto": "Armazenamento na nuvem",
+   "icone": "E753",
+   "tipo": "remover",
+   "itens": [
+    {
+     "id": "OneDrive",
+     "nome": "OneDrive",
+     "texto": "Remove o OneDrive. Seus arquivos ficam só no PC.",
+     "f": "F-140",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "OneDriveSetup.exe" },
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "OneDriveSetup" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "midia",
+   "nome": "Mídia, notícias e jogos simples",
+   "texto": "Conteúdo que pouca gente usa",
+   "icone": "E714",
+   "tipo": "remover",
+   "itens": [
+    {
+     "id": "Clipchamp",
+     "nome": "Clipchamp",
+     "texto": "Remove o editor de vídeo.",
+     "f": "F-141",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Clipchamp.Clipchamp'" }
+     ]
+    },
+    {
+     "id": "Solitaire",
+     "nome": "Paciência",
+     "texto": "Remove os jogos de cartas com anúncios.",
+     "f": "F-141",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.MicrosoftSolitaireCollection'" }
+     ]
+    },
+    {
+     "id": "News",
+     "nome": "Notícias",
+     "texto": "Remove o aplicativo de notícias.",
+     "f": "F-141",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.BingNews'" }
+     ]
+    },
+    {
+     "id": "Weather",
+     "nome": "Clima",
+     "texto": "Remove o aplicativo de clima.",
+     "f": "F-141",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.BingWeather'" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suporte",
+   "nome": "Suporte e extras",
+   "texto": "Ajuda, celular e ferramentas",
+   "icone": "E897",
+   "tipo": "remover",
+   "itens": [
+    {
+     "id": "YourPhone",
+     "nome": "Vincular ao Celular",
+     "texto": "Remove a ligação com o telefone.",
+     "f": "F-143",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.YourPhone'" }
+     ]
+    },
+    {
+     "id": "FeedbackHub",
+     "nome": "Hub de Comentários",
+     "texto": "Remove o envio de opiniões à Microsoft.",
+     "f": "F-143",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.WindowsFeedbackHub'" }
+     ]
+    },
+    {
+     "id": "GetHelp",
+     "nome": "Obter Ajuda",
+     "texto": "Remove o suporte da Microsoft.",
+     "f": "F-143",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.GetHelp'" }
+     ]
+    },
+    {
+     "id": "DevHome",
+     "nome": "Dev Home",
+     "texto": "Remove o painel para programadores.",
+     "f": "F-143",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.Windows.DevHome'" },
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "DevHomeUpdate" }
+     ]
+    },
+    {
+     "id": "QuickAssist",
+     "nome": "Assistência Rápida",
+     "texto": "Remove o acesso remoto para suporte.",
+     "f": "F-144",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'MicrosoftCorporationII.QuickAssist'" },
+      { "op": "linha", "arquivo": "RemoveCapability.ps1", "texto": "'App.Support.QuickAssist'" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "antigos",
+   "nome": "Componentes antigos",
+   "texto": "Ferramentas que o Windows ainda carrega",
+   "icone": "E81C",
+   "tipo": "remover",
+   "itens": [
+    {
+     "id": "StepsRecorder",
+     "nome": "Gravador de Passos",
+     "texto": "Remove a ferramenta.",
+     "f": "F-144",
+     "regras": [
+      { "op": "linha", "arquivo": "RemoveCapability.ps1", "texto": "'App.StepsRecorder'" }
+     ]
+    },
+    {
+     "id": "MediaPlayer",
+     "nome": "Media Player clássico",
+     "texto": "Remove o reprodutor antigo. O atual fica.",
+     "f": "F-144",
+     "regras": [
+      { "op": "linha", "arquivo": "RemoveCapability.ps1", "texto": "'Media.WindowsMediaPlayer'" }
+     ]
+    },
+    {
+     "id": "PowerShellAntigo",
+     "nome": "PowerShell ISE e PowerShell 2.0",
+     "texto": "Remove as versões antigas. O PowerShell atual fica.",
+     "f": "F-144",
+     "regras": [
+      { "op": "linha", "arquivo": "RemoveCapability.ps1", "texto": "'Microsoft.Windows.PowerShell.ISE'" },
+      { "op": "linha", "arquivo": "RemoveFeature.ps1", "texto": "'MicrosoftWindowsPowerShellV2Root'" }
+     ]
+    },
+    {
+     "id": "Handwriting",
+     "nome": "Escrita à mão",
+     "texto": "Remove o reconhecimento de letra feita com caneta.",
+     "f": "F-144",
+     "regras": [
+      { "op": "linha", "arquivo": "RemoveCapability.ps1", "texto": "'Language.Handwriting'" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jogos",
+   "nome": "Jogos",
+   "texto": "Mais FPS e menos atraso",
+   "icone": "E945",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "ModoJogo",
+     "nome": "Modo de Jogo",
+     "texto": "Prioriza o jogo aberto.",
+     "f": "F-071",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "AutoGameModeEnabled" }
+     ]
+    },
+    {
+     "id": "HAGS",
+     "nome": "Agendamento de GPU por hardware",
+     "texto": "A placa de vídeo organiza a própria fila.",
+     "f": "F-070",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "HwSchMode" }
+     ]
+    },
+    {
+     "id": "JogoJanela",
+     "nome": "Jogos em janela otimizados",
+     "texto": "Menos atraso e taxa variável também fora da tela cheia.",
+     "f": "F-072, F-073",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "DirectXUserGlobalSettings" }
+     ]
+    },
+    {
+     "id": "Mouse",
+     "nome": "Mouse sem aceleração",
+     "texto": "O ponteiro anda exatamente o que a mão anda.",
+     "f": "F-078",
+     "regras": [
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "MouseThreshold1" }
+     ]
+    },
+    {
+     "id": "SemGravacao",
+     "nome": "Sem gravação de jogos",
+     "texto": "Desliga a captura em segundo plano.",
+     "f": "F-074",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowGameDVR" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "GameDVR_Enabled" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "AppCaptureEnabled" },
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "AppCaptureEnabled" }
+     ]
+    },
+    {
+     "id": "ControleXbox",
+     "nome": "Botão do controle não abre nada",
+     "texto": "O botão Xbox não abre a Game Bar por cima do jogo.",
+     "f": "F-075, F-076",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "UseNexusForGameBarEnabled" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "GamepadNexusChordEnabled" }
+     ]
+    },
+    {
+     "id": "Aderencia",
+     "nome": "Sem Teclas de Aderência",
+     "texto": "Apertar ou segurar Shift não abre nada.",
+     "f": "F-079, F-080",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "StickyKeys" },
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "StickyKeys" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "Keyboard Response" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "ToggleKeys" }
+     ]
+    },
+    {
+     "id": "Volume",
+     "nome": "Volume não abaixa em chamadas",
+     "texto": "O som do jogo fica igual.",
+     "f": "F-083",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "UserDuckingPreference" }
+     ]
+    },
+    {
+     "id": "Notificacoes",
+     "nome": "Sem notificações",
+     "texto": "Nada aparece por cima do jogo.",
+     "f": "F-084",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "ToastEnabled" }
+     ]
+    },
+    {
+     "id": "IntegridadeMemoria",
+     "nome": "Sem Integridade da Memória",
+     "texto": "Ganha desempenho desligando uma proteção do Windows.",
+     "f": "F-077",
+     "aviso": "Reduz a segurança, e alguns anti-cheats exigem essa proteção ligada.",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "HypervisorEnforcedCodeIntegrity" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energia",
+   "nome": "Energia",
+   "texto": "Desempenho máximo o tempo todo",
+   "icone": "E7E8",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "PlanoMaximo",
+     "nome": "Plano Desempenho Máximo",
+     "texto": "Cria e ativa o plano.",
+     "f": "F-090",
+     "aviso": "Em notebook, a bateria dura menos.",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "/duplicatescheme" },
+      { "op": "troca", "arquivo": "unattend-04.cmd", "texto": "45e11d98-6d30-4c10-9164-24327a60a3a6", "por": "SCHEME_CURRENT", "vezes": 9 }
+     ]
+    },
+    {
+     "id": "Hibernacao",
+     "nome": "Sem hibernação",
+     "texto": "Libera o espaço do arquivo de hibernação.",
+     "f": "F-091",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "/hibernate off" }
+     ]
+    },
+    {
+     "id": "InicioRapido",
+     "nome": "Sem Inicialização Rápida",
+     "texto": "Desligar o PC desliga de verdade.",
+     "f": "F-082",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "HiberbootEnabled" }
+     ]
+    },
+    {
+     "id": "NuncaSuspende",
+     "nome": "Nunca suspende sozinho",
+     "texto": "Só o monitor apaga, depois de 10 minutos.",
+     "f": "F-092",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "monitor-timeout-ac" },
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "monitor-timeout-dc" },
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "standby-timeout-ac" },
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "standby-timeout-dc" }
+     ]
+    },
+    {
+     "id": "BotoesEnergia",
+     "nome": "Botões de energia",
+     "texto": "O botão Ligar desliga o PC, e o de suspender não faz nada.",
+     "f": "F-093",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "SUB_BUTTONS", "vezes": 16 }
+     ]
+    },
+    {
+     "id": "MenuEnergia",
+     "nome": "Menu de energia enxuto",
+     "texto": "Sem \"Suspender\" e \"Bloquear\".",
+     "f": "F-094",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "ShowSleepOption" },
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "ShowLockOption" }
+     ]
+    },
+    {
+     "id": "USB",
+     "nome": "USB sempre pronto",
+     "texto": "Mouse e teclado não entram em economia.",
+     "f": "F-095, F-096, F-098",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "2a737441-1930-4402-8d77-b2bebba308a3", "vezes": 4 },
+      { "op": "linhaExata", "arquivo": "PosInternet.ps1", "texto": "Disable-UsbPowerSaving" }
+     ]
+    },
+    {
+     "id": "PCIe",
+     "nome": "PCIe sem economia",
+     "texto": "Placa de vídeo, SSD e rede sem demora para acordar.",
+     "f": "F-097",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-04.cmd", "texto": "501a4d13-42af-4429-9fd1-a8218c268e20", "vezes": 2 }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rede",
+   "nome": "Internet e rede",
+   "texto": "DNS e placa de rede",
+   "icone": "E774",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "DNS",
+     "nome": "DNS do Google",
+     "texto": "Em todas as placas físicas.",
+     "f": "F-100",
+     "regras": [
+      { "op": "linhaExata", "arquivo": "PosInternet.ps1", "texto": "Set-GoogleDns" }
+     ]
+    },
+    {
+     "id": "DoH",
+     "nome": "DNS criptografado",
+     "texto": "O provedor não vê as consultas de DNS.",
+     "f": "F-101",
+     "precisa": "DNS",
+     "regras": [
+      {
+       "op": "troca",
+       "arquivo": "PosInternet.ps1",
+       "texto": "foreach ($ip in $v4 + $v6) {",
+       "por": "foreach ($ip in @()) {",
+       "vezes": 1
+      }
+     ]
+    },
+    {
+     "id": "PlacaRede",
+     "nome": "Placa de rede sem economia",
+     "texto": "Menos oscilação na conexão.",
+     "f": "F-102",
+     "regras": [
+      { "op": "troca", "arquivo": "PosInternet.ps1", "texto": "'*EEE', 'AdvancedEEE', 'EnableGreenEthernet', 'PowerSavingMode', 'GigaLite'", "por": "''", "vezes": 1 }
+     ]
+    },
+    {
+     "id": "AtrasoPacote",
+     "nome": "Menos atraso por pacote",
+     "texto": "A placa entrega cada pacote na hora, sem agrupar nem pausar.",
+     "f": "F-103, F-104",
+     "regras": [
+      { "op": "troca", "arquivo": "PosInternet.ps1", "texto": ", '*InterruptModeration', '*FlowControl'", "por": "", "vezes": 1 }
+     ]
+    },
+    {
+     "id": "SemP2P",
+     "nome": "Atualizações sem P2P",
+     "texto": "Sua internet não envia atualizações para outros PCs.",
+     "f": "F-105",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "DODownloadMode" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "privacidade",
+   "nome": "Privacidade",
+   "texto": "Menos dados enviados à Microsoft",
+   "icone": "E72E",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "Telemetria",
+     "nome": "Telemetria no mínimo",
+     "texto": "Só o que é obrigatório no Windows Pro.",
+     "f": "F-110, F-113, F-170",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowTelemetry" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AITEnable" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "DisableInventory" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "DisablePCA" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "CEIPEnable" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DoNotShowFeedbackNotifications" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "LimitDiagnosticLogCollection" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "LimitDumpCollection" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "AllowDeviceNameInTelemetry" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "LetAppsGetDiagnosticInfo" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DOTNET_CLI_TELEMETRY_OPTOUT" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "POWERSHELL_TELEMETRY_OPTOUT" },
+      { "op": "linha", "arquivo": "unattend-08.cmd", "texto": "SendTelemetry" },
+      { "op": "trecho", "arquivo": "unattend-05.ps1", "de": "# 1) Tarefas agendadas", "ate": "# 2) Defender" }
+     ]
+    },
+    {
+     "id": "Anuncio",
+     "nome": "Sem ID de anúncio",
+     "texto": "Aplicativos não usam seu perfil para propaganda.",
+     "f": "F-121",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AdvertisingInfo" }
+     ]
+    },
+    {
+     "id": "SemBing",
+     "nome": "Sem Bing no Iniciar",
+     "texto": "A pesquisa procura só no seu PC.",
+     "f": "F-124",
+     "regras": [
+      { "op": "linha", "arquivo": "RemovePackage.ps1", "texto": "'Microsoft.BingSearch'" },
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "DisableSearchBoxSuggestions" }
+     ]
+    },
+    {
+     "id": "PesquisaNuvem",
+     "nome": "Pesquisa sem nuvem",
+     "texto": "Sem localização, destaques nem Cortana.",
+     "f": "F-116",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowCloudSearch" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowSearchToUseLocation" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "EnableDynamicContentInWSB" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowCortana" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AlwaysUseAutoLangDetection" }
+     ]
+    },
+    {
+     "id": "Localizacao",
+     "nome": "Localização desligada",
+     "texto": "Aplicativos e o Localizar Meu Dispositivo não sabem onde o PC está.",
+     "f": "F-115",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowFindMyDevice" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "DisableLocation" }
+     ]
+    },
+    {
+     "id": "Atividades",
+     "nome": "Sem histórico de atividades",
+     "texto": "Nada de linha do tempo.",
+     "f": "F-122",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "EnableActivityFeed" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "PublishUserActivities" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "UploadUserActivities" }
+     ]
+    },
+    {
+     "id": "RelatorioErros",
+     "nome": "Sem relatório de erros",
+     "texto": "Falhas não são enviadas.",
+     "f": "F-117",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "Windows Error Reporting\" /v Disabled" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "LoggingDisabled" }
+     ]
+    },
+    {
+     "id": "Sincronizacao",
+     "nome": "Sem sincronização",
+     "texto": "Configurações e textos copiados ficam só neste PC.",
+     "f": "F-118, F-123",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "/v DisableSettingSync " },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "DisableSettingSyncUserOverride" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowCrossDeviceClipboard" }
+     ]
+    },
+    {
+     "id": "EscritaVoz",
+     "nome": "Sem coleta de escrita e voz",
+     "texto": "Não envia o que você digita ou dita.",
+     "f": "F-112, F-171",
+     "aviso": "O ditado por voz (Win+H) para de funcionar.",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowSpeechModelUpdate" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "AllowInputPersonalization" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "RestrictImplicitTextCollection" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "RestrictImplicitInkCollection" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "AllowLinguisticDataCollection" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "/v LetAppsActivateWithVoice " },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "LetAppsActivateWithVoiceAboveLock" }
+     ]
+    },
+    {
+     "id": "Ofertas",
+     "nome": "Sem sugestões e ofertas",
+     "texto": "Sem aplicativos de brinde nem telas de \"termine de configurar seu PC\".",
+     "f": "F-125, F-173",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "DisableWindowsConsumerFeatures" },
+      { "op": "linha", "arquivo": "Specialize.ps1", "texto": "DisableCloudOptimizedContent" },
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "ContentDeliveryManager" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "AllowOnlineTips" },
+      { "op": "linha", "arquivo": "unattend-08.cmd", "texto": "DisableTailoredExperiencesWithDiagnosticData" },
+      { "op": "linha", "arquivo": "unattend-08.cmd", "texto": "DisableThirdPartySuggestions" },
+      { "op": "linha", "arquivo": "unattend-08.cmd", "texto": "ScoobeSystemSettingEnabled" },
+      { "op": "linha", "arquivo": "unattend-08.cmd", "texto": "/v RotatingLockScreenEnabled " },
+      { "op": "linha", "arquivo": "unattend-08.cmd", "texto": "RotatingLockScreenOverlayEnabled" },
+      { "op": "linha", "arquivo": "unattend-08.cmd", "texto": "ShowSyncProviderNotifications" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aparencia",
+   "nome": "Aparência",
+   "texto": "Tema, barra de tarefas e Iniciar",
+   "icone": "E790",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "TemaEscuro",
+     "nome": "Tema escuro",
+     "texto": "No sistema e nos aplicativos.",
+     "f": "F-030",
+     "regras": [
+      { "op": "troca", "arquivo": "SetColorTheme.ps1", "texto": "$lightThemeSystem = 0;", "por": "$lightThemeSystem = 1;", "vezes": 1 },
+      { "op": "troca", "arquivo": "SetColorTheme.ps1", "texto": "$lightThemeApps = 0;", "por": "$lightThemeApps = 1;", "vezes": 1 }
+     ]
+    },
+    {
+     "id": "BarraEsquerda",
+     "nome": "Barra à esquerda",
+     "texto": "Ícones alinhados à esquerda.",
+     "f": "F-031",
+     "regras": [
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "TaskbarAl " }
+     ]
+    },
+    {
+     "id": "BarraLimpa",
+     "nome": "Barra só com Explorador e Edge",
+     "texto": "Os outros ícones de fábrica não ficam fixados.",
+     "f": "F-035",
+     "regras": [
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "StartLayoutFile" }
+     ]
+    },
+    {
+     "id": "SemPesquisa",
+     "nome": "Sem caixa de pesquisa",
+     "texto": "A barra fica mais livre.",
+     "f": "F-032",
+     "regras": [
+      { "op": "bloco", "arquivo": "UserOnce.ps1", "texto": "SearchboxTaskbarMode" }
+     ]
+    },
+    {
+     "id": "SemVisaoTarefas",
+     "nome": "Sem Visão de Tarefas",
+     "texto": "Remove o botão da barra.",
+     "f": "F-033",
+     "regras": [
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "ShowTaskViewButton" }
+     ]
+    },
+    {
+     "id": "SemWidgets",
+     "nome": "Sem widgets",
+     "texto": "Remove o painel de clima e notícias.",
+     "f": "F-034, F-119",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "AllowNewsAndInterests" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "DisableWidgetsOnLockScreen" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "DisableWidgetsBoard" }
+     ]
+    },
+    {
+     "id": "IniciarVazio",
+     "nome": "Iniciar sem atalhos de fábrica",
+     "texto": "Você fixa só o que quiser.",
+     "f": "F-036",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "SetStartPins.ps1" }
+     ]
+    },
+    {
+     "id": "IniciarLimpo",
+     "nome": "Iniciar sem listas e dicas",
+     "texto": "Sem recomendados, mais usados e avisos de conta.",
+     "f": "F-059, F-175, F-183",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "Start_IrisRecommendations" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "Start_AccountNotifications" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "HideRecommendedSection" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "ShowOrHideMostUsedApps" },
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "HideRecentlyAddedApps" }
+     ]
+    },
+    {
+     "id": "PastasIniciar",
+     "nome": "Atalhos ao lado do Ligar",
+     "texto": "Explorador e Configurações no Menu Iniciar.",
+     "f": "F-043",
+     "regras": [
+      { "op": "bloco", "arquivo": "UserOnce.ps1", "texto": "VisiblePlaces" }
+     ]
+    },
+    {
+     "id": "Efeitos",
+     "nome": "Efeitos visuais enxutos",
+     "texto": "Janelas e menus respondem mais rápido.",
+     "f": "F-040",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "ListviewAlphaSelect" },
+      { "op": "bloco", "arquivo": "UserOnce.ps1", "texto": "VisualFXSetting" },
+      { "op": "troca", "arquivo": "SetColorTheme.ps1", "texto": "$enableTransparency = 0;", "por": "$enableTransparency = 1;", "vezes": 1 },
+      { "op": "linha", "arquivo": "unattend-08.cmd", "texto": "MenuShowDelay" }
+     ]
+    },
+    {
+     "id": "SemSons",
+     "nome": "Sem sons do sistema",
+     "texto": "Sem bipes e alertas.",
+     "f": "F-041",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "DisableStartupSound" },
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "TurnOffSystemSounds.ps1" },
+      { "op": "bloco", "arquivo": "UserOnce.ps1", "texto": "AppEvents" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "explorador",
+   "nome": "Arquivos e janelas",
+   "texto": "Explorador, menus e Alt+Tab",
+   "icone": "E8B7",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "Extensoes",
+     "nome": "Mostrar extensões",
+     "texto": "Exibe .exe, .txt e outras.",
+     "f": "F-038",
+     "regras": [
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "HideFileExt" }
+     ]
+    },
+    {
+     "id": "Ocultos",
+     "nome": "Mostrar arquivos ocultos",
+     "texto": "Os protegidos do sistema continuam escondidos.",
+     "f": "F-039",
+     "regras": [
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "\"Hidden\"" }
+     ]
+    },
+    {
+     "id": "EstePC",
+     "nome": "Abrir em Este Computador",
+     "texto": "Em vez de Início.",
+     "f": "F-055",
+     "regras": [
+      { "op": "bloco", "arquivo": "UserOnce.ps1", "texto": "LaunchTo" }
+     ]
+    },
+    {
+     "id": "MenuClassico",
+     "nome": "Menu de contexto clássico",
+     "texto": "Todas as opções no primeiro clique.",
+     "f": "F-054",
+     "regras": [
+      { "op": "bloco", "arquivo": "UserOnce.ps1", "texto": "86ca1aa0-34aa-4e8b-a509-50c905bae2a2" }
+     ]
+    },
+    {
+     "id": "PastasRapidas",
+     "nome": "Pastas grandes abrem rápido",
+     "texto": "O Explorador não tenta adivinhar o tipo de pasta.",
+     "f": "F-181",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-06.ps1", "texto": "/v FolderType" }
+     ]
+    },
+    {
+     "id": "SemGaleria",
+     "nome": "Sem Galeria na lateral",
+     "texto": "Remove o atalho do Explorador.",
+     "f": "F-175",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-06.ps1", "texto": "System.IsPinnedToNameSpaceTree" }
+     ]
+    },
+    {
+     "id": "SemRecentes",
+     "nome": "Sem itens recentes",
+     "texto": "Não lista o que você abriu.",
+     "f": "F-058, F-114, F-120",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "ShowRecent" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "ShowFrequent" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "Start_TrackDocs" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "DisableGraphRecentItems" },
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "NoRecentDocsHistory" }
+     ]
+    },
+    {
+     "id": "WinV",
+     "nome": "Histórico de copiar e colar",
+     "texto": "Win+V ligado.",
+     "f": "F-057",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "EnableClipboardHistory" }
+     ]
+    },
+    {
+     "id": "TecladoRapido",
+     "nome": "Teclado rápido",
+     "texto": "Segurar uma tecla repete quase na hora.",
+     "f": "F-056",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "KeyboardDelay" }
+     ]
+    },
+    {
+     "id": "AltTab",
+     "nome": "Alt+Tab só com janelas",
+     "texto": "Abas do navegador ficam de fora.",
+     "f": "F-060",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "MultiTaskingAltTabFilter" }
+     ]
+    },
+    {
+     "id": "AreasTrabalho",
+     "nome": "Janelas de todas as áreas de trabalho",
+     "texto": "A barra e o Alt+Tab mostram todas.",
+     "f": "F-061",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "VirtualDesktopTaskbarFilter" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "VirtualDesktopAltTabFilter" }
+     ]
+    },
+    {
+     "id": "Encaixe",
+     "nome": "Encaixe sem sugestões",
+     "texto": "As janelas encaixam sem painéis extras, e sacudir não minimiza as outras.",
+     "f": "F-062, F-063",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "DisallowShaking" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "EnableSnapAssistFlyout" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "EnableSnapBar" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "EnableTaskGroups" },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "/v SnapAssist " },
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "DITest" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dev",
+   "nome": "Programação",
+   "texto": "Pronto para desenvolver",
+   "icone": "E943",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "ModoDev",
+     "nome": "Modo de desenvolvedor",
+     "texto": "Ligado.",
+     "f": "F-050",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "AllowDevelopmentWithoutDevLicense" }
+     ]
+    },
+    {
+     "id": "CaminhosLongos",
+     "nome": "Caminhos longos",
+     "texto": "Aceita mais de 260 caracteres.",
+     "f": "F-051",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "LongPathsEnabled" }
+     ]
+    },
+    {
+     "id": "ScriptsPS",
+     "nome": "Scripts PowerShell",
+     "texto": "Permite rodar os seus.",
+     "f": "F-052",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "RemoteSigned" }
+     ]
+    },
+    {
+     "id": "Sudo",
+     "nome": "sudo do Windows",
+     "texto": "Comando de administrador na mesma janela.",
+     "f": "F-053",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-01.cmd", "texto": "CurrentVersion\\Sudo" }
+     ]
+    },
+    {
+     "id": "FinalizarTarefa",
+     "nome": "Finalizar tarefa na barra",
+     "texto": "Botão direito no ícone fecha o programa travado.",
+     "f": "F-037",
+     "regras": [
+      { "op": "bloco", "arquivo": "DefaultUser.ps1", "texto": "TaskbarEndTask" }
+     ]
+    },
+    {
+     "id": "SSH",
+     "nome": "Agente SSH automático",
+     "texto": "O Git lembra a sua chave.",
+     "f": "F-182",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem ssh-agent do Windows", "ate": "rem Menu Iniciar sem as listas" }
+     ]
+    },
+    {
+     "id": "Disco",
+     "nome": "Disco com menos gravações",
+     "texto": "Sem nomes 8.3 nem registro de último acesso: criar muitos arquivos fica mais rápido.",
+     "f": "F-064, F-180",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-02.cmd", "texto": "NtfsDisable8dot3NameCreation" },
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "disableLastAccess" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "edge",
+   "nome": "Microsoft Edge",
+   "texto": "Navegador limpo e sem IA",
+   "icone": "E12B",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "EdgeIA",
+     "nome": "Edge sem IA",
+     "texto": "Sem Copilot nem barra lateral.",
+     "f": "F-200",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Edge 1/6", "ate": "rem Edge 2/6" }
+     ]
+    },
+    {
+     "id": "EdgeGoogle",
+     "nome": "Google como buscador",
+     "texto": "Na barra de endereço.",
+     "f": "F-193, F-201",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Edge 2/6", "ate": "rem Edge 3/6" }
+     ]
+    },
+    {
+     "id": "EdgeLeve",
+     "nome": "Edge leve",
+     "texto": "Não fica aberto escondido, e as abas dormem após 5 minutos.",
+     "f": "F-085, F-202",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Edge 3/6", "ate": "rem Edge 4/6" },
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "StartupBoostEnabled" }
+     ]
+    },
+    {
+     "id": "EdgeLimpo",
+     "nome": "Edge sem propaganda",
+     "texto": "Sem compras, jogos, Rewards, notícias e telas de boas-vindas.",
+     "f": "F-126, F-202",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Edge 4/6", "ate": "rem Edge 5/6" },
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "HideFirstRunExperience" }
+     ]
+    },
+    {
+     "id": "EdgeLogin",
+     "nome": "Sem login de conta",
+     "texto": "Garante que os ajustes valham sempre.",
+     "f": "F-203",
+     "aviso": "Favoritos passam por exportar e importar.",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Edge 5/6", "ate": "rem Edge 6/6" }
+     ]
+    },
+    {
+     "id": "EdgePrivado",
+     "nome": "Rastreamento reduzido",
+     "texto": "Prevenção equilibrada e diagnóstico desligado.",
+     "f": "F-204",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Edge 6/6", "ate": "rem Extensao instalada" }
+     ]
+    },
+    {
+     "id": "EdgeIcone",
+     "nome": "Sem ícone na área de trabalho",
+     "texto": "Remove o atalho criado pelo Edge.",
+     "f": "F-042",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "Microsoft Edge.lnk" },
+      { "op": "bloco", "arquivo": "UserOnce.ps1", "texto": "Microsoft Edge.lnk" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seguranca",
+   "nome": "Segurança e sistema",
+   "texto": "Proteção e manutenção sem pesar",
+   "icone": "EA18",
+   "tipo": "ajustar",
+   "itens": [
+    {
+     "id": "Protecoes",
+     "nome": "Proteções extras",
+     "texto": "Bloqueia drivers vulneráveis e aplicativos indesejados.",
+     "f": "F-176",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Seguranca sem custo", "ate": "rem Windows Update tambem" },
+      { "op": "trecho", "arquivo": "unattend-05.ps1", "de": "# 2) Defender", "ate": "# 4) Limpeza" }
+     ]
+    },
+    {
+     "id": "Servicos",
+     "nome": "Menos serviços rodando",
+     "texto": "Desliga serviços de telemetria e mapas.",
+     "f": "F-174",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Servicos em segundo plano", "ate": "rem Menu Iniciar sem a secao" }
+     ]
+    },
+    {
+     "id": "Inicializacao",
+     "nome": "Programas abrem sem espera",
+     "texto": "Remove o atraso artificial depois do login.",
+     "f": "F-081",
+     "regras": [
+      { "op": "linha", "arquivo": "unattend-07.cmd", "texto": "StartupDelayInMSec" }
+     ]
+    },
+    {
+     "id": "WPBT",
+     "nome": "Sem programas da BIOS",
+     "texto": "A placa-mãe não instala nada sozinha.",
+     "f": "F-127",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "DisableWpbtExecution" }
+     ]
+    },
+    {
+     "id": "BitLocker",
+     "nome": "Sem BitLocker automático",
+     "texto": "O disco não é criptografado sem você pedir.",
+     "f": "F-132",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "PreventDeviceEncryption" }
+     ]
+    },
+    {
+     "id": "Restauracao",
+     "nome": "Sem Restauração do Sistema",
+     "texto": "Não reserva espaço em disco.",
+     "f": "F-133",
+     "aviso": "Não dá para voltar a um ponto anterior.",
+     "regras": [
+      { "op": "bloco", "arquivo": "FirstLogon.ps1", "texto": "Disable-ComputerRestore" }
+     ]
+    },
+    {
+     "id": "SemReinicio",
+     "nome": "Sem reinício com você usando",
+     "texto": "O Windows Update instala, mas espera para reiniciar.",
+     "f": "F-131",
+     "regras": [
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "NoAutoRebootWithLoggedOnUsers" },
+      { "op": "bloco", "arquivo": "Specialize.ps1", "texto": "MoveActiveHours" }
+     ]
+    },
+    {
+     "id": "Limpeza",
+     "nome": "Limpeza diária",
+     "texto": "Todo dia às 14:00 apaga temporários antigos. Não mexe em Downloads, Lixeira nem navegador.",
+     "f": "F-190",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-05.ps1", "de": "# 4) Limpeza", "ate": "# 5) Atalho" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "essenciais",
+   "nome": "Essenciais para jogos e programas",
+   "texto": "Instalados quando a internet é conectada",
+   "icone": "E896",
+   "tipo": "instalar",
+   "itens": [
+    {
+     "id": "Runtimes",
+     "nome": "Visual C++ e DirectX",
+     "texto": "Evita o erro de \"DLL faltando\".",
+     "f": "F-153",
+     "regras": [
+      {
+       "op": "troca",
+       "arquivo": "PosInternet.ps1",
+       "texto": "$S.phase = 'waiting'",
+       "por": "$S.steps = @($S.steps | Where-Object { $_.id -ne 'runtimes' }); $S.phase = 'waiting'",
+       "vezes": 1
+      },
+      {
+       "op": "troca",
+       "arquivo": "PosInternet.ps1",
+       "texto": "if (-not (Test-Done 'runtimes')) {",
+       "por": "if ($false) {",
+       "vezes": 1
+      },
+      { "op": "troca", "arquivo": "PosInternet.ps1", "texto": "$tudo = (Test-Done 'runtimes')", "por": "$tudo = $true", "vezes": 1 }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "office",
+   "nome": "Office básico",
+   "texto": "Word, Excel e PowerPoint",
+   "icone": "E8A5",
+   "tipo": "instalar",
+   "itens": [
+    {
+     "id": "Office",
+     "nome": "Word, Excel e PowerPoint",
+     "texto": "Em português, pelo instalador oficial.",
+     "f": "F-154",
+     "aviso": "Precisa da sua licença.",
+     "regras": [
+      {
+       "op": "troca",
+       "arquivo": "PosInternet.ps1",
+       "texto": "# --- Inicio: mostra no painel",
+       "por": "$S.steps = @($S.steps | Where-Object { $_.id -ne 'office' })\r\n# --- Inicio: mostra no painel",
+       "vezes": 1
+      },
+      {
+       "op": "troca",
+       "arquivo": "PosInternet.ps1",
+       "texto": "if (-not (Test-Done 'office')) {",
+       "por": "if ($false) {",
+       "vezes": 1
+      },
+      { "op": "troca", "arquivo": "PosInternet.ps1", "texto": "-and (Test-Done 'office')", "por": "-and $true", "vezes": 1 }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ublock",
+   "nome": "Bloqueador de anúncios",
+   "texto": "No Microsoft Edge",
+   "icone": "E8F8",
+   "tipo": "instalar",
+   "itens": [
+    {
+     "id": "uBlock",
+     "nome": "uBlock Origin Lite",
+     "texto": "Bloqueia anúncios e rastreadores.",
+     "f": "F-205",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-02.cmd", "de": "rem Extensao instalada", "ate": "rem Servicos em segundo plano" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atalhos",
+   "nome": "Atalhos opcionais",
+   "texto": "Na área de trabalho, para usar se quiser",
+   "icone": "E71B",
+   "tipo": "instalar",
+   "itens": [
+    {
+     "id": "AtalhoIdioma",
+     "nome": "Instalar português do Brasil",
+     "texto": "O Windows é instalado em inglês.",
+     "f": "F-160",
+     "regras": [
+      { "op": "linha", "arquivo": "PosInternet.ps1", "texto": "New-OptionalShortcut 'atalho-idioma'" }
+     ]
+    },
+    {
+     "id": "AtalhoWSL",
+     "nome": "Instalar WSL + Ubuntu",
+     "texto": "Linux dentro do Windows.",
+     "f": "F-161",
+     "regras": [
+      { "op": "linha", "arquivo": "PosInternet.ps1", "texto": "New-OptionalShortcut 'atalho-wsl'" }
+     ]
+    },
+    {
+     "id": "AtalhoNovaGuia",
+     "nome": "Instalar Fluent New Tab",
+     "texto": "Nova guia personalizável do Edge.",
+     "f": "F-206",
+     "regras": [
+      { "op": "trecho", "arquivo": "unattend-05.ps1", "de": "# 5) Atalho", "ate": null }
+     ]
+    }
+   ]
+  }
+ ],
+ "continua": [
+  {
+   "icone": "EA18",
+   "nome": "Windows Defender",
+   "texto": "O antivírus continua ligado."
+  },
+  {
+   "icone": "E895",
+   "nome": "Windows Update",
+   "texto": "As atualizações de segurança chegam normalmente."
+  },
+  {
+   "icone": "E12B",
+   "nome": "Microsoft Edge",
+   "texto": "Continua instalado."
+  },
+  {
+   "icone": "EDA2",
+   "nome": "Escolha do disco",
+   "texto": "Você escolhe na instalação. Nada é apagado sozinho."
+  },
+  {
+   "icone": "E77B",
+   "nome": "Conta local",
+   "texto": "Sem precisar de conta Microsoft."
+  },
+  {
+   "icone": "E91B",
+   "nome": "Fotos, Paint, Bloco de Notas, Calculadora e Terminal",
+   "texto": "Os básicos continuam."
+  },
+  {
+   "icone": "E775",
+   "nome": "Padrão brasileiro",
+   "texto": "Data, moeda, fuso de Brasília e teclados US e ABNT2. O Windows é instalado em inglês."
+  }
+ ],
+ "dependencias": [
+  {
+   "quando_fica": "Xbox",
+   "quando_sai": "Store",
+   "texto": "Você manteve o Xbox, que depende da Microsoft Store.",
+   "botao": "Manter a Store também"
+  }
+ ],
+ "combinacoes": [
+  {
+   "desligados": [
+    "Runtimes",
+    "Office"
+   ],
+   "regras": [
+    { "op": "linhaExata", "arquivo": "PosInternet.ps1", "texto": "Open-ProgressWindow" },
+    { "op": "linhaExata", "arquivo": "PosInternet.ps1", "texto": "New-ProgressShortcut" }
+   ]
+  }
+ ]
+}

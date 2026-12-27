@@ -7,11 +7,18 @@ Os mesmos ajustes da [versão para Windows 11](../windows-11/README.md), adaptad
 > [!WARNING]
 > **O Windows 10 não recebe mais correções de segurança da Microsoft.** Use o Windows 11 sempre que o PC permitir.
 
-## Como usar
+## Duas formas de usar
 
-1. [Baixe o pacote para o pendrive](https://github.com/viniciuscorredeira/sharp-window/releases/latest/download/Windows-Clean-Windows-10-Pro-22H2-pendrive.zip).
-2. Siga o [guia de formatação](2-docs/Guia-Formatacao.md).
-3. Leia os [avisos importantes](../README.md#avisos-importantes) antes de instalar.
+| | Aplicativo Sharp Window | Só o XML |
+|---|---|---|
+| **Como funciona** | Monta uma ISO nova a partir da oficial | Você grava a ISO oficial e copia o `autounattend.xml` |
+| **Escolher itens** | Sim | Não, sempre a Limpeza total |
+| **Versão do Windows** | 22H2 | A da ISO oficial que você baixar |
+| **Atalho "Ativar o Windows + Office"** | Não | Sim |
+| **Papel de parede do projeto** | Não | Sim |
+| **Começar** | **[Baixar o aplicativo](https://github.com/viniciuscorredeira/sharp-window/releases/latest/download/SharpWindow.exe)** e seguir o [passo a passo](../README.md#como-usar) | [Baixar o pacote](https://github.com/viniciuscorredeira/sharp-window/releases/latest/download/Windows-Clean-Windows-10-Pro-22H2-pendrive.zip) e seguir o [guia](2-docs/Guia-Formatacao.md) |
+
+Todos os outros ajustes são iguais. Leia os [avisos importantes](../README.md#avisos-importantes) antes de instalar.
 
 ## Situação
 
@@ -19,7 +26,7 @@ Os mesmos ajustes da [versão para Windows 11](../windows-11/README.md), adaptad
 |---|---|
 | Revisão dos ajustes | 6, de 27/12/2026 |
 | Teste em máquina virtual | ✅ 87 de 88 verificações, e 90 de 90 no Edge. A falha é esperada: a tarefa pós-internet se apaga ao terminar |
-| Como foi testada | Com o mesmo XML do pacote e a ISO oficial em inglês |
+| Como foi testada | Com o mesmo XML do pacote e a ISO oficial em inglês, e com uma ISO do aplicativo que mantém 7 itens ([detalhes](2-docs/Especificacao-Funcional.md#52-teste-da-iso-do-aplicativo-27122026)) |
 | Ainda não testado | Revisão 6 em um PC real e o atalho de ativação |
 
 O histórico completo está na [especificação](2-docs/Especificacao-Funcional.md#7-histórico).
@@ -41,5 +48,6 @@ O histórico completo está na [especificação](2-docs/Especificacao-Funcional.
 | [3-fontes](3-fontes) | Scripts que vão dentro do XML |
 | [4-gerador](4-gerador) | `build.ps1`, que monta o XML, e o papel de parede |
 | [5-testes](5-testes) | Verificador, criação de VM e testes simulados |
+| [6-montador](6-montador) | XML da ISO e lista de itens do aplicativo |
 
 Para mudar alguma coisa, comece pelo [guia de contribuição](../CONTRIBUTING.md) e pelo [CLAUDE.md](CLAUDE.md), que descreve o fluxo técnico.
