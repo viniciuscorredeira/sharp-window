@@ -259,7 +259,7 @@ O objetivo é que ninguém precise instalar outro navegador.
 | F-203 | Sem login de conta | As configurações valem sempre; favoritos vão por exportar/importar. | ✅ | ✅ |
 | F-204 | Privacidade | Diagnóstico desligado, "Não rastrear", prevenção de rastreamento Equilibrada. | ✅ | ✅ |
 | F-205 | Extensão automática | **uBlock Origin Lite** (bloqueia anúncios e rastreadores), direto da loja do Edge. | ✅ | ✅ |
-| F-206 | Atalho "Instalar Fluent New Tab" | Opcional: abre na loja do Edge a extensão de nova guia personalizável; você clica em Obter e depois liga a extensão no aviso do Edge, que não deixa instalar esta sozinha. | ✅ | ➖ |
+| F-206 | Atalho "Instalar Fluent New Tab" | Opcional: abre na loja do Edge a extensão de nova guia personalizável; você clica em Obter e depois liga a extensão no aviso do Edge, que não deixa instalar esta sozinha. | ✅ | ✅ |
 
 ## 17. 🪟 Só no Windows 10
 

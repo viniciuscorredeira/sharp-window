@@ -81,5 +81,5 @@ As configurações do gerador são idênticas na base e no oficial; a lista comp
 Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). Revisão 10 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin. A versão para Windows 10 Pro 22H2 é o projeto irmão `..\windows-10` (com o próprio CLAUDE.md).
 
 - Montador (`6-montador`), fase 1 aprovada em VM em 27/12/2026: 87 de 88 OK depois da internet (só "Tarefa PosFormatacao registrada", esperado, F-158) e Windows Update de 26300.10251 para 26300.10253. Falta: pendrive em PC real, boot BIOS e troca de versão anual.
-- Revisão 11 (27/12/2026): Fluent New Tab virou atalho opcional (F-206), porque o Edge recusa por política extensão que troca a nova guia em PC doméstico. Aprovada em VM em 27/12/2026 (Edge 90/90, geral 87/88; L-12 e L-13 resolvidas). O Edge desliga a extensão ao instalar: a pessoa liga em `edge://extensions`. O Windows 10 ainda usa a forma antiga.
+- Revisão 11 (27/12/2026): Fluent New Tab virou atalho opcional (F-206), porque o Edge recusa por política extensão que troca a nova guia em PC doméstico. Aprovada em VM em 27/12/2026 (Edge 90/90, geral 87/88; L-12 e L-13 resolvidas). O Edge desliga a extensão ao instalar: a pessoa liga em `edge://extensions`. O Windows 10 recebeu a mesma mudança na revisão 5.
 - L-05: variante sem requisitos fora de uso (teste em VM suspenso).

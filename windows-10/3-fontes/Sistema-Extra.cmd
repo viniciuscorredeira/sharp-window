@@ -104,10 +104,10 @@ reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v AlternateErrorPagesEnable
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v ResolveNavigationErrorsUseWebService /t REG_DWORD /d 0 /f
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v ConfigureDoNotTrack /t REG_DWORD /d 1 /f
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v TrackingPrevention /t REG_DWORD /d 2 /f
-rem Extensoes instaladas sozinhas da loja do Edge (a pessoa pode desligar, nao desinstalar): uBlock Origin Lite e Fluent New Tab
+rem Extensao instalada sozinha da loja do Edge (a pessoa pode desligar, nao desinstalar): uBlock Origin Lite
 rem (uBlock Origin Lite no lugar do uBlock Origin desde dez/2026: o Edge domestico nao instala mais extensoes Manifest V2)
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist" /v 1 /t REG_SZ /d "cimighlppcgcoapaliogpjjdehbnofhn;https://edge.microsoft.com/extensionwebstorebase/v1/crx" /f
-reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist" /v 2 /t REG_SZ /d "hcohjkajcimobdddlnfnfhdfnbapondc;https://edge.microsoft.com/extensionwebstorebase/v1/crx" /f
+rem (a Fluent New Tab saiu daqui na revisao 5: o Edge bloqueia extensao que troca a nova guia quando vem por politica em PC domestico; virou atalho opcional no PrimeiroLogon-Extra.ps1)
 rem Servicos em segundo plano sem uso neste perfil
 sc.exe config DiagTrack start= disabled
 sc.exe config dmwappushservice start= disabled
