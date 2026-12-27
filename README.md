@@ -53,7 +53,7 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 | 🎮 **Jogos** | Modo de Jogo, agendamento de GPU por hardware, VRR em janela, mouse sem aceleração, Integridade da Memória desligada, USB e PCIe sem economia de energia, sem Game DVR. |
 | 👨‍💻 **Programação** | Modo de desenvolvedor, caminhos longos, `sudo` (Windows 11), PowerShell liberado, `ssh-agent` ligado para o Git, NTFS mais rápido para `node_modules`, WSL + Ubuntu em dois cliques. |
 | 🔒 **Privacidade** | Telemetria no mínimo, sem ID de anúncio, sem histórico de atividades, sem Bing no Iniciar, sem coleta de escrita e voz, DNS do Google criptografado (Windows 11). |
-| 🌐 **Edge pronto para uso** | Sem IA, Google como buscador, leve, sem propaganda, com **uBlock Origin Lite** e **Fluent New Tab** já instalados. |
+| 🌐 **Edge pronto para uso** | Sem IA, Google como buscador, leve, sem propaganda, com **uBlock Origin Lite** já instalado. No Windows 11, um atalho opcional instala o **Fluent New Tab**. |
 | 🧹 **Manutenção** | Limpeza diária de arquivos temporários às 14:00, sem mexer no que acelera o PC. |
 | 🛡️ **Segurança mantida** | Windows Update e Defender continuam ligados; drivers vulneráveis bloqueados. A única proteção desligada é a Integridade da Memória, por desempenho (veja os [avisos](#avisos-importantes)). |
 
@@ -68,7 +68,7 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 | 📘 Guia | [Guia de formatação](windows-11/2-docs/Guia-Formatacao.md) | [Guia de formatação](windows-10/2-docs/Guia-Formatacao.md) |
 | 🧾 Especificação | [Especificação funcional](windows-11/2-docs/Especificacao-Funcional.md) | [Especificação funcional](windows-10/2-docs/Especificacao-Funcional.md) |
 | 💻 Requisitos | TPM 2.0 e Secure Boot (requisitos normais do 11) | Qualquer PC que rode o 10 |
-| ✅ Situação | Revisão 10 (só troca a extensão de anúncios da revisão 9, aprovada em VM) | Revisão 4 (só troca a extensão de anúncios da revisão 3, aprovada em VM) |
+| ✅ Situação | Revisão 11 (só muda extensões do Edge em relação à revisão 9, aprovada em VM) | Revisão 4 (só troca a extensão de anúncios da revisão 3, aprovada em VM) |
 | ⚠️ Atenção | — | O Windows 10 **não recebe mais atualizações de segurança** |
 
 **Na dúvida, use o Windows 11.**
@@ -216,5 +216,5 @@ O `CLAUDE.md` de cada versão explica o fluxo completo, as armadilhas conhecidas
 ## 🙏 Créditos e licença
 
 - Base do XML: [Unattend Generator](https://schneegans.de/windows/unattend-generator/), de Christoph Schneegans.
-- Extensões instaladas no Edge: [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) e [Fluent New Tab](https://microsoftedge.microsoft.com/addons/detail/fluent-new-tab/hcohjkajcimobdddlnfnfhdfnbapondc), de seus respectivos autores.
+- Extensões do Edge: [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) e [Fluent New Tab](https://microsoftedge.microsoft.com/addons/detail/fluent-new-tab/hcohjkajcimobdddlnfnfhdfnbapondc), de seus respectivos autores.
 - Código e documentação deste repositório: [licença MIT](LICENSE). Marcas e softwares de terceiros pertencem aos seus donos.

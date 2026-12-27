@@ -37,3 +37,15 @@ try {
     Register-ScheduledTask -TaskName 'LimpezaTemporarios' -Action $acao -Trigger $gatilho -Settings $config -Principal $quem -Description 'Apaga arquivos temporarios com mais de 1 dia, todo dia as 14:00 (ou assim que o PC ligar, se estava desligado). Log: C:\ProgramData\LimpezaTemp\Limpeza.log' -Force | Out-Null
     'Limpeza diaria de temporarios registrada (14:00)'
 } catch { "Limpeza diaria: falhou ao registrar: $($_.Exception.Message)" }
+# 5) Atalho opcional "Instalar Fluent New Tab" (revisao 11): abre a pagina da extensao na loja do Edge; a pessoa clica em Obter.
+#    Por politica o Edge recusa ("not allowed to override DSE/NTP settings in low-trust environments").
+try {
+    $edge = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe' -ErrorAction SilentlyContinue).'(default)'
+    if (-not $edge) { $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" }
+    $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Instalar Fluent New Tab.lnk'))
+    $lnk.TargetPath = $edge
+    $lnk.Arguments = 'https://microsoftedge.microsoft.com/addons/detail/hcohjkajcimobdddlnfnfhdfnbapondc'
+    $lnk.Description = 'Abre a extensao Fluent New Tab na loja do Edge (opcional; pode apagar este atalho)'
+    $lnk.Save()
+    'Atalho opcional criado: Instalar Fluent New Tab'
+} catch { "Atalho Fluent New Tab: falhou ao criar: $($_.Exception.Message)" }
