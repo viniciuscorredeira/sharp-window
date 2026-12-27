@@ -733,10 +733,10 @@ reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v AlternateErrorPagesEnable
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v ResolveNavigationErrorsUseWebService /t REG_DWORD /d 0 /f
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v ConfigureDoNotTrack /t REG_DWORD /d 1 /f
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v TrackingPrevention /t REG_DWORD /d 2 /f
-rem Extensoes instaladas sozinhas da loja do Edge (a pessoa pode desligar, nao desinstalar): uBlock Origin Lite e Fluent New Tab
+rem Extensao instalada sozinha da loja do Edge (a pessoa pode desligar, nao desinstalar): uBlock Origin Lite
 rem (uBlock Origin Lite no lugar do uBlock Origin desde dez/2026: o Edge domestico nao instala mais extensoes Manifest V2)
 reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist" /v 1 /t REG_SZ /d "cimighlppcgcoapaliogpjjdehbnofhn;https://edge.microsoft.com/extensionwebstorebase/v1/crx" /f
-reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist" /v 2 /t REG_SZ /d "hcohjkajcimobdddlnfnfhdfnbapondc;https://edge.microsoft.com/extensionwebstorebase/v1/crx" /f
+rem (a Fluent New Tab saiu daqui na revisao 5: o Edge bloqueia extensao que troca a nova guia quando vem por politica em PC domestico; virou atalho opcional no PrimeiroLogon-Extra.ps1)
 rem Servicos em segundo plano sem uso neste perfil
 sc.exe config DiagTrack start= disabled
 sc.exe config dmwappushservice start= disabled
@@ -897,6 +897,18 @@ catch {
     $shortcut.Save()
     'Atalho "Ativar o Windows + Office" criado'
 } catch { "Atalho de ativacao: falhou: $($_.Exception.Message)" }
+# 6) Atalho opcional "Instalar Fluent New Tab" (revisao 5; igual ao Windows 11): abre a pagina da extensao na loja do Edge; a pessoa clica em Obter.
+#    Por politica o Edge recusa ("not allowed to override DSE/NTP settings in low-trust environments").
+try {
+    $edge = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe' -ErrorAction SilentlyContinue).'(default)'
+    if (-not $edge) { $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" }
+    $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Instalar Fluent New Tab.lnk'))
+    $lnk.TargetPath = $edge
+    $lnk.Arguments = 'https://microsoftedge.microsoft.com/addons/detail/hcohjkajcimobdddlnfnfhdfnbapondc'
+    $lnk.Description = 'Abre a extensao Fluent New Tab na loja do Edge (opcional; pode apagar este atalho)'
+    $lnk.Save()
+    'Atalho opcional criado: Instalar Fluent New Tab'
+} catch { "Atalho Fluent New Tab: falhou ao criar: $($_.Exception.Message)" }
 		</File>
 		<File path="C:\Windows\Setup\Scripts\unattend-06.ps1">
 # CadaUsuario-Extra.ps1 - roda no primeiro logon de CADA conta (UserOnce), no contexto do proprio usuario (Windows 10 Pro 22H2; base: Windows 11 revisao 7).

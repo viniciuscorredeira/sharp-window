@@ -18,11 +18,15 @@
 # para testar a variante sem requisitos (hoje fora de uso, em 9-legado\xmls-fora-de-uso):
 #   .\CriarVM-Teste.ps1 -IsoWindows '...iso' -Xml '...\autounattend-sem-requisitos.xml' -SemRequisitos
 
+# Com -IsoPronta a ISO ja e a do montador (6-montador), com o XML dentro: a VM fica so com um DVD:
+#   .\CriarVM-Teste.ps1 -IsoWindows 'C:\...\Windows-Clean-26H2.iso' -IsoPronta -Nome 'Teste-ISO'
+
 param(
     [Parameter(Mandatory)][string]$IsoWindows,
     [string]$Xml,
     [string]$Nome = 'Teste-XML',
-    [switch]$SemRequisitos
+    [switch]$SemRequisitos,
+    [switch]$IsoPronta
 )
 $ErrorActionPreference = 'Stop'
 
@@ -36,20 +40,21 @@ if (-not $Xml) {
     if (-not (Test-Path -LiteralPath $Xml)) { $Xml = Join-Path $pastaScript '..\1-pendrive\autounattend-oficial.xml' }
 }
 Write-Host "ISO do Windows: $IsoWindows"
-Write-Host "XML:            $Xml"
+Write-Host "XML:            $(if ($IsoPronta) { 'dentro da propria ISO' } else { $Xml })"
 
 if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     throw 'Abra o PowerShell como Administrador e rode de novo.'
 }
 if (-not (Get-Command New-VM -ErrorAction SilentlyContinue)) { throw 'Hyper-V nao esta ativo. Ative-o e reinicie o PC primeiro.' }
 if (-not (Test-Path -LiteralPath $IsoWindows)) { throw "ISO do Windows nao encontrado: $IsoWindows" }
-if (-not (Test-Path -LiteralPath $Xml)) { throw "XML nao encontrado: $Xml" }
+if (-not $IsoPronta -and -not (Test-Path -LiteralPath $Xml)) { throw "XML nao encontrado: $Xml" }
 if (Get-VM -Name $Nome -ErrorAction SilentlyContinue) { throw "Ja existe uma VM chamada '$Nome'. Apague-a antes (veja o guia)." }
 
 $pasta = Join-Path $env:PUBLIC "Documents\Hyper-V\$Nome"
 New-Item -ItemType Directory -Path $pasta -Force | Out-Null
 
 # --- 1. ISO com o autounattend.xml (usa o IMAPI2, que ja vem no Windows) ---
+if (-not $IsoPronta) {
 $tmp = Join-Path $pasta 'iso-conteudo'
 New-Item -ItemType Directory -Path $tmp -Force | Out-Null
 Copy-Item -LiteralPath $Xml -Destination (Join-Path $tmp 'autounattend.xml') -Force
@@ -91,6 +96,7 @@ $img = $null; $fsi = $null
 try { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction Stop }
 catch { Write-Host "Aviso: nao deu para apagar a pasta temporaria $tmp (nao atrapalha; apague depois)." }
 Write-Host "ISO do XML criado: $isoXml"
+}
 
 # --- 2. VM ---
 New-VM -Name $Nome -Generation 2 -MemoryStartupBytes 8GB -Path $pasta `
@@ -111,9 +117,9 @@ if ($SemRequisitos) {
 # --- 3. Rede desconectada (= cabo fora) ---
 Get-VMNetworkAdapter -VMName $Nome | Disconnect-VMNetworkAdapter
 
-# DVD 1 = Windows (boot), DVD 2 = XML
+# DVD 1 = Windows (boot), DVD 2 = XML (sem o DVD 2 com -IsoPronta)
 $dvdWin = Add-VMDvdDrive -VMName $Nome -Path $IsoWindows -Passthru
-Add-VMDvdDrive -VMName $Nome -Path $isoXml
+if (-not $IsoPronta) { Add-VMDvdDrive -VMName $Nome -Path $isoXml }
 Set-VMFirmware -VMName $Nome -FirstBootDevice $dvdWin
 
 Write-Host ''

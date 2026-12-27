@@ -10,7 +10,7 @@ Instalação automática do **Windows 11 Pro** para um PC de **programação + j
 
 3. **Cabo de rede desconectado** até aparecer a área de trabalho.
 4. Siga o passo a passo do [Guia de formatação](2-docs/Guia-Formatacao.md) (drivers de vídeo e monitor são manuais).
-5. Opcional: rode [5-testes/Verificar.ps1](5-testes/Verificar.ps1) como Administrador para conferir tudo (88 verificações).
+5. Opcional: rode [5-testes/Verificar.ps1](5-testes/Verificar.ps1) como Administrador para conferir tudo (88 verificações). Para conferir só o Edge, em detalhes: [5-testes/VerificarEdge.ps1](5-testes/VerificarEdge.ps1).
 
 ## 🗂️ Mapa da pasta
 
@@ -21,6 +21,7 @@ Instalação automática do **Windows 11 Pro** para um PC de **programação + j
 | 🧾 [3-fontes](3-fontes) | Scripts que vão **dentro** do XML (pós-internet, painel, energia) | Para mudar o comportamento |
 | 🏭 [4-gerador](4-gerador) | `build.ps1` monta os XMLs; imagem do papel de parede | Para gerar de novo |
 | 🧪 [5-testes](5-testes) | Verificador, criação da VM de teste, testes simulados | Para testar |
+| 📀 [6-montador](6-montador) | Gera uma ISO do Windows 11 26H2 já com os ajustes (aprovado em VM) | Para usar uma ISO única |
 | 🗄️ `9-legado` | Versões antigas guardadas (só no PC, fora do GitHub) | Não usar |
 
 ## 📚 Documentos
@@ -43,7 +44,7 @@ Instalação automática do **Windows 11 Pro** para um PC de **programação + j
 
 ## 📌 Pendências
 
-✅ Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). ⏳ Revisão 10 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin, que deixou de instalar; teste em VM pendente.
+✅ Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). ✅ Revisão 10 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin, que deixou de instalar. ✅ Revisão 11 (27/12/2026): Fluent New Tab por atalho opcional, porque o Edge não deixa instalá-la sozinha. As duas aprovadas em VM em 27/12/2026.
 
 - 💤 **L-05:** variante sem requisitos fora de uso (teste suspenso).
 - 🧰 A bancada de teste `..\bancada\windows-11` está em dia com o oficial e a `verificar10.iso` (ver [Roteiro](2-docs/Roteiro-Teste-Final.md)).

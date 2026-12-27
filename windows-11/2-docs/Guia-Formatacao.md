@@ -99,7 +99,8 @@ Ficaram de propósito: Windows Hello (necessário para o PIN), Recursos de Mídi
 - **Google** como buscador da barra de endereço, com sugestões enquanto você digita;
 - leve: não fica aberto escondido, não abre com o Windows, abas paradas há 5 minutos dormem;
 - privacidade: diagnóstico desligado, "Não rastrear" e prevenção de rastreamento Equilibrada;
-- extensões **uBlock Origin Lite** (bloqueia anúncios e rastreadores) e **Fluent New Tab** (nova guia limpa) instaladas sozinhas. Dá para desligar, não desinstalar;
+- extensão **uBlock Origin Lite** (bloqueia anúncios e rastreadores) instalada sozinha. Dá para desligar, não desinstalar;
+- **Fluent New Tab** (nova guia personalizável) é opcional: abra o atalho **Instalar Fluent New Tab** da área de trabalho, clique em **Obter** e em **Adicionar extensão**. O Edge desliga a extensão logo em seguida e mostra um aviso: clique em **Ativar** nesse aviso e ligue o interruptor dela na página que abre (o "Ativar" da página da loja não basta). Na primeira nova guia, escolha **Manter alterações**. Depois pode apagar o atalho;
 - **login de conta bloqueado:** não dá para entrar com conta Microsoft no Edge, então não há sincronização. Antes de formatar, exporte os favoritos (Ctrl+Shift+O → "..." → Exportar favoritos) e depois importe.
 
 O Edge mostra "Seu navegador é gerenciado pela sua organização": é normal, é como o Windows indica as políticas. As opções travadas aparecem em cinza nas configurações; a lista completa está em `edge://policy`.

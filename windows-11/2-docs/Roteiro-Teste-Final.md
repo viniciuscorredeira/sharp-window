@@ -67,6 +67,7 @@ Inicie a VM e aperte uma tecla em "Press any key to boot from CD or DVD".
 |---|---|---|---|
 | [ ] | F-152 | Painel "Configurando seu PC" | Abre sozinho, com **duas** etapas (Visual C++ e DirectX; Microsoft Office), e pede o cabo |
 | [ ] | F-160 / F-161 | Área de trabalho | Atalhos "Progresso da instalação", "Instalar Português (Brasil)" e "Instalar WSL + Ubuntu" |
+| [ ] | F-206 | Área de trabalho | Atalho "Instalar Fluent New Tab", que com internet abre a extensão na loja do Edge |
 | [ ] | F-042 | Área de trabalho | Sem ícone do Edge |
 | [ ] | F-044 | Área de trabalho | Papel de parede "Kame House" (não o padrão azul do Windows) |
 | [ ] | F-031 / F-032 / F-033 | Barra de tarefas | À esquerda, sem caixa de pesquisa, sem botão Visão de Tarefas |

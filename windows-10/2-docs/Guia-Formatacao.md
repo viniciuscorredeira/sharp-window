@@ -34,12 +34,13 @@ Na prática:
 
 **Igual ao Windows 11:** tema escuro, Desempenho Máximo, USB/PCIe/placa de rede sem economia de energia, HAGS, Modo de Jogo, jogos em janela otimizados, Integridade da Memória desligada, políticas de privacidade, apps removidos (Loja, Xbox, OneDrive, Teams...), ssh-agent automático, limpeza diária de temporários às 14:00, painel de progresso, Visual C++/DirectX/Office automáticos, atalhos opcionais de Português (Brasil) e WSL + Ubuntu, papel de parede.
 
-**Edge otimizado (revisões 3 e 4):** o Edge já vem pronto para ser o navegador do dia a dia, sem precisar instalar outro:
+**Edge otimizado (revisões 3 a 5):** o Edge já vem pronto para ser o navegador do dia a dia, sem precisar instalar outro:
 - sem Copilot, barra lateral e IA; sem compras, jogos, propagandas e notícias na nova guia;
 - **Google** como buscador da barra de endereço, com sugestões enquanto você digita;
 - leve: não fica aberto escondido, não abre com o Windows, abas paradas há 5 minutos dormem;
 - privacidade: diagnóstico desligado, "Não rastrear" e prevenção de rastreamento Equilibrada;
-- extensões **uBlock Origin Lite** (bloqueia anúncios e rastreadores) e **Fluent New Tab** (nova guia limpa) instaladas sozinhas. Dá para desligar, não desinstalar;
+- extensão **uBlock Origin Lite** (bloqueia anúncios e rastreadores) instalada sozinha. Dá para desligar, não desinstalar. **Ela só chega depois que o Edge se atualiza**, porque o Windows 10 vem com um Edge antigo: para não esperar, abra `edge://settings/help`, aguarde a atualização e clique em **Reiniciar** (se der erro de "outra operação em andamento", feche o Edge e tente de novo em alguns minutos);
+- **Fluent New Tab** (nova guia personalizável) é opcional: abra o atalho **Instalar Fluent New Tab** da área de trabalho, clique em **Obter** e em **Adicionar extensão**. O Edge desliga a extensão logo em seguida e mostra um aviso: clique em **Ativar** nesse aviso e ligue o interruptor dela na página que abre (o "Ativar" da página da loja não basta). Na primeira nova guia, escolha **Manter alterações**. Depois pode apagar o atalho;
 - **login de conta bloqueado:** não dá para entrar com conta Microsoft no Edge, então não há sincronização. Antes de formatar, exporte os favoritos (Ctrl+Shift+O → "..." → Exportar favoritos) e depois importe.
 
 O Edge mostra "Seu navegador é gerenciado pela sua organização": é normal, é como o Windows indica as políticas. As opções travadas aparecem em cinza nas configurações; a lista completa está em `edge://policy`.

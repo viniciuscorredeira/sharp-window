@@ -1,3 +1,5 @@
+# -Montador: para o Windows instalado pela ISO do 6-montador, que sai sem o atalho de ativacao e sem o papel de parede.
+param([switch]$Montador)
 function Show-Check($nome, $ok) { '{0,-44} {1}' -f $nome, $(if ($ok) { 'OK' } else { '<<< FALHOU' }) }
 function Get-Reg($p, $n) { (Get-ItemProperty -Path $p -Name $n -ErrorAction SilentlyContinue).$n }
 $adv = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
@@ -163,9 +165,10 @@ if ($edgeErr) { '   diferentes: ' + ($edgeErr -join ', ') }
 $mse = "$(Get-Reg $edgeK ManagedSearchEngines)"
 Show-Check 'Edge: Google como buscador padrao' ($mse -match '"is_default":true' -and $mse -match 'www\.google\.com/search')
 $fl = @((Get-ItemProperty "$edgeK\ExtensionInstallForcelist" -ErrorAction SilentlyContinue).PSObject.Properties | Where-Object { $_.Name -match '^\d+$' } | ForEach-Object { ($_.Value -split ';')[0] })
-Show-Check 'Edge: uBlock Origin Lite e Fluent New Tab' ($fl -contains 'cimighlppcgcoapaliogpjjdehbnofhn' -and $fl -contains 'hcohjkajcimobdddlnfnfhdfnbapondc')
+Show-Check 'Edge: uBlock Origin Lite automatico' ($fl -contains 'cimighlppcgcoapaliogpjjdehbnofhn' -and $fl -notcontains 'hcohjkajcimobdddlnfnfhdfnbapondc')
 Show-Check 'Edge com sugestoes de pesquisa (recomendado)' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended' SearchSuggestEnabled) -eq 1)
-Show-Check 'Atalho Ativar avisa se faltar o Office' ((Get-Content 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1' -Raw -ErrorAction SilentlyContinue) -match 'Office ainda nao esta instalado')
+if ($Montador) { Show-Check 'Sem atalho de ativacao (ISO do montador)' (-not (Test-Path 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1')) }
+else { Show-Check 'Atalho Ativar avisa se faltar o Office' ((Get-Content 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1' -Raw -ErrorAction SilentlyContinue) -match 'Office ainda nao esta instalado') }
 Show-Check 'Edge sem boas-vindas e sem pre-carga' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' HideFirstRunExperience) -eq 1 -and (Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended' StartupBoostEnabled) -eq 0)
 Show-Check 'WU automatico sem reinicio c/ usuario' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' AUOptions) -eq 4 -and (Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' NoAutoRebootWithLoggedOnUsers) -eq 1)
 Show-Check 'Mouse sem aceleracao' ("$(Get-Reg 'HKCU:\Control Panel\Mouse' MouseSpeed)" -eq '0')
@@ -175,6 +178,7 @@ Show-Check 'Sem botao Visao de Tarefas' ((Get-Reg $adv ShowTaskViewButton) -eq 0
 Show-Check 'Pesquisa sem sugestoes da web' ((Get-Reg 'HKCU:\Software\Policies\Microsoft\Windows\Explorer' DisableSearchBoxSuggestions) -eq 1)
 $papel = 'C:\Windows\Setup\Scripts\Wallpaper'
 $papelJpg = (Test-Path $papel) -and ((Get-Item $papel).Length -eq 265407)
-Show-Check 'Papel de parede padrao (Kame House)' ($papelJpg -and (Get-Reg 'HKCU:\Control Panel\Desktop' WallPaper) -eq $papel)
+if ($Montador) { Show-Check 'Papel de parede do proprio Windows' (-not (Test-Path $papel)) }
+else { Show-Check 'Papel de parede padrao (Kame House)' ($papelJpg -and (Get-Reg 'HKCU:\Control Panel\Desktop' WallPaper) -eq $papel) }
 '--- logs da instalacao:'
 Get-ChildItem C:\Windows\Setup\Scripts\*.log -ErrorAction SilentlyContinue | ForEach-Object { '   {0} ({1} bytes)' -f $_.Name, $_.Length }

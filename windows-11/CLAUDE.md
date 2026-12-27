@@ -19,7 +19,13 @@ Arquivo de resposta `autounattend.xml` que instala e configura o **Windows 11 Pr
               base/base-gerada.xml (saída do build, SEM o atalho; intermediário, não vai ao pendrive),
               q3.txt e firstlogon.ps1 (gerados pelo build; não editar)
 5-testes/     Verificar.ps1 (88 verificações, roda na VM/PC instalado), CriarVM-Teste.ps1 (Hyper-V),
+              VerificarEdge.ps1 (só o Edge, item por item; a lista de políticas tem que ser igual à do Sistema-Extra.cmd:
+              o CriarIsoVerificador.ps1 compara e para se diferir), CriarIsoVerificador.ps1 (ISO com os dois verificadores),
               TesteDns.ps1, mocktest3.ps1 (roda o PosInternet com ações externas simuladas)
+6-montador/   Montar-ISO.ps1/.cmd (ISO oficial 26H2 + XML na raiz, install.wim intacto; MontadorIso.psm1 usa IMAPI2),
+              Gerar-XML.ps1 -> autounattend-montador.xml (base SEM atalho e SEM papel de parede; nunca editar à mão).
+              Rodar de novo o Gerar-XML.ps1 sempre que a base mudar. Teste: 5-testes\TesteMontador.ps1 (-Grande = arquivo > 4 GB).
+              Decisão do usuário (27/12/2026): publicar só o montador, nunca a ISO; Microsoft Store continua removida
 9-legado/     versões antigas; não usar nem atualizar (xmls-fora-de-uso/ tem a variante sem requisitos)
 ```
 
@@ -72,7 +78,8 @@ As configurações do gerador são idênticas na base e no oficial; a lista comp
 
 ## Pendências
 
-Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). Revisão 10 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin; teste em VM pendente. A versão para Windows 10 Pro 22H2 é o projeto irmão `..\windows-10` (com o próprio CLAUDE.md).
+Projeto **finalizado** em 10/12/2026 (revisão 9, Edge otimizado, aprovada em VM). Revisão 10 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin. A versão para Windows 10 Pro 22H2 é o projeto irmão `..\windows-10` (com o próprio CLAUDE.md).
 
-- L-12: testar a revisão 10 em VM: o uBlock Origin Lite tem que aparecer em `edge://extensions`.
+- Montador (`6-montador`), fase 1 aprovada em VM em 27/12/2026: 87 de 88 OK depois da internet (só "Tarefa PosFormatacao registrada", esperado, F-158) e Windows Update de 26300.10251 para 26300.10253. Falta: pendrive em PC real, boot BIOS e troca de versão anual.
+- Revisão 11 (27/12/2026): Fluent New Tab virou atalho opcional (F-206), porque o Edge recusa por política extensão que troca a nova guia em PC doméstico. Aprovada em VM em 27/12/2026 (Edge 90/90, geral 87/88; L-12 e L-13 resolvidas). O Edge desliga a extensão ao instalar: a pessoa liga em `edge://extensions`. O Windows 10 recebeu a mesma mudança na revisão 5.
 - L-05: variante sem requisitos fora de uso (teste em VM suspenso).

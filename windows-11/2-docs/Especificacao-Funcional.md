@@ -6,13 +6,13 @@
 |---|---|
 | Documento | QA-AUTOUNATTEND-001 |
 | Artefato | `autounattend-oficial.xml` (até 10/12/2026: `autounattend-dev-games-com-atalho-windows-office.xml`) |
-| Tamanho | 542.589 bytes |
-| SHA-256 | `B31CD506496377C55C32B93514B0647FCF16077CC2EEA7F297AFA8C7609055B4` |
+| Tamanho | 543.584 bytes |
+| SHA-256 | `A278F27359C71EC34CD118D7D87A3D512838DBD636EF4CE47F97EB6330B989F5` |
 | Plataforma | Windows 11 Pro, x64, UEFI com TPM 2.0 e Secure Boot |
 | Mídia validada | ISO oficial em inglês (EUA), build 26300 |
 | Data | 10/12/2026 |
 | Elaborado por | Equipe de Qualidade |
-| Situação | **Aprovado para uso** (revisão 9 aprovada em VM em 10/12/2026; revisão 10, troca para o uBlock Origin Lite, com teste em VM pendente: L-12) |
+| Situação | **Aprovado para uso** (revisão 9 aprovada em VM em 10/12/2026; revisões 10 e 11, uBlock Origin Lite e Fluent New Tab por atalho, aprovadas em VM em 27/12/2026 pela ISO do montador) |
 
 ---
 
@@ -56,7 +56,7 @@ Este documento lista todas as funcionalidades do arquivo `autounattend-oficial.x
 
 | Componente | Função |
 |---|---|
-| `autounattend-oficial.xml` | Arquivo de resposta oficial (o único em `1-pendrive`): 7 fases do Windows Setup e 26 arquivos embutidos (inclui o papel de parede e os 3 scripts do pacote A). É a base gerada pelo `build.ps1` (`4-gerador\base\base-gerada.xml`, 541.483 bytes, SHA-256 `EE67DD628FD904B62DB40C9A2EBE4BBE641843461310F7F9BC12644DE271BC61`) mais o atalho "Ativar o Windows + Office" (baixa e executa get.activated.win após confirmação S/N; não validado). |
+| `autounattend-oficial.xml` | Arquivo de resposta oficial (o único em `1-pendrive`): 7 fases do Windows Setup e 26 arquivos embutidos (inclui o papel de parede e os 3 scripts do pacote A). É a base gerada pelo `build.ps1` (`4-gerador\base\base-gerada.xml`, 542.490 bytes, SHA-256 `E784DEFC86B0CB29BB5D97D5569B1EAA9B090ADFC5EA3BF929FBA1E193E3C538`) mais o atalho "Ativar o Windows + Office" (baixa e executa get.activated.win após confirmação S/N; não validado). |
 | `PosInternet.ps1` (embutido) | Rotina pós-internet: espera a rede, instala os runtimes e o Office e aplica os ajustes de rede. Roda escondida, como tarefa agendada. |
 | `Progresso.ps1` (embutido) | Painel "Configurando seu PC": mostra o andamento da rotina pós-internet. Só lê o estado, então fechá-lo não interrompe nada. |
 | `InstalarPortugues.ps1` (gerado) | Instalador opcional do pacote de idioma Português (Brasil). |
@@ -337,7 +337,8 @@ Pedida pelo usuário em 10/12/2026, a partir do arquivo `Edge-Otimizar.reg` que 
 | F-202 | Edge leve e limpo | Desempenho (não roda escondido, não abre com o Windows, abas dormem em 5 min, abas de fundo gastam menos CPU, aceleração de hardware, vídeo automático limitado, sem barra de pesquisa na área de trabalho) e 35 políticas de recursos desnecessários (compras, Rewards, jogo do surf, Workspaces, tela dividida, Drop, compartilhar, pesquisa visual, mini menu, Office, Família, Acrobat, celular, nova guia sem conteúdo, atalhos e fundo, propagandas, dicas, boas-vindas e importação). |
 | F-203 | Login de conta bloqueado | `BrowserSignin=0` e `ImplicitSignInEnabled=0` (decisão do usuário): as políticas valem sempre, porque perfis com conta Microsoft pessoal ignoram boa parte delas. Sem sincronização; favoritos vão por exportar/importar `.html`. |
 | F-204 | Privacidade no Edge | Diagnóstico **desligado** (0, decisão do usuário; o `.reg` dele usava 1), sem telemetria de pesquisas e URLs, sem histórico na pesquisa do Windows, corretor local, só configurações da Microsoft (sem experimentos), páginas de erro sem serviço web, "Não rastrear" e prevenção de rastreamento Equilibrada. |
-| F-205 | Extensões automáticas | `ExtensionInstallForcelist` com **uBlock Origin Lite** (`cimighlppcgcoapaliogpjjdehbnofhn`, desde a revisão 10) e **Fluent New Tab** (`hcohjkajcimobdddlnfnfhdfnbapondc`), da loja do Edge (o único lugar permitido em PC fora de domínio). A pessoa pode desligar, não desinstalar. **Revisão 10:** até a revisão 9 era o uBlock Origin clássico (`odfafepnkmbhccpbejgmiehpchacaeak`, formato antigo Manifest V2); a Microsoft encerrou esse formato no Edge doméstico em novembro de 2026 e o usuário confirmou que ele deixou de instalar (Windows 10, 14/12/2026), então foi trocado pelo uBlock Origin Lite (mesmo autor, Manifest V3). O PopUpOFF ficou de fora (só existe na loja do Chrome). |
+| F-205 | Extensões automáticas | `ExtensionInstallForcelist` com **uBlock Origin Lite** (`cimighlppcgcoapaliogpjjdehbnofhn`, desde a revisão 10), da loja do Edge (o único lugar permitido em PC fora de domínio). A pessoa pode desligar, não desinstalar. **Revisão 10:** até a revisão 9 era o uBlock Origin clássico (`odfafepnkmbhccpbejgmiehpchacaeak`, formato antigo Manifest V2); a Microsoft encerrou esse formato no Edge doméstico em novembro de 2026 e o usuário confirmou que ele deixou de instalar (Windows 10, 14/12/2026), então foi trocado pelo uBlock Origin Lite (mesmo autor, Manifest V3). O PopUpOFF ficou de fora (só existe na loja do Chrome). **Revisão 11:** a Fluent New Tab saiu daqui e virou a F-206. |
+| F-206 | Atalho "Instalar Fluent New Tab" | Atalho opcional na área de trabalho que abre a página da extensão (`hcohjkajcimobdddlnfnfhdfnbapondc`) na loja do Edge; a pessoa clica em Obter e em Adicionar extensão. O Edge a desliga logo depois ("To help protect your Browser Settings..."); é preciso usar o Turn on do aviso, ligar o interruptor em `edge://extensions` e, na primeira nova guia, escolher Keep changes (visto na VM em 27/12/2026, Edge 158). O Turn on da página da loja não basta. Depois pode apagar o atalho. Por política não funciona: em 27/12/2026 o Edge 159 baixou a extensão e recusou a instalação ("Extension is not allowed to override DSE/NTP settings in low-trust environments"), porque ela troca a nova guia e o PC não é gerenciado por empresa. Fica no `3-fontes\PrimeiroLogon-Extra.ps1`. |
 
 Ficaram de fora: 3 políticas que não existem (`CommercialCopilotContextMenuEnabled`, `CopilotCoworkToolActionsEnabled`, `CopilotAddressBarSuggestionsEnabled`) e 6 obsoletas (`WebWidgetAllowed`, `EdgeWalletCheckoutEnabled`, `WalletDonationEnabled`, `AllowGamesMenu`, `MicrosoftOfficeMenuEnabled`, `PromotionalTabsEnabled`). Tudo é política obrigatória (travada nas configurações), por decisão do usuário, menos as sugestões de pesquisa.
 
@@ -469,7 +470,8 @@ Artefato: `autounattend-oficial.xml` (revisão 8, SHA-256 `73027063...9733FFB4C`
 | L-09 | Revisão 7: limpeza diária (F-190) | **Resolvido:** aprovado no teste em VM de 10/12/2026 (seção 8.7). |
 | L-10 | Revisão 8 (F-191 a F-193) | **Resolvido:** aprovado no teste em VM de 10/12/2026 (seção 8.8). |
 | L-11 | Revisão 9: Edge otimizado (F-200 a F-205) | **Resolvida em 10/12/2026:** testada pelo usuário em VM no Windows 11 e no Windows 10; tudo funcionando. |
-| L-12 | Revisão 10: uBlock Origin Lite no lugar do uBlock Origin (F-205) | **Parcial:** validada no arquivo; em 14/12/2026 o mesmo valor de `ExtensionInstallForcelist` instalou o uBlock Origin Lite no Windows 10 real do usuário. Falta conferir numa VM do Windows 11 que ele aparece em `edge://extensions`. |
+| L-12 | Revisão 10: uBlock Origin Lite no lugar do uBlock Origin (F-205) | **Resolvido:** em 14/12/2026 instalou no Windows 10 real do usuário; em 27/12/2026, na VM do Windows 11, instalou sozinho e apareceu ligado em `edge://extensions`. |
+| L-13 | Revisão 11: Fluent New Tab por atalho (F-206) | **Resolvido:** aprovada em VM em 27/12/2026 pela ISO do montador: `VerificarEdge.ps1` com 90 de 90, `Verificar.ps1 -Montador` com 87 de 88 (só "Tarefa PosFormatacao registrada", esperado, F-158); o atalho abriu a loja e a extensão funcionou depois de ligada em `edge://extensions`. |
 | L-05 | Variante sem requisitos (Apêndice A) | **Pendente:** validada só na revisão estática; falta a instalação em VM sem TPM e sem Secure Boot. |
 
 ## 10. Histórico de revisões
@@ -497,6 +499,8 @@ Artefato: `autounattend-oficial.xml` (revisão 8, SHA-256 `73027063...9733FFB4C`
 | 10/12/2026 | Revisão 9: Edge otimizado (F-200 a F-205), a partir do `Edge-Otimizar.reg` do usuário: 76 políticas travadas, Google, sugestões recomendadas e 2 extensões automáticas. Verificador com 88 verificações. Revisão 8 guardada em `9-legado\revisao-8`. Teste em VM pendente (L-11). |
 | 10/12/2026 | Revisão 9 aprovada em VM pelo usuário (Windows 11 e Windows 10); L-11 resolvida. |
 | 14/12/2026 | Revisão 10: uBlock Origin Lite (`cimighlppcgcoapaliogpjjdehbnofhn`) no lugar do uBlock Origin, que deixou de instalar por ser Manifest V2 (F-205). Verificador com a checagem trocada (continua com 88). Revisão 9 guardada em `9-legado\revisao-9`. Teste em VM pendente (L-12). |
+| 27/12/2026 | Revisão 11: a Fluent New Tab sai da instalação automática, que o Edge passou a recusar, e vira o atalho opcional da F-206. O `Verificar.ps1` continua com 88; novo `VerificarEdge.ps1` confere o Edge item por item. Revisão 10 guardada em `9-legado\revisao-10`. |
+| 27/12/2026 | Revisão 11 aprovada em VM pela ISO do montador; L-12 e L-13 resolvidas. O `VerificarEdge.ps1` passa a avisar quando a Fluent New Tab está instalada, mas desligada. |
 
 ## Apêndice A: variante sem requisitos (fora de uso)
 

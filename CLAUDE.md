@@ -6,13 +6,14 @@ Repositório **Windows Clean** (público: https://github.com/viniciuscorredeira/
 
 | Preciso de... | Vá em |
 |---|---|
-| Regras, fluxos e armadilhas do Windows 11 (revisão 10) | `windows-11/CLAUDE.md` (leia antes de mexer) |
-| Regras, fluxos e armadilhas do Windows 10 Pro 22H2 (revisão 4) | `windows-10/CLAUDE.md` (leia antes de mexer) |
+| Regras, fluxos e armadilhas do Windows 11 (revisão 11) | `windows-11/CLAUDE.md` (leia antes de mexer) |
+| Regras, fluxos e armadilhas do Windows 10 Pro 22H2 (revisão 5) | `windows-10/CLAUDE.md` (leia antes de mexer) |
 | O XML que vai para o pendrive | `windows-1x/1-pendrive/autounattend-oficial.xml` |
 | Fonte da verdade de cada funcionalidade (F-xxx, hashes, histórico, pendências) | `windows-1x/2-docs/Especificacao-Funcional.md` |
 | Scripts embutidos no XML | `windows-1x/3-fontes/` |
 | Montar o XML de novo | `windows-1x/4-gerador/build.ps1` |
 | Verificador e criação de VM | `windows-1x/5-testes/` |
+| Montador da ISO 26H2 (só Windows 11) | `windows-11/6-montador/` |
 | Vitrine do GitHub | `README.md` e `FUNCIONALIDADES.md` (raiz) |
 | Bancada de teste em VM (XML copiado, ISO do verificador) | `bancada/windows-11` e `bancada/windows-10` (**fora do Git**) |
 | Versões antigas | `windows-1x/9-legado/` (**fora do Git**) |
