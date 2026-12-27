@@ -64,7 +64,7 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 > **A instalação apaga o disco que você escolher.** Faça backup antes e exporte os favoritos do navegador.
 
 1. **Baixe a ISO oficial** em **inglês (Estados Unidos)**, para o [Windows 11](https://www.microsoft.com/software-download/windows11) ou o [Windows 10](https://www.microsoft.com/software-download/windows10), e grave no pendrive com a Media Creation Tool ou o Rufus.
-   No Rufus, **desmarque todas as personalizações do Windows**: elas criam outro arquivo de resposta, que atrapalha este.
+   No Rufus, siga as [configurações com fotos](#configurar-o-rufus): uma opção marcada por engano atrapalha a instalação.
 2. **Baixe o pacote** da mesma versão do Windows, na [tabela acima](#baixar), e extraia o `.zip`.
 3. **Copie o `autounattend.xml` para a raiz do pendrive**, junto das pastas `boot`, `efi` e `sources`. Não mude o nome do arquivo.
 4. **Desconecte o cabo de rede** e não conecte o Wi-Fi até aparecer a área de trabalho.
@@ -91,6 +91,24 @@ flowchart LR
 ```
 
 </details>
+
+### Configurar o Rufus
+
+Escolha a ISO em **SELECIONAR** e deixe a tela assim:
+
+| Configuração | Windows 11 | Windows 10 |
+|---|---|---|
+| **Opções da Imagem** | Instalação padrão do Windows | Instalação padrão do Windows |
+| **Esquema de partição** | GPT | GPT |
+| **Sistema de destino** | UEFI (não CSM) | UEFI (não CSM) |
+| **Sistema de arquivos** | NTFS | FAT32 |
+| **Tamanho do cluster** | O padrão | O padrão |
+
+Depois de clicar em **INICIAR**, o Rufus abre a janela de personalização com opções já marcadas. **Desmarque todas** antes do **OK**, porque elas criam outro arquivo de resposta, que conflita com este:
+
+<img src="assets/rufus/2-personalizacao-windows-11.png" width="640" alt="Janela de personalização do Rufus: errado com opções marcadas, certo com tudo desmarcado">
+
+👉 **[Guia completo do Rufus, com foto de cada tela](GUIA-RUFUS.md)**
 
 ### Conferir o download e a instalação
 
@@ -199,7 +217,7 @@ Aperte **Shift+F10**, renomeie o arquivo no pendrive (por exemplo, `ren D:\autou
 | Especificação técnica e testes | [Abrir](windows-11/2-docs/Especificacao-Funcional.md) | [Abrir](windows-10/2-docs/Especificacao-Funcional.md) |
 | Roteiro de teste em VM | [Abrir](windows-11/2-docs/Roteiro-Teste-Final.md) | [Abrir](windows-10/2-docs/Roteiro-Teste-Final.md) |
 
-Para as duas versões: [funcionalidades](FUNCIONALIDADES.md) · [histórico de mudanças](CHANGELOG.md) · [como contribuir](CONTRIBUTING.md) · [segurança](SECURITY.md)
+Para as duas versões: [guia do Rufus](GUIA-RUFUS.md) · [funcionalidades](FUNCIONALIDADES.md) · [histórico de mudanças](CHANGELOG.md) · [como contribuir](CONTRIBUTING.md) · [segurança](SECURITY.md)
 
 <details>
 <summary><b>Estrutura do repositório</b></summary>
@@ -208,10 +226,11 @@ Para as duas versões: [funcionalidades](FUNCIONALIDADES.md) · [histórico de m
 sharp-window/
 ├── README.md              você está aqui
 ├── FUNCIONALIDADES.md     tudo o que o XML faz, item por item
+├── GUIA-RUFUS.md          como gravar o pendrive, com fotos
 ├── CHANGELOG.md           o que mudou em cada versão
 ├── CONTRIBUTING.md        como relatar problemas e propor mudanças
 ├── SECURITY.md            como relatar uma falha de segurança
-├── assets/                logo, ícone e capa
+├── assets/                logo, capa e fotos dos guias
 ├── windows-11/
 │   ├── 1-pendrive/        o XML pronto para usar
 │   ├── 2-docs/            guia, especificação e roteiro de teste

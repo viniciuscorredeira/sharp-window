@@ -22,6 +22,7 @@ Cada Windows tem a sua própria **revisão** dos ajustes, com o histórico técn
 ### Adicionado
 
 - Logo do projeto.
+- [Guia do Rufus](GUIA-RUFUS.md), com foto de cada tela e todas as configurações para o Windows 11 e o Windows 10.
 - Este histórico, o [guia de contribuição](CONTRIBUTING.md), a [política de segurança](SECURITY.md) e os modelos de issue e de pull request.
 
 ## [1.3.0] - 2026-12-27

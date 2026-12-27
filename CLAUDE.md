@@ -16,6 +16,7 @@ Repositório **Sharp Window** (até a 1.3.0, "Windows Clean"; público: https://
 | Montador da ISO 26H2 (só Windows 11) | `windows-11/6-montador/` |
 | Vitrine do GitHub | `README.md`, `FUNCIONALIDADES.md` e `CHANGELOG.md` (raiz) |
 | Regras para colaboradores | `CONTRIBUTING.md`, `SECURITY.md` e `.github/` (modelos de issue e de pull request) |
+| Guia do Rufus com fotos (`assets/rufus/`) | `GUIA-RUFUS.md` |
 | Logo, ícone e capa social (1280x640) | `assets/` |
 | Bancada de teste em VM (XML copiado, ISO do verificador) | `bancada/windows-11` e `bancada/windows-10` (**fora do Git**) |
 | Versões antigas | `windows-1x/9-legado/` (**fora do Git**) |

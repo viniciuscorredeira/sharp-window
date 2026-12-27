@@ -20,7 +20,7 @@ Gera, no seu próprio PC, uma ISO do Windows 11 que já instala com os ajustes d
 
 Não precisa de administrador nem de instalar nada. São necessários uns 9 GB livres.
 
-**Gravar no pendrive:** use o Rufus e, na janela de personalização do Windows, **desmarque todas as opções**; elas podem conflitar com os ajustes da ISO.
+**Gravar no pendrive:** siga o [guia do Rufus](../../GUIA-RUFUS.md), sem o passo 5, e, na janela de personalização do Windows, **desmarque todas as opções**; elas podem conflitar com os ajustes da ISO.
 
 ## Antes de instalar, saiba que
 

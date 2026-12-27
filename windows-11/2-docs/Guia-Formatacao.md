@@ -23,7 +23,7 @@ Do pendrive ao PC pronto para uso, com o `autounattend.xml` do Sharp Window. Val
 1. **Faça backup** de tudo o que importa no disco do Windows. Exporte os favoritos do navegador: no Edge, **Ctrl+Shift+O** → **...** → **Exportar favoritos**.
 2. **Crie o pendrive** com a [Media Creation Tool](https://www.microsoft.com/software-download/windows11) da Microsoft ou com o Rufus.
    - O idioma precisa ser **English (United States)**. Com "English International" ou português, a instalação pode dar erro.
-   - No Rufus, **desmarque todas as personalizações do Windows**. Elas criam outro arquivo de resposta, que conflita com este.
+   - No Rufus, siga o [guia com fotos](../../GUIA-RUFUS.md) e **desmarque todas as personalizações do Windows**. Elas criam outro arquivo de resposta, que conflita com este.
 3. **Copie o `autounattend.xml` para a raiz do pendrive**, junto das pastas `boot`, `efi` e `sources`.
    - No [pacote da versão](https://github.com/viniciuscorredeira/sharp-window/releases/latest), o arquivo já vem com o nome certo.
    - Se pegar o `autounattend-oficial.xml` direto do repositório, renomeie para `autounattend.xml`.
