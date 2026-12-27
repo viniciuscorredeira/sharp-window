@@ -159,6 +159,9 @@ $mse = "$(Get-Reg $edgeK ManagedSearchEngines)"
 Show-Check 'Edge: Google como buscador padrao' ($mse -match '"is_default":true' -and $mse -match 'www\.google\.com/search')
 $fl = @((Get-ItemProperty "$edgeK\ExtensionInstallForcelist" -ErrorAction SilentlyContinue).PSObject.Properties | Where-Object { $_.Name -match '^\d+$' } | ForEach-Object { ($_.Value -split ';')[0] })
 Show-Check 'Edge: uBlock Origin Lite automatico' ($fl -contains 'cimighlppcgcoapaliogpjjdehbnofhn' -and $fl -notcontains 'hcohjkajcimobdddlnfnfhdfnbapondc')
+# Revisao 6: a ISO traz o Edge 92; a tarefa AtualizarEdge o atualiza (uBlock Origin Lite exige o 128) e depois se apaga
+$edgeV = "$(Get-Reg 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}' pv)"
+Show-Check 'Win10: Edge atualizado ou na fila' (($edgeV -match '^(\d+)\.' -and [int]$Matches[1] -ge 128) -or (Get-ScheduledTask -TaskName AtualizarEdge -ErrorAction SilentlyContinue))
 Show-Check 'Edge com sugestoes de pesquisa (recomendado)' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended' SearchSuggestEnabled) -eq 1)
 Show-Check 'Atalho Ativar avisa se faltar o Office' ((Get-Content 'C:\ProgramData\PosFormatacao\AtivarWindowsOffice.ps1' -Raw -ErrorAction SilentlyContinue) -match 'Office ainda nao esta instalado')
 Show-Check 'Edge sem boas-vindas e sem pre-carga' ((Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' HideFirstRunExperience) -eq 1 -and (Get-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\Recommended' StartupBoostEnabled) -eq 0)

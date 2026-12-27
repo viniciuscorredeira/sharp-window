@@ -16,8 +16,8 @@ Arquivo de resposta `autounattend.xml` que instala e configura o **Windows 10 Pr
               Guia-Formatacao.md, Roteiro-Teste-Final.md
 3-fontes/     os mesmos scripts do Windows 11, adaptados (cabeçalho "Windows 10 Pro 22H2; base: Windows 11 revisao 7")
 4-gerador/    build.ps1, assets/PapelDeParede.jpg, base/base-gerada.xml, q3.txt (gerado)
-5-testes/     Verificar.ps1 (87 verificações, adaptado ao Windows 10; as próprias do 10 começam com "Win10:"),
-              CriarVM-Teste.ps1, mocktest3.ps1 (o TesteDns.ps1 do 11 saiu: testava DoH, que o Windows 10 não tem)
+5-testes/     Verificar.ps1 (88 verificações, rodar como administrador; adaptado ao Windows 10; as próprias do 10 começam com "Win10:"),
+              CriarVM-Teste.ps1, mocktest3.ps1, TesteAtualizarEdge.ps1 (simulação do AtualizarEdge.ps1) (o TesteDns.ps1 do 11 saiu: testava DoH, que o Windows 10 não tem)
 9-legado/     versões antigas
 ```
 
@@ -26,7 +26,7 @@ Arquivo de resposta `autounattend.xml` que instala e configura o **Windows 10 Pr
 Aqui **o XML gerado pelo build já é o oficial**: o atalho "Ativar o Windows + Office" vem no `PrimeiroLogon-Extra.ps1` (item 5), e não colado à mão. Não há formato antigo (`gen:File`) nem patch: o fluxo é
 1. editar `4-gerador\build.ps1` ou `3-fontes\`;
 2. `.\build.ps1 -Out <temp>\novo.xml`;
-3. comparar com `4-gerador\base\base-gerada.xml` (só pode mudar o que se pretendia) e validar (XML bem formado, sem BOM, só ASCII, 0 erros de sintaxe nos .ps1 embutidos, extras iguais às fontes, base64 do LimparTemp igual);
+3. comparar com `4-gerador\base\base-gerada.xml` (só pode mudar o que se pretendia) e validar (XML bem formado, sem BOM, só ASCII, 0 erros de sintaxe nos .ps1 embutidos, extras iguais às fontes, base64 do LimparTemp e do AtualizarEdge iguais);
 4. copiar para `base\base-gerada.xml` **e** `1-pendrive\autounattend-oficial.xml`.
 
 ## O que mudou em relação ao Windows 11 (revisão 1, 10/12/2026)
@@ -46,7 +46,7 @@ Aqui **o XML gerado pelo build já é o oficial**: o atalho "Ativar o Windows + 
 
 ## Pendências
 
-Projeto **finalizado** em 10/12/2026 (revisão 3, Edge otimizado, aprovada em VM). Revisão 4 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin. Revisão 5 (27/12/2026): Fluent New Tab virou atalho opcional (W10-F15), igual à revisão 11 do Windows 11. As duas aprovadas em VM em 27/12/2026 (`verificar10-r5.iso`; W10-08 e W10-09 resolvidas). A ISO traz o Edge 92, que só instala o uBlock Origin Lite depois de se atualizar. Itens abaixo são histórico; segue em aberto a W10-05, à espera de decisão do usuário.
+Projeto **finalizado** em 10/12/2026 (revisão 3, Edge otimizado, aprovada em VM). Revisão 4 (14/12/2026): uBlock Origin Lite no lugar do uBlock Origin. Revisão 5 (27/12/2026): Fluent New Tab virou atalho opcional (W10-F15), igual à revisão 11 do Windows 11. As duas aprovadas em VM em 27/12/2026 (`verificar10-r5.iso`; W10-08 e W10-09 resolvidas). Revisão 6 (27/12/2026, aprovada em VM, W10-10): a ISO traz o Edge 92, que não aceita o uBlock Origin Lite; a tarefa `AtualizarEdge` (W10-F16, `3-fontes\AtualizarEdge.ps1`) o atualiza no primeiro logon e se apaga. Itens abaixo são histórico; segue em aberto a W10-05, à espera de decisão do usuário.
 
 - W10-01 (feito em 10/12/2026): `Verificar.ps1` adaptado. Saíram barra à esquerda, Finalizar tarefa, DoH, menu clássico, pastas do Iniciar, Widgets, Recall/Paint/Bloco de Notas, `HideRecommendedSection`, `RunAsPPL`, Galeria e sudo; entraram 6 "Win10:" (Notícias/Reunir, Cortana/Pessoas, Iniciar sem blocos, Update preso no 22H2, build 19045, atalho Ativar) e a de "Mais usados" passou a olhar `Start_TrackProgs`.
 - W10-02 (aprovado em 10/12/2026): VM `Teste-W10` (o nome `Teste-XML` ficou preso no Hyper-V depois de apagar a VM do 11; reiniciar o PC limpa), ISO oficial da Microsoft em inglês (Media Creation Tool, `Windows.iso`). Sem internet: 81 de 82 OK, só o DNS (esperado). Depois da rotina pós-internet: 81 de 82 OK, só "Tarefa PosFormatacao registrada" (esperado, como no 11). O painel e a tarefa com `conhost --headless` funcionaram no Windows 10.

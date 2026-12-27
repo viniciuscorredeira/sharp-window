@@ -68,7 +68,7 @@ Quando o instalador do Windows encontra um arquivo chamado `autounattend.xml` na
 | 📘 Guia | [Guia de formatação](windows-11/2-docs/Guia-Formatacao.md) | [Guia de formatação](windows-10/2-docs/Guia-Formatacao.md) |
 | 🧾 Especificação | [Especificação funcional](windows-11/2-docs/Especificacao-Funcional.md) | [Especificação funcional](windows-10/2-docs/Especificacao-Funcional.md) |
 | 💻 Requisitos | TPM 2.0 e Secure Boot (requisitos normais do 11) | Qualquer PC que rode o 10 |
-| ✅ Situação | Revisão 11 (só muda extensões do Edge em relação à revisão 9, aprovada em VM) | Revisão 5 (só muda extensões do Edge em relação à revisão 3, aprovada em VM) |
+| ✅ Situação | Revisão 11 (só muda extensões do Edge em relação à revisão 9, aprovada em VM) | Revisão 6 (extensões e atualização automática do Edge; aprovada em VM) |
 | ⚠️ Atenção | — | O Windows 10 **não recebe mais atualizações de segurança** |
 
 **Na dúvida, use o Windows 11.**
@@ -168,7 +168,7 @@ Rode o verificador da sua versão como Administrador:
 powershell -ExecutionPolicy Bypass -File .\Verificar.ps1
 ```
 
-Ele mostra OK ou FALHOU para cada item (88 no Windows 11, 87 no Windows 10).
+Ele mostra OK ou FALHOU para cada item (88 nos dois Windows).
 </details>
 
 <details>

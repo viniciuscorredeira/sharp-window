@@ -180,6 +180,12 @@ $n = ([regex]::Matches($xml, $lt)).Count
 if ($n -ne 1) { throw "Marcador $lt encontrado $n vezes no XML (esperado 1)" }
 $xml = $xml.Replace($lt, [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $Root 'LimparTemp.ps1'))))
 "script extra embutido: LimparTemp.ps1 (base64)"
+# Atualizacao do Edge (revisao 6): mesma tecnica.
+$ae = 'ATUALIZAR_EDGE_BASE64'
+$n = ([regex]::Matches($xml, $ae)).Count
+if ($n -ne 1) { throw "Marcador $ae encontrado $n vezes no XML (esperado 1)" }
+$xml = $xml.Replace($ae, [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $Root 'AtualizarEdge.ps1'))))
+"script extra embutido: AtualizarEdge.ps1 (base64)"
 # Janela do nome do computador (GetComputerName.ps1 do gerador) em portugues, explicando que nao e o nome
 # da conta. O XML continua so ASCII: os acentos sao montados com [char] quando o script roda.
 $nomePc = [ordered]@{

@@ -6,12 +6,12 @@
 |---|---|
 | Artefato | `1-pendrive\autounattend-oficial.xml` |
 | Sistema | Windows 10 Pro 22H2 (build 19045), x64, instalação em inglês (en-US) com formato e teclado brasileiros |
-| Tamanho | 544.861 bytes |
-| SHA-256 | `D9272B0B978899AFC26D199D885220F51E9344D9EE056EB2C13A00236A33AFA3` |
+| Tamanho | 551.307 bytes |
+| SHA-256 | `B8FADA5B876FC9912801BD11DC36047982A5F5726A1C139EDF485EC61319BE32` |
 | Base do build | `4-gerador\base\base-gerada.xml`: **idêntica** ao oficial (mesmo tamanho e hash) |
 | Codificação | ASCII puro, sem BOM, CRLF |
 | Origem | gerador https://schneegans.de/windows/unattend-generator/ via `4-gerador\build.ps1` + scripts de `3-fontes` |
-| Situação | **Aprovado para uso** (revisão 3 aprovada em VM em 10/12/2026; revisões 4 e 5, uBlock Origin Lite e Fluent New Tab por atalho, aprovadas em VM em 27/12/2026) |
+| Situação | **Aprovado para uso** (revisão 3 aprovada em VM em 10/12/2026; revisões 4 e 5, uBlock Origin Lite e Fluent New Tab por atalho, e 6, Edge atualizado sozinho, aprovadas em VM em 27/12/2026) |
 
 ## 2. Relação com o projeto do Windows 11
 
@@ -60,12 +60,13 @@ Diferença de processo: aqui o XML gerado pelo build **já é o oficial**. O ata
 
 | W10-F14 | Edge otimizado | Igual às F-200 a F-205 do Windows 11 (revisão 9): 76 políticas travadas (sem IA, desempenho, sem recursos desnecessários, login bloqueado, privacidade com diagnóstico 0), Google por `ManagedSearchEngines`, sugestões recomendadas, uBlock Origin Lite (desde a revisão 4; antes, o uBlock Origin clássico, que deixou de instalar por ser Manifest V2) automático. Mesmo bloco no `Sistema-Extra.cmd`. A Fluent New Tab saiu daqui na revisão 5 (W10-F15) | VM-A (revisão 3) |
 | W10-F15 | Atalho "Instalar Fluent New Tab" | Igual à F-206 do Windows 11: atalho opcional na área de trabalho que abre a extensão na loja do Edge, porque o Edge recusa por política extensão que troca a nova guia em PC doméstico. A pessoa ainda precisa ligá-la em `edge://extensions`, pelo aviso do Edge. `PrimeiroLogon-Extra.ps1` item 6 | VM-A (revisão 5) |
+| W10-F16 | Edge atualizado sozinho | A ISO traz o Edge 92 (2021) e o uBlock Origin Lite exige o 128. A tarefa agendada `AtualizarEdge` (SYSTEM) começa no primeiro logon, espera a internet, chama o atualizador oficial que já vem com o Edge (`MicrosoftEdgeUpdate.exe`, modo silencioso) e se apaga quando a versão chega a 128 ou mais. Se não conseguir, tenta de novo quando o PC ligar, até 5 vezes. Não fecha o Edge: se estiver aberto, a versão nova vale ao reabrir. A pasta do script só aceita escrita de SYSTEM e Administradores. Fonte `3-fontes\AtualizarEdge.ps1` (base64, marcador `ATUALIZAR_EDGE_BASE64`), registrada no `PrimeiroLogon-Extra.ps1` item 7. Log: `C:\ProgramData\AtualizarEdge\AtualizarEdge.log` | VM-A (revisão 6) |
 
 Legenda: **VM-A** = aprovado no teste em VM da seção 5; **XML** = conferido no arquivo, falta a VM.
 
 ## 4. Verificador
 
-`5-testes\Verificar.ps1`: **87 verificações** (82 na revisão 1; a revisão 2 somou "Edge com sugestões de pesquisa" e "Atalho Ativar avisa se faltar o Office"; a revisão 3 somou "Edge otimizado", "Google como buscador" e "uBlock Origin e Fluent New Tab", que na revisão 4 virou "uBlock Origin Lite e Fluent New Tab" e na revisão 5 "uBlock Origin Lite automatico"). Em relação às 83 do Windows 11:
+`5-testes\Verificar.ps1`: **88 verificações** (82 na revisão 1; a revisão 2 somou "Edge com sugestões de pesquisa" e "Atalho Ativar avisa se faltar o Office"; a revisão 3 somou "Edge otimizado", "Google como buscador" e "uBlock Origin e Fluent New Tab", que na revisão 4 virou "uBlock Origin Lite e Fluent New Tab" e na revisão 5 "uBlock Origin Lite automatico"; a revisão 6 somou "Win10: Edge atualizado ou na fila"). O `5-testes\TesteAtualizarEdge.ps1` testa a lógica da W10-F16 com tudo simulado (10 casos). Em relação às 83 do Windows 11:
 - saíram barra à esquerda, Finalizar tarefa, DoH, menu clássico, pastas do Iniciar, Galeria e sudo; a lista de políticas perdeu as 2 de Widgets (22 itens) e o pacote A perdeu Recall/Click to Do, Paint, Bloco de Notas, `HideRecommendedSection` e `RunAsPPL` (16 itens);
 - entraram 6 verificações "Win10:" (W10-F02, F04, F05, F06, build 19045, F08);
 - "Iniciar sem Mais usados/Recentes" passou a olhar `Start_TrackProgs`;
@@ -103,6 +104,7 @@ Artefato: revisão 2 (SHA-256 `F8EB4DA2...ADB200C8`), em VM nova `Teste-W10`, co
 | W10-07 | Revisão 3: Edge otimizado (W10-F14) | **Resolvida em 10/12/2026:** testada pelo usuário em VM; tudo funcionando. |
 | W10-08 | Revisão 4: uBlock Origin Lite no lugar do uBlock Origin (W10-F14) | **Resolvida em 27/12/2026** (VM da revisão 5). O usuário viu em 14/12/2026 que o uBlock Origin não instalava (só a Fluent New Tab). No mesmo dia, no Windows 10 real dele, o mesmo valor de `ExtensionInstallForcelist` da revisão 4 instalou o uBlock Origin Lite sozinho. |
 | W10-09 | Revisão 5: Fluent New Tab por atalho (W10-F15) | **Resolvida em 27/12/2026:** VM nova `Teste-W10` com a `verificar10-r5.iso`. `Verificar.ps1`: 86 de 87 sem internet (só o DNS) e 86 de 87 no fim (só "Tarefa PosFormatacao registrada"), os dois esperados. `VerificarEdge.ps1` (do Windows 11, mesmas políticas): 90 de 90 com o Edge atualizado. O atalho abriu a loja e a extensão seguiu ligada depois de reiniciar. **Atenção:** a ISO traz o Edge 92 (2021), que não instala o uBlock Origin Lite; ele só chega depois que o Edge se atualiza (na VM, foi para o 159 por `edge://settings/help`, em duas etapas). |
+| W10-10 | Revisão 6: Edge atualizado sozinho (W10-F16) | **Resolvida em 27/12/2026:** VM nova `Teste-W10-R6` com a `verificar10-r6.iso`. Com a rede ligada, o Edge foi do 92 para o 159 em menos de 2 minutos, numa rodada só, e a tarefa se apagou. Depois de fechar as janelas antigas do Edge (uma já vem aberta no primeiro logon) e abrir de novo, o uBlock Origin Lite apareceu ligado. `Verificar.ps1` (como administrador): 87 de 88 sem internet (só o DNS) e 87 de 88 no fim (só "Tarefa PosFormatacao registrada"), os dois esperados. `VerificarEdge.ps1`: 90 de 90 no fim; antes de o Office terminar, falha "WebView2 instalado". As novas tentativas e a desistência só foram testadas com simulação. |
 | W10-05 | Proteção do LSA no Windows 10 (`RunAsPPL=1`, com trava UEFI) | Aberto, decisão do usuário |
 
 ## 7. Histórico
@@ -118,3 +120,5 @@ Artefato: revisão 2 (SHA-256 `F8EB4DA2...ADB200C8`), em VM nova `Teste-W10`, co
 | 14/12/2026 | Revisão 4: uBlock Origin Lite no lugar do uBlock Origin (igual à revisão 10 do Windows 11). Verificador continua com 87. Revisão 3 guardada em `9-legado\revisao-3`. Teste em VM pendente (W10-08). |
 | 27/12/2026 | Revisão 5: a Fluent New Tab sai da instalação automática e vira o atalho opcional da W10-F15 (igual à revisão 11 do Windows 11). Verificador continua com 87. Revisão 4 guardada em `9-legado\revisao-4`. |
 | 27/12/2026 | Revisão 5 aprovada em VM; W10-08 e W10-09 resolvidas. Guia com o passo de atualizar o Edge. |
+| 27/12/2026 | Revisão 6: o Edge antigo da ISO se atualiza sozinho (W10-F16). Verificador com 88 verificações. Revisão 5 guardada em `9-legado\revisao-5`. |
+| 27/12/2026 | Revisão 6 aprovada em VM; W10-10 resolvida. |

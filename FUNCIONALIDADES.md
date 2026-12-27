@@ -270,6 +270,7 @@ O objetivo é que ninguém precise instalar outro navegador.
 | W10-F05 | Barra sem Cortana e Pessoas | — |
 | W10-F06 | Update preso no 22H2 | O Windows Update não tenta "atualizar" para o Windows 11. |
 | W10-F09 | Apps do 10 removidos | Também tira Paint 3D, Visualizador 3D, Skype, Portal de Realidade Mista e OneNote. |
+| W10-F16 | Edge atualizado sozinho | A ISO traz um Edge de 2021. Assim que há internet, ele é atualizado pelo atualizador oficial da Microsoft, para o uBlock Origin Lite poder instalar. |
 
 ## 18. 🚫 O que ficou de fora de propósito
 

@@ -9,7 +9,7 @@ Testa o `1-pendrive\autounattend-oficial.xml` numa VM Hyper-V antes de formatar 
 - Bancada `bancada\windows-10` (na raiz do windows-clean, fora do GitHub) com:
   - `autounattend.xml` = cópia do `1-pendrive\autounattend-oficial.xml`;
   - `CriarVM-Teste.ps1` e `Verificar.ps1` (de `5-testes`);
-  - `verificar10-r5.iso`: ISO com rótulo **VERIFICAR** contendo só o `Verificar.ps1` (87 verificações).
+  - `verificar10-r6.iso`: ISO com rótulo **VERIFICAR** contendo o `Verificar.ps1` (88 verificações) e o `VerificarEdge.ps1` do Windows 11.
 
 Depois de mudar o XML ou o verificador, copie de novo para a bancada e refaça a ISO do verificador (com nome novo se a antiga estiver presa numa VM).
 
@@ -42,7 +42,7 @@ O nome `Teste-W10` evita conflito com a VM do Windows 11 (`Teste-XML`). Se o Hyp
 No seu PC, troque o DVD do XML pela ISO do verificador:
 
 ```powershell
-Get-VMDvdDrive -VMName Teste-W10 | Where-Object { $_.Path -like '*autounattend.iso' } | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-10\verificar10-r5.iso"
+Get-VMDvdDrive -VMName Teste-W10 | Where-Object { $_.Path -like '*autounattend.iso' } | Set-VMDvdDrive -Path "$env:USERPROFILE\Documents\Projetos\windows-clean\bancada\windows-10\verificar10-r6.iso"
 ```
 
 Dentro da VM, PowerShell **como Administrador** (a letra pode ser D: ou E:):
@@ -51,7 +51,7 @@ Dentro da VM, PowerShell **como Administrador** (a letra pode ser D: ou E:):
 powershell -ep bypass -f E:\Verificar.ps1
 ```
 
-**Esperado:** 86 de 87 OK; só falha "DNS do Google IPv4 + IPv6" (só é configurado depois da internet).
+**Esperado:** 87 de 88 OK; só falha "DNS do Google IPv4 + IPv6" (só é configurado depois da internet).
 
 A área de transferência não funciona na sessão básica do Hyper-V: use Clipboard → Type clipboard text para digitar comandos, e tire print (Win+Shift+S) do resultado.
 
@@ -69,7 +69,7 @@ O painel instala Visual C++, DirectX e Office. Quando terminar, aperte **[R]** p
 
 Rode o verificador de novo, como na fase 2.
 
-**Esperado:** 86 de 87 OK; só falha "Tarefa PosFormatacao registrada". Isso é bom: a rotina terminou e apagou a própria tarefa.
+**Esperado:** 87 de 88 OK; só falha "Tarefa PosFormatacao registrada". Isso é bom: a rotina terminou e apagou a própria tarefa.
 
 Extras (opcionais):
 - Atalho "Instalar Português (Brasil)": deve instalar o pacote sem trocar o idioma.

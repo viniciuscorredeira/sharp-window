@@ -94,3 +94,18 @@ try {
     $lnk.Save()
     'Atalho opcional criado: Instalar Fluent New Tab'
 } catch { "Atalho Fluent New Tab: falhou ao criar: $($_.Exception.Message)" }
+# 7) Atualizacao do Edge (revisao 6): a ISO traz o Edge 92, antigo demais para o uBlock Origin Lite. O script vem de
+#    3-fontes\AtualizarEdge.ps1 (base64 trocado pelo build); a tarefa espera a internet e se apaga quando termina.
+#    A pasta so aceita escrita de SYSTEM e Administradores, porque a tarefa roda como SYSTEM.
+try {
+    $pastaEdge = 'C:\ProgramData\AtualizarEdge'
+    New-Item -ItemType Directory -Force -Path $pastaEdge | Out-Null
+    icacls.exe $pastaEdge /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-32-545:(OI)(CI)RX' | Out-Null
+    [IO.File]::WriteAllBytes("$pastaEdge\AtualizarEdge.ps1", [Convert]::FromBase64String('ATUALIZAR_EDGE_BASE64'))
+    $acaoEdge = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$pastaEdge\AtualizarEdge.ps1`""
+    $configEdge = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew
+    $quemEdge = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
+    Register-ScheduledTask -TaskName 'AtualizarEdge' -Action $acaoEdge -Trigger (New-ScheduledTaskTrigger -AtStartup) -Settings $configEdge -Principal $quemEdge -Description 'Atualiza o Edge antigo da ISO do Windows 10 pelo atualizador oficial e depois se apaga. Log: C:\ProgramData\AtualizarEdge\AtualizarEdge.log' -Force | Out-Null
+    Start-ScheduledTask -TaskName 'AtualizarEdge'
+    'Atualizacao do Edge registrada'
+} catch { "Atualizacao do Edge: falhou ao registrar: $($_.Exception.Message)" }
